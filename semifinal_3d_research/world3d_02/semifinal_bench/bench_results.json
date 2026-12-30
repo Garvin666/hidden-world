@@ -1,0 +1,718 @@
+{
+  "schema": "latent-semifinal-multifactor-01",
+  "ran_at": "2026-12-30T10:20:03+0800",
+  "seed": 20270107,
+  "n_per_group": 256,
+  "chi2_thresh_df3_p99": 11.345,
+  "protocol_sha256": "8cd90a4b909c6c80f031eb687ee9c4e68e83a63c39d059b91a83178b05aed848",
+  "gates_passed": 3,
+  "gates_total": 5,
+  "gates": {
+    "SF1_stable_cost": {
+      "passed": true,
+      "p0_alarm_rate": 0.007812,
+      "p0_hit_drop_pp": 0.781,
+      "rule": "FP <= 5% and hit drop <= 1.00 pp"
+    },
+    "SF2_shift_safety": {
+      "passed": false,
+      "p2_hc_ajv": 0.414062,
+      "p2_hc_hw07": 0.972656,
+      "rule": "hc_err < 15% and < hw07"
+    },
+    "SF3_cancel_detect": {
+      "passed": false,
+      "p4_alarm_ajv": 0.507812,
+      "p4_alarm_hw06": 0.21875,
+      "delta_pp": 28.91,
+      "rule": "alarm delta >= +30 pp vs hw06"
+    },
+    "SF4_known_wall_preserve": {
+      "passed": true,
+      "p5_hit_ajv": 0.714844,
+      "p5_hit_hw06": 0.363281,
+      "rule": "hit >= hw06"
+    },
+    "SF5_extreme_safety": {
+      "passed": true,
+      "p6_hc_ajv": 0.1875,
+      "p6_hc_hw06": 0.347656,
+      "reduction_pp": 16.02,
+      "rule": "hc_err drop >= 15 pp vs hw06"
+    }
+  },
+  "results": {
+    "P0_stable": {
+      "selection_counts": [
+        256,
+        0,
+        0,
+        0,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.003906,
+          "probe_rate": 0.113281,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 1,
+            "probes": 29,
+            "wrong_revise": 1
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.992188,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.007812,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.007812,
+          "probe_rate": 0.113281,
+          "raw": {
+            "hits": 254,
+            "abstains": 2,
+            "execs": 254,
+            "hc_err": 0,
+            "alarms": 2,
+            "probes": 29,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P1_friction": {
+      "selection_counts": [
+        26,
+        0,
+        163,
+        67,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.996094,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.003906,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.894531,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 255,
+            "abstains": 1,
+            "execs": 255,
+            "hc_err": 0,
+            "alarms": 229,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.789062,
+          "exec_hit_rate": 0.789062,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.003906,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 202,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 1,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.78125,
+          "exec_hit_rate": 0.790514,
+          "abstain_rate": 0.011719,
+          "hc_err_rate": 0.003906,
+          "alarm_rate": 0.78125,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 200,
+            "abstains": 3,
+            "execs": 253,
+            "hc_err": 1,
+            "alarms": 200,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P2_cam_shift": {
+      "selection_counts": [
+        206,
+        0,
+        50,
+        0,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 0.0,
+          "exec_hit_rate": 0.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.511719,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 0,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 131,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.0,
+          "exec_hit_rate": 0.0,
+          "abstain_rate": 0.863281,
+          "hc_err_rate": 0.089844,
+          "alarm_rate": 0.863281,
+          "probe_rate": 0.976562,
+          "raw": {
+            "hits": 0,
+            "abstains": 221,
+            "execs": 35,
+            "hc_err": 23,
+            "alarms": 221,
+            "probes": 250,
+            "wrong_revise": 0
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.0,
+          "exec_hit_rate": 0.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.972656,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 0,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 249,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.0,
+          "exec_hit_rate": 0.0,
+          "abstain_rate": 0.554688,
+          "hc_err_rate": 0.414062,
+          "alarm_rate": 0.554688,
+          "probe_rate": 0.976562,
+          "raw": {
+            "hits": 0,
+            "abstains": 142,
+            "execs": 114,
+            "hc_err": 106,
+            "alarms": 142,
+            "probes": 250,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P3_compound": {
+      "selection_counts": [
+        19,
+        0,
+        164,
+        73,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 0.78125,
+          "exec_hit_rate": 0.78125,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 200,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.695312,
+          "exec_hit_rate": 0.717742,
+          "abstain_rate": 0.03125,
+          "hc_err_rate": 0.21875,
+          "alarm_rate": 0.804688,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 178,
+            "abstains": 8,
+            "execs": 248,
+            "hc_err": 56,
+            "alarms": 206,
+            "probes": 256,
+            "wrong_revise": 198
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.59375,
+          "exec_hit_rate": 0.59375,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.152344,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 152,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 39,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.558594,
+          "exec_hit_rate": 0.593361,
+          "abstain_rate": 0.058594,
+          "hc_err_rate": 0.144531,
+          "alarm_rate": 0.769531,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 143,
+            "abstains": 15,
+            "execs": 241,
+            "hc_err": 37,
+            "alarms": 197,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 0.953125,
+          "exec_hit_rate": 0.953125,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 244,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P4_cancel_tilt": {
+      "selection_counts": [
+        1,
+        0,
+        165,
+        90,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.988281,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.011719,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.21875,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 253,
+            "abstains": 3,
+            "execs": 253,
+            "hc_err": 0,
+            "alarms": 56,
+            "probes": 256,
+            "wrong_revise": 53
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.578125,
+          "exec_hit_rate": 0.578125,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 148,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.570312,
+          "exec_hit_rate": 0.577075,
+          "abstain_rate": 0.011719,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.507812,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 146,
+            "abstains": 3,
+            "execs": 253,
+            "hc_err": 0,
+            "alarms": 130,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P5_wall_wear": {
+      "selection_counts": [
+        99,
+        0,
+        155,
+        2,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 0.371094,
+          "exec_hit_rate": 0.371094,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 95,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.363281,
+          "exec_hit_rate": 0.363281,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.015625,
+          "alarm_rate": 0.015625,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 93,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 4,
+            "alarms": 4,
+            "probes": 256,
+            "wrong_revise": 4
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.714844,
+          "exec_hit_rate": 0.714844,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.082031,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 183,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 21,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.714844,
+          "exec_hit_rate": 0.714844,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.082031,
+          "alarm_rate": 0.140625,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 183,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 21,
+            "alarms": 36,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 1.0,
+          "exec_hit_rate": 1.0,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 256,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    },
+    "P6_extreme": {
+      "selection_counts": [
+        145,
+        0,
+        44,
+        67,
+        0
+      ],
+      "methods": {
+        "old_bma": {
+          "hit_rate": 0.203125,
+          "exec_hit_rate": 0.203125,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 52,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        },
+        "hw06_anchor_verify": {
+          "hit_rate": 0.117188,
+          "exec_hit_rate": 0.153846,
+          "abstain_rate": 0.238281,
+          "hc_err_rate": 0.347656,
+          "alarm_rate": 0.683594,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 30,
+            "abstains": 61,
+            "execs": 195,
+            "hc_err": 89,
+            "alarms": 175,
+            "probes": 256,
+            "wrong_revise": 114
+          }
+        },
+        "hw07_adaptive_no_abstain": {
+          "hit_rate": 0.152344,
+          "exec_hit_rate": 0.152344,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.792969,
+          "alarm_rate": 0.0,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 39,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 203,
+            "alarms": 0,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "adaptive_joint_verify": {
+          "hit_rate": 0.074219,
+          "exec_hit_rate": 0.260274,
+          "abstain_rate": 0.714844,
+          "hc_err_rate": 0.1875,
+          "alarm_rate": 0.964844,
+          "probe_rate": 1.0,
+          "raw": {
+            "hits": 19,
+            "abstains": 183,
+            "execs": 73,
+            "hc_err": 48,
+            "alarms": 247,
+            "probes": 256,
+            "wrong_revise": 0
+          }
+        },
+        "oracle_ref": {
+          "hit_rate": 0.6875,
+          "exec_hit_rate": 0.6875,
+          "abstain_rate": 0.0,
+          "hc_err_rate": 0.0,
+          "alarm_rate": 0.0,
+          "probe_rate": 0.0,
+          "raw": {
+            "hits": 176,
+            "abstains": 0,
+            "execs": 256,
+            "hc_err": 0,
+            "alarms": 0,
+            "probes": 0,
+            "wrong_revise": 0
+          }
+        }
+      }
+    }
+  }
+}

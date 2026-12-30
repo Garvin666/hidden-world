@@ -1,0 +1,2157 @@
+{
+  "hashes": {
+    "episodes.jsonl": "129b30ec9658a165d4a25a4ea6586e4a8caddca116927d1ea62e1da6d3b72eec",
+    "adaptive_selections.jsonl": "70450d0ba850520796546937711a4edc2d29e57a40de485c77f089b5b893f265",
+    "index.html": "c7507a1c6a8c4d1df195acfb9d9d069d3f48f9c6fc8b79da1fe569ffe3e33d9b",
+    "preview.png": "7f71b47c40252ee262df7d478e4f207a0e4e8050a7e704761d0bb3d3187a39fa",
+    "使用说明.md": "55ca55071ea25440e3f7cd121e7ddcf2348a62444131c56ff5695e55ef6f0ad8"
+  },
+  "old": {
+    "methods": {
+      "skip": {
+        "n": 2688,
+        "hit": 1591,
+        "paused": 713,
+        "alarm": 708,
+        "pre_alarm": 635,
+        "revision": 98,
+        "used": 0,
+        "hc_raw_exec": 628,
+        "hc_actual_exec": 598,
+        "bad_exec": 384
+      },
+      "fixed_0": {
+        "n": 2688,
+        "hit": 1650,
+        "paused": 699,
+        "alarm": 693,
+        "pre_alarm": 635,
+        "revision": 125,
+        "used": 2688,
+        "hc_raw_exec": 1234,
+        "hc_actual_exec": 1219,
+        "bad_exec": 339
+      },
+      "fixed_1": {
+        "n": 2688,
+        "hit": 1679,
+        "paused": 673,
+        "alarm": 668,
+        "pre_alarm": 595,
+        "revision": 134,
+        "used": 2688,
+        "hc_raw_exec": 1238,
+        "hc_actual_exec": 1261,
+        "bad_exec": 336
+      },
+      "fixed_2": {
+        "n": 2688,
+        "hit": 1676,
+        "paused": 769,
+        "alarm": 765,
+        "pre_alarm": 623,
+        "revision": 127,
+        "used": 2688,
+        "hc_raw_exec": 1123,
+        "hc_actual_exec": 1145,
+        "bad_exec": 243
+      },
+      "fixed_3": {
+        "n": 2688,
+        "hit": 1679,
+        "paused": 801,
+        "alarm": 797,
+        "pre_alarm": 615,
+        "revision": 130,
+        "used": 2688,
+        "hc_raw_exec": 976,
+        "hc_actual_exec": 1010,
+        "bad_exec": 208
+      },
+      "fixed_4": {
+        "n": 2688,
+        "hit": 1649,
+        "paused": 856,
+        "alarm": 853,
+        "pre_alarm": 623,
+        "revision": 122,
+        "used": 2688,
+        "hc_raw_exec": 889,
+        "hc_actual_exec": 875,
+        "bad_exec": 183
+      },
+      "pure_d": {
+        "n": 2688,
+        "hit": 1674,
+        "paused": 766,
+        "alarm": 762,
+        "pre_alarm": 635,
+        "revision": 126,
+        "used": 2688,
+        "hc_raw_exec": 1245,
+        "hc_actual_exec": 1250,
+        "bad_exec": 248
+      },
+      "pure_q": {
+        "n": 2688,
+        "hit": 1646,
+        "paused": 856,
+        "alarm": 853,
+        "pre_alarm": 626,
+        "revision": 119,
+        "used": 2432,
+        "hc_raw_exec": 903,
+        "hc_actual_exec": 892,
+        "bad_exec": 186
+      },
+      "fixed_w_0": {
+        "n": 2688,
+        "hit": 1673,
+        "paused": 764,
+        "alarm": 762,
+        "pre_alarm": 635,
+        "revision": 126,
+        "used": 1904,
+        "hc_raw_exec": 1245,
+        "hc_actual_exec": 1243,
+        "bad_exec": 251
+      },
+      "fixed_w_0.25": {
+        "n": 2688,
+        "hit": 1673,
+        "paused": 757,
+        "alarm": 753,
+        "pre_alarm": 626,
+        "revision": 128,
+        "used": 2432,
+        "hc_raw_exec": 1252,
+        "hc_actual_exec": 1251,
+        "bad_exec": 258
+      },
+      "fixed_w_0.5": {
+        "n": 2688,
+        "hit": 1658,
+        "paused": 764,
+        "alarm": 760,
+        "pre_alarm": 626,
+        "revision": 126,
+        "used": 2432,
+        "hc_raw_exec": 1233,
+        "hc_actual_exec": 1221,
+        "bad_exec": 266
+      },
+      "fixed_w_0.75": {
+        "n": 2688,
+        "hit": 1656,
+        "paused": 794,
+        "alarm": 790,
+        "pre_alarm": 623,
+        "revision": 126,
+        "used": 2432,
+        "hc_raw_exec": 1097,
+        "hc_actual_exec": 1095,
+        "bad_exec": 238
+      },
+      "fixed_w_1": {
+        "n": 2688,
+        "hit": 1646,
+        "paused": 856,
+        "alarm": 853,
+        "pre_alarm": 626,
+        "revision": 119,
+        "used": 2432,
+        "hc_raw_exec": 903,
+        "hc_actual_exec": 892,
+        "bad_exec": 186
+      },
+      "adaptive": {
+        "n": 2688,
+        "hit": 1670,
+        "paused": 757,
+        "alarm": 753,
+        "pre_alarm": 626,
+        "revision": 128,
+        "used": 2240,
+        "hc_raw_exec": 1247,
+        "hc_actual_exec": 1233,
+        "bad_exec": 261
+      },
+      "no_alarm_forced": {
+        "n": 2688,
+        "hit": 2103,
+        "paused": 185,
+        "alarm": 0,
+        "pre_alarm": 0,
+        "revision": 411,
+        "used": 2240,
+        "hc_raw_exec": 1590,
+        "hc_actual_exec": 1671,
+        "bad_exec": 400
+      },
+      "all_pause": {
+        "n": 2688,
+        "hit": 0,
+        "paused": 2688,
+        "alarm": 2688,
+        "pre_alarm": 0,
+        "revision": 0,
+        "used": 0,
+        "hc_raw_exec": 0,
+        "hc_actual_exec": 0,
+        "bad_exec": 0
+      },
+      "d_history_alarm": {
+        "n": 2688,
+        "hit": 1641,
+        "paused": 803,
+        "alarm": 799,
+        "pre_alarm": 635,
+        "revision": 124,
+        "used": 2688,
+        "hc_raw_exec": 1214,
+        "hc_actual_exec": 1219,
+        "bad_exec": 244
+      },
+      "extended_bma": {
+        "n": 2688,
+        "hit": 1945,
+        "paused": 542,
+        "alarm": 535,
+        "pre_alarm": 480,
+        "revision": 127,
+        "used": 2242,
+        "hc_raw_exec": 1257,
+        "hc_actual_exec": 1272,
+        "bad_exec": 201
+      },
+      "strong_action": {
+        "n": 2688,
+        "hit": 1633,
+        "paused": 785,
+        "alarm": 782,
+        "pre_alarm": 635,
+        "revision": 121,
+        "used": 1776,
+        "hc_raw_exec": 1011,
+        "hc_actual_exec": 1010,
+        "bad_exec": 270
+      },
+      "shuffled_w": {
+        "n": 2688,
+        "hit": 1662,
+        "paused": 790,
+        "alarm": 787,
+        "pre_alarm": 635,
+        "revision": 120,
+        "used": 2110,
+        "hc_raw_exec": 1185,
+        "hc_actual_exec": 1181,
+        "bad_exec": 236
+      }
+    },
+    "groups": {
+      "N": {
+        "adaptive": {
+          "n": 384,
+          "hit": 369,
+          "paused": 15,
+          "alarm": 12,
+          "pre_alarm": 11,
+          "revision": 12,
+          "used": 196,
+          "hc_raw_exec": 363,
+          "hc_actual_exec": 352,
+          "bad_exec": 0,
+          "would_hit_no_alarm": 11
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 370,
+          "paused": 14,
+          "alarm": 11,
+          "pre_alarm": 11,
+          "revision": 12,
+          "used": 384,
+          "hc_raw_exec": 364,
+          "hc_actual_exec": 359,
+          "bad_exec": 0
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 380,
+          "paused": 4,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 12,
+          "used": 196,
+          "hc_raw_exec": 374,
+          "hc_actual_exec": 363,
+          "bad_exec": 0
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 366,
+          "paused": 11,
+          "alarm": 11,
+          "pre_alarm": 8,
+          "revision": 16,
+          "used": 194,
+          "hc_raw_exec": 367,
+          "hc_actual_exec": 362,
+          "bad_exec": 7
+        },
+        "skip": {
+          "n": 384,
+          "hit": 370,
+          "paused": 14,
+          "alarm": 13,
+          "pre_alarm": 11,
+          "revision": 13,
+          "used": 0,
+          "hc_raw_exec": 365,
+          "hc_actual_exec": 354,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 369,
+          "paused": 15,
+          "alarm": 12,
+          "pre_alarm": 11,
+          "revision": 13,
+          "used": 384,
+          "hc_raw_exec": 364,
+          "hc_actual_exec": 355,
+          "bad_exec": 0
+        },
+        "motive": {
+          "目标一致": 80,
+          "跳过": 188,
+          "质疑": 74,
+          "辨识": 13,
+          "折中": 12,
+          "无差异": 17
+        },
+        "pre_decided_Q": 4
+      },
+      "W": {
+        "adaptive": {
+          "n": 384,
+          "hit": 316,
+          "paused": 5,
+          "alarm": 5,
+          "pre_alarm": 3,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 64,
+          "hc_actual_exec": 68,
+          "bad_exec": 63,
+          "would_hit_no_alarm": 4
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 316,
+          "paused": 5,
+          "alarm": 5,
+          "pre_alarm": 3,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 64,
+          "hc_actual_exec": 68,
+          "bad_exec": 63
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 320,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 65,
+          "hc_actual_exec": 69,
+          "bad_exec": 64
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 328,
+          "paused": 6,
+          "alarm": 6,
+          "pre_alarm": 5,
+          "revision": 17,
+          "used": 384,
+          "hc_raw_exec": 56,
+          "hc_actual_exec": 62,
+          "bad_exec": 50
+        },
+        "skip": {
+          "n": 384,
+          "hit": 225,
+          "paused": 6,
+          "alarm": 6,
+          "pre_alarm": 3,
+          "revision": 12,
+          "used": 0,
+          "hc_raw_exec": 1,
+          "hc_actual_exec": 4,
+          "bad_exec": 153
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 325,
+          "paused": 3,
+          "alarm": 3,
+          "pre_alarm": 3,
+          "revision": 14,
+          "used": 384,
+          "hc_raw_exec": 34,
+          "hc_actual_exec": 41,
+          "bad_exec": 56
+        },
+        "motive": {
+          "辨识": 378,
+          "折中": 6
+        },
+        "pre_decided_Q": 0
+      },
+      "S": {
+        "adaptive": {
+          "n": 384,
+          "hit": 353,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 254,
+          "hc_actual_exec": 251,
+          "bad_exec": 27,
+          "would_hit_no_alarm": 4
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 353,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 257,
+          "hc_actual_exec": 254,
+          "bad_exec": 27
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 357,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 256,
+          "hc_actual_exec": 253,
+          "bad_exec": 27
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 337,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 117,
+          "hc_actual_exec": 127,
+          "bad_exec": 38
+        },
+        "skip": {
+          "n": 384,
+          "hit": 376,
+          "paused": 8,
+          "alarm": 8,
+          "pre_alarm": 4,
+          "revision": 19,
+          "used": 0,
+          "hc_raw_exec": 4,
+          "hc_actual_exec": 5,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 353,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 188,
+          "hc_actual_exec": 197,
+          "bad_exec": 27
+        },
+        "motive": {
+          "辨识": 372,
+          "折中": 10,
+          "质疑": 2
+        },
+        "pre_decided_Q": 1
+      },
+      "F": {
+        "adaptive": {
+          "n": 384,
+          "hit": 353,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 208,
+          "hc_actual_exec": 213,
+          "bad_exec": 22,
+          "would_hit_no_alarm": 9
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 353,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 208,
+          "hc_actual_exec": 213,
+          "bad_exec": 22
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 362,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 216,
+          "hc_actual_exec": 220,
+          "bad_exec": 22
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 348,
+          "paused": 14,
+          "alarm": 14,
+          "pre_alarm": 12,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 208,
+          "hc_actual_exec": 213,
+          "bad_exec": 22
+        },
+        "skip": {
+          "n": 384,
+          "hit": 365,
+          "paused": 11,
+          "alarm": 11,
+          "pre_alarm": 8,
+          "revision": 19,
+          "used": 0,
+          "hc_raw_exec": 65,
+          "hc_actual_exec": 59,
+          "bad_exec": 8
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 353,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 213,
+          "hc_actual_exec": 218,
+          "bad_exec": 22
+        },
+        "motive": {
+          "辨识": 370,
+          "折中": 10,
+          "质疑": 4
+        },
+        "pre_decided_Q": 1
+      },
+      "G": {
+        "adaptive": {
+          "n": 384,
+          "hit": 86,
+          "paused": 298,
+          "alarm": 298,
+          "pre_alarm": 280,
+          "revision": 14,
+          "used": 289,
+          "hc_raw_exec": 61,
+          "hc_actual_exec": 63,
+          "bad_exec": 0,
+          "would_hit_no_alarm": 292
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 83,
+          "paused": 301,
+          "alarm": 301,
+          "pre_alarm": 282,
+          "revision": 14,
+          "used": 384,
+          "hc_raw_exec": 59,
+          "hc_actual_exec": 61,
+          "bad_exec": 0
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 378,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 208,
+          "used": 289,
+          "hc_raw_exec": 139,
+          "hc_actual_exec": 278,
+          "bad_exec": 6
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 75,
+          "paused": 309,
+          "alarm": 309,
+          "pre_alarm": 287,
+          "revision": 11,
+          "used": 289,
+          "hc_raw_exec": 44,
+          "hc_actual_exec": 40,
+          "bad_exec": 0
+        },
+        "skip": {
+          "n": 384,
+          "hit": 73,
+          "paused": 311,
+          "alarm": 311,
+          "pre_alarm": 282,
+          "revision": 6,
+          "used": 0,
+          "hc_raw_exec": 34,
+          "hc_actual_exec": 40,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 84,
+          "paused": 300,
+          "alarm": 300,
+          "pre_alarm": 279,
+          "revision": 17,
+          "used": 384,
+          "hc_raw_exec": 44,
+          "hc_actual_exec": 51,
+          "bad_exec": 0
+        },
+        "motive": {
+          "原本已失配": 92,
+          "质疑": 170,
+          "辨识": 75,
+          "折中": 39,
+          "目标一致": 5,
+          "跳过": 3
+        },
+        "pre_decided_Q": 145
+      },
+      "B": {
+        "adaptive": {
+          "n": 384,
+          "hit": 28,
+          "paused": 262,
+          "alarm": 261,
+          "pre_alarm": 180,
+          "revision": 5,
+          "used": 244,
+          "hc_raw_exec": 111,
+          "hc_actual_exec": 110,
+          "bad_exec": 94,
+          "would_hit_no_alarm": 9
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 28,
+          "paused": 266,
+          "alarm": 265,
+          "pre_alarm": 184,
+          "revision": 4,
+          "used": 384,
+          "hc_raw_exec": 109,
+          "hc_actual_exec": 109,
+          "bad_exec": 90
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 37,
+          "paused": 179,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 11,
+          "used": 244,
+          "hc_raw_exec": 194,
+          "hc_actual_exec": 193,
+          "bad_exec": 168
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 328,
+          "paused": 22,
+          "alarm": 15,
+          "pre_alarm": 9,
+          "revision": 6,
+          "used": 248,
+          "hc_raw_exec": 284,
+          "hc_actual_exec": 284,
+          "bad_exec": 34
+        },
+        "skip": {
+          "n": 384,
+          "hit": 28,
+          "paused": 191,
+          "alarm": 187,
+          "pre_alarm": 184,
+          "revision": 6,
+          "used": 0,
+          "hc_raw_exec": 3,
+          "hc_actual_exec": 2,
+          "bad_exec": 165
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 21,
+          "paused": 280,
+          "alarm": 279,
+          "pre_alarm": 180,
+          "revision": 5,
+          "used": 384,
+          "hc_raw_exec": 94,
+          "hc_actual_exec": 94,
+          "bad_exec": 83
+        },
+        "motive": {
+          "原本已失配": 139,
+          "无差异": 12,
+          "辨识": 194,
+          "目标一致": 31,
+          "折中": 6,
+          "跳过": 1,
+          "质疑": 1
+        },
+        "pre_decided_Q": 0
+      },
+      "U": {
+        "adaptive": {
+          "n": 384,
+          "hit": 165,
+          "paused": 164,
+          "alarm": 164,
+          "pre_alarm": 140,
+          "revision": 35,
+          "used": 359,
+          "hc_raw_exec": 186,
+          "hc_actual_exec": 176,
+          "bad_exec": 55,
+          "would_hit_no_alarm": 104
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 171,
+          "paused": 167,
+          "alarm": 167,
+          "pre_alarm": 143,
+          "revision": 34,
+          "used": 384,
+          "hc_raw_exec": 184,
+          "hc_actual_exec": 186,
+          "bad_exec": 46
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 269,
+          "paused": 2,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 117,
+          "used": 359,
+          "hc_raw_exec": 346,
+          "hc_actual_exec": 295,
+          "bad_exec": 113
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 163,
+          "paused": 171,
+          "alarm": 171,
+          "pre_alarm": 151,
+          "revision": 34,
+          "used": 359,
+          "hc_raw_exec": 181,
+          "hc_actual_exec": 184,
+          "bad_exec": 50
+        },
+        "skip": {
+          "n": 384,
+          "hit": 154,
+          "paused": 172,
+          "alarm": 172,
+          "pre_alarm": 143,
+          "revision": 23,
+          "used": 0,
+          "hc_raw_exec": 156,
+          "hc_actual_exec": 134,
+          "bad_exec": 58
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 171,
+          "paused": 158,
+          "alarm": 158,
+          "pre_alarm": 138,
+          "revision": 35,
+          "used": 384,
+          "hc_raw_exec": 186,
+          "hc_actual_exec": 189,
+          "bad_exec": 55
+        },
+        "motive": {
+          "质疑": 101,
+          "辨识": 176,
+          "原本已失配": 25,
+          "目标一致": 71,
+          "无差异": 6,
+          "折中": 5
+        },
+        "pre_decided_Q": 28
+      }
+    },
+    "motives": {
+      "原本已失配": {
+        "n": 256,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 256,
+        "different_action": 0,
+        "locked": 256,
+        "alarms": 256
+      },
+      "折中": {
+        "n": 88,
+        "win": 1,
+        "loss": 0,
+        "different_probe": 88,
+        "different_action": 8,
+        "locked": 49,
+        "alarms": 51
+      },
+      "无差异": {
+        "n": 35,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 19,
+        "different_action": 0,
+        "locked": 19,
+        "alarms": 20
+      },
+      "目标一致": {
+        "n": 187,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 0,
+        "different_action": 0,
+        "locked": 108,
+        "alarms": 110
+      },
+      "质疑": {
+        "n": 352,
+        "win": 8,
+        "loss": 15,
+        "different_probe": 352,
+        "different_action": 40,
+        "locked": 179,
+        "alarms": 204
+      },
+      "跳过": {
+        "n": 192,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 192,
+        "different_action": 6,
+        "locked": 0,
+        "alarms": 0
+      },
+      "辨识": {
+        "n": 1578,
+        "win": 2,
+        "loss": 0,
+        "different_probe": 0,
+        "different_action": 6,
+        "locked": 15,
+        "alarms": 112
+      }
+    },
+    "total": {
+      "n": 2688,
+      "win": 11,
+      "loss": 15,
+      "different_probe": 907,
+      "different_action": 60,
+      "locked": 626,
+      "alarms": 753
+    },
+    "contested": {
+      "n": 2072,
+      "win": 11,
+      "loss": 15,
+      "different_probe": 494,
+      "different_action": 54,
+      "locked": 243,
+      "alarms": 367
+    },
+    "changes": {
+      "J": 0,
+      "action": 0,
+      "hit": 0,
+      "map_exec": 0,
+      "conf_exec": 0,
+      "alarm": 0
+    },
+    "comparisons": {
+      "pure_d": {
+        "pp": -0.1488095238095238,
+        "ci": [
+          -0.6233723958333333,
+          0.2976190476190476
+        ],
+        "published": {
+          "diff_pp": -0.15058779761904761,
+          "ci_low_pp": -0.6324404761904762,
+          "ci_high_pp": 0.3348214285714285,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.11160714285714285,
+            "10812": -0.2232142857142857,
+            "10813": -0.33482142857142855
+          },
+          "direction_all_positive": false
+        }
+      },
+      "fixed_w_0": {
+        "pp": -0.11160714285714285,
+        "ci": [
+          -0.5580357142857143,
+          0.3348214285714286
+        ],
+        "published": {
+          "diff_pp": -0.11293154761904761,
+          "ci_low_pp": -0.5580357142857142,
+          "ci_high_pp": 0.33482142857142855,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.0,
+            "10812": -0.11160714285714285,
+            "10813": -0.2232142857142857
+          },
+          "direction_all_positive": false
+        }
+      },
+      "strong_action": {
+        "pp": 1.3764880952380951,
+        "ci": [
+          0.40922619047619047,
+          2.455357142857143
+        ],
+        "published": {
+          "diff_pp": 1.3720684523809523,
+          "ci_low_pp": 0.29761904761904767,
+          "ci_high_pp": 2.4553571428571423,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": true,
+          "per_seed_diff_pp": {
+            "10811": 1.4508928571428572,
+            "10812": 0.78125,
+            "10813": 1.8973214285714284
+          },
+          "direction_all_positive": true
+        }
+      },
+      "shuffled_w": {
+        "pp": 0.2976190476190476,
+        "ci": [
+          -0.40922619047619047,
+          1.0044642857142858
+        ],
+        "published": {
+          "diff_pp": 0.2985044642857142,
+          "ci_low_pp": -0.4092261904761904,
+          "ci_high_pp": 1.0325985863095373,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.2232142857142857,
+            "10812": 0.6696428571428571,
+            "10813": 0.0
+          },
+          "direction_all_positive": false
+        }
+      }
+    },
+    "scenes": {
+      "E10811-194": {
+        "group": "W",
+        "J": 2.966667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 2,
+        "map_exec": "W",
+        "conf_exec": 0.812814
+      },
+      "E10811-775": {
+        "group": "U",
+        "J": null,
+        "alarm": true,
+        "executed": false,
+        "hit": false,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 1.0
+      },
+      "E10811-778": {
+        "group": "U",
+        "J": 2.666667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 0.999978
+      },
+      "E10811-768": {
+        "group": "U",
+        "J": 3.1,
+        "alarm": false,
+        "executed": true,
+        "hit": false,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 1.0
+      },
+      "E10811-1": {
+        "group": "N",
+        "J": 3.666667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": -1,
+        "map_exec": "N",
+        "conf_exec": 1.0
+      },
+      "E10811-512": {
+        "group": "G",
+        "J": null,
+        "alarm": true,
+        "executed": false,
+        "hit": false,
+        "action": -1,
+        "map_exec": "S",
+        "conf_exec": 0.494376
+      },
+      "E10811-13": {
+        "group": "N",
+        "J": 2.666667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 4,
+        "map_exec": "N",
+        "conf_exec": 0.999989
+      }
+    }
+  },
+  "fix": {
+    "methods": {
+      "skip": {
+        "n": 2688,
+        "hit": 1591,
+        "paused": 712,
+        "alarm": 708,
+        "pre_alarm": 635,
+        "revision": 99,
+        "used": 0,
+        "hc_raw_exec": 602,
+        "hc_actual_exec": 570,
+        "bad_exec": 385
+      },
+      "fixed_0": {
+        "n": 2688,
+        "hit": 1652,
+        "paused": 696,
+        "alarm": 693,
+        "pre_alarm": 635,
+        "revision": 128,
+        "used": 2688,
+        "hc_raw_exec": 1192,
+        "hc_actual_exec": 1174,
+        "bad_exec": 340
+      },
+      "fixed_1": {
+        "n": 2688,
+        "hit": 1686,
+        "paused": 671,
+        "alarm": 668,
+        "pre_alarm": 595,
+        "revision": 136,
+        "used": 2688,
+        "hc_raw_exec": 1223,
+        "hc_actual_exec": 1242,
+        "bad_exec": 331
+      },
+      "fixed_2": {
+        "n": 2688,
+        "hit": 1687,
+        "paused": 766,
+        "alarm": 765,
+        "pre_alarm": 623,
+        "revision": 130,
+        "used": 2688,
+        "hc_raw_exec": 1107,
+        "hc_actual_exec": 1123,
+        "bad_exec": 235
+      },
+      "fixed_3": {
+        "n": 2688,
+        "hit": 1675,
+        "paused": 798,
+        "alarm": 797,
+        "pre_alarm": 615,
+        "revision": 133,
+        "used": 2688,
+        "hc_raw_exec": 990,
+        "hc_actual_exec": 1014,
+        "bad_exec": 215
+      },
+      "fixed_4": {
+        "n": 2688,
+        "hit": 1666,
+        "paused": 853,
+        "alarm": 853,
+        "pre_alarm": 623,
+        "revision": 125,
+        "used": 2688,
+        "hc_raw_exec": 896,
+        "hc_actual_exec": 869,
+        "bad_exec": 169
+      },
+      "pure_d": {
+        "n": 2688,
+        "hit": 1680,
+        "paused": 763,
+        "alarm": 762,
+        "pre_alarm": 635,
+        "revision": 129,
+        "used": 2688,
+        "hc_raw_exec": 1205,
+        "hc_actual_exec": 1212,
+        "bad_exec": 245
+      },
+      "pure_q": {
+        "n": 2688,
+        "hit": 1663,
+        "paused": 853,
+        "alarm": 853,
+        "pre_alarm": 626,
+        "revision": 122,
+        "used": 2432,
+        "hc_raw_exec": 908,
+        "hc_actual_exec": 889,
+        "bad_exec": 172
+      },
+      "fixed_w_0": {
+        "n": 2688,
+        "hit": 1678,
+        "paused": 763,
+        "alarm": 762,
+        "pre_alarm": 635,
+        "revision": 127,
+        "used": 1904,
+        "hc_raw_exec": 1201,
+        "hc_actual_exec": 1202,
+        "bad_exec": 247
+      },
+      "fixed_w_0.25": {
+        "n": 2688,
+        "hit": 1686,
+        "paused": 754,
+        "alarm": 753,
+        "pre_alarm": 626,
+        "revision": 131,
+        "used": 2432,
+        "hc_raw_exec": 1211,
+        "hc_actual_exec": 1212,
+        "bad_exec": 248
+      },
+      "fixed_w_0.5": {
+        "n": 2688,
+        "hit": 1674,
+        "paused": 761,
+        "alarm": 760,
+        "pre_alarm": 626,
+        "revision": 129,
+        "used": 2432,
+        "hc_raw_exec": 1194,
+        "hc_actual_exec": 1185,
+        "bad_exec": 253
+      },
+      "fixed_w_0.75": {
+        "n": 2688,
+        "hit": 1667,
+        "paused": 791,
+        "alarm": 790,
+        "pre_alarm": 623,
+        "revision": 129,
+        "used": 2432,
+        "hc_raw_exec": 1094,
+        "hc_actual_exec": 1091,
+        "bad_exec": 230
+      },
+      "fixed_w_1": {
+        "n": 2688,
+        "hit": 1663,
+        "paused": 853,
+        "alarm": 853,
+        "pre_alarm": 626,
+        "revision": 122,
+        "used": 2432,
+        "hc_raw_exec": 908,
+        "hc_actual_exec": 889,
+        "bad_exec": 172
+      },
+      "adaptive": {
+        "n": 2688,
+        "hit": 1683,
+        "paused": 754,
+        "alarm": 753,
+        "pre_alarm": 626,
+        "revision": 131,
+        "used": 2240,
+        "hc_raw_exec": 1205,
+        "hc_actual_exec": 1193,
+        "bad_exec": 251
+      },
+      "no_alarm_forced": {
+        "n": 2688,
+        "hit": 2113,
+        "paused": 170,
+        "alarm": 0,
+        "pre_alarm": 0,
+        "revision": 426,
+        "used": 2240,
+        "hc_raw_exec": 1575,
+        "hc_actual_exec": 1630,
+        "bad_exec": 405
+      },
+      "all_pause": {
+        "n": 2688,
+        "hit": 0,
+        "paused": 2688,
+        "alarm": 2688,
+        "pre_alarm": 0,
+        "revision": 0,
+        "used": 0,
+        "hc_raw_exec": 0,
+        "hc_actual_exec": 0,
+        "bad_exec": 0
+      },
+      "d_history_alarm": {
+        "n": 2688,
+        "hit": 1647,
+        "paused": 800,
+        "alarm": 799,
+        "pre_alarm": 635,
+        "revision": 127,
+        "used": 2688,
+        "hc_raw_exec": 1176,
+        "hc_actual_exec": 1182,
+        "bad_exec": 241
+      },
+      "extended_bma": {
+        "n": 2688,
+        "hit": 1952,
+        "paused": 541,
+        "alarm": 535,
+        "pre_alarm": 480,
+        "revision": 128,
+        "used": 2242,
+        "hc_raw_exec": 1217,
+        "hc_actual_exec": 1243,
+        "bad_exec": 195
+      },
+      "strong_action": {
+        "n": 2688,
+        "hit": 1662,
+        "paused": 807,
+        "alarm": 806,
+        "pre_alarm": 635,
+        "revision": 108,
+        "used": 1416,
+        "hc_raw_exec": 943,
+        "hc_actual_exec": 943,
+        "bad_exec": 219
+      },
+      "shuffled_w": {
+        "n": 2688,
+        "hit": 1670,
+        "paused": 788,
+        "alarm": 787,
+        "pre_alarm": 635,
+        "revision": 122,
+        "used": 2110,
+        "hc_raw_exec": 1152,
+        "hc_actual_exec": 1150,
+        "bad_exec": 230
+      }
+    },
+    "groups": {
+      "N": {
+        "adaptive": {
+          "n": 384,
+          "hit": 372,
+          "paused": 12,
+          "alarm": 12,
+          "pre_alarm": 11,
+          "revision": 15,
+          "used": 196,
+          "hc_raw_exec": 369,
+          "hc_actual_exec": 356,
+          "bad_exec": 0,
+          "would_hit_no_alarm": 12
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 373,
+          "paused": 11,
+          "alarm": 11,
+          "pre_alarm": 11,
+          "revision": 15,
+          "used": 384,
+          "hc_raw_exec": 371,
+          "hc_actual_exec": 364,
+          "bad_exec": 0
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 384,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 16,
+          "used": 196,
+          "hc_raw_exec": 381,
+          "hc_actual_exec": 368,
+          "bad_exec": 0
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 365,
+          "paused": 11,
+          "alarm": 11,
+          "pre_alarm": 8,
+          "revision": 16,
+          "used": 194,
+          "hc_raw_exec": 368,
+          "hc_actual_exec": 364,
+          "bad_exec": 8
+        },
+        "skip": {
+          "n": 384,
+          "hit": 371,
+          "paused": 13,
+          "alarm": 13,
+          "pre_alarm": 11,
+          "revision": 14,
+          "used": 0,
+          "hc_raw_exec": 368,
+          "hc_actual_exec": 356,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 372,
+          "paused": 12,
+          "alarm": 12,
+          "pre_alarm": 11,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 369,
+          "hc_actual_exec": 356,
+          "bad_exec": 0
+        },
+        "motive": {
+          "目标一致": 80,
+          "跳过": 188,
+          "质疑": 74,
+          "辨识": 13,
+          "折中": 12,
+          "无差异": 17
+        },
+        "pre_decided_Q": 4
+      },
+      "W": {
+        "adaptive": {
+          "n": 384,
+          "hit": 316,
+          "paused": 5,
+          "alarm": 5,
+          "pre_alarm": 3,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 47,
+          "hc_actual_exec": 50,
+          "bad_exec": 63,
+          "would_hit_no_alarm": 4
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 316,
+          "paused": 5,
+          "alarm": 5,
+          "pre_alarm": 3,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 47,
+          "hc_actual_exec": 50,
+          "bad_exec": 63
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 320,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 16,
+          "used": 384,
+          "hc_raw_exec": 48,
+          "hc_actual_exec": 51,
+          "bad_exec": 64
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 328,
+          "paused": 6,
+          "alarm": 6,
+          "pre_alarm": 5,
+          "revision": 17,
+          "used": 384,
+          "hc_raw_exec": 42,
+          "hc_actual_exec": 49,
+          "bad_exec": 50
+        },
+        "skip": {
+          "n": 384,
+          "hit": 221,
+          "paused": 6,
+          "alarm": 6,
+          "pre_alarm": 3,
+          "revision": 12,
+          "used": 0,
+          "hc_raw_exec": 1,
+          "hc_actual_exec": 5,
+          "bad_exec": 157
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 328,
+          "paused": 3,
+          "alarm": 3,
+          "pre_alarm": 3,
+          "revision": 14,
+          "used": 384,
+          "hc_raw_exec": 27,
+          "hc_actual_exec": 35,
+          "bad_exec": 53
+        },
+        "motive": {
+          "辨识": 378,
+          "折中": 6
+        },
+        "pre_decided_Q": 0
+      },
+      "S": {
+        "adaptive": {
+          "n": 384,
+          "hit": 355,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 250,
+          "hc_actual_exec": 248,
+          "bad_exec": 25,
+          "would_hit_no_alarm": 4
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 355,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 253,
+          "hc_actual_exec": 251,
+          "bad_exec": 25
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 359,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 25,
+          "used": 384,
+          "hc_raw_exec": 252,
+          "hc_actual_exec": 250,
+          "bad_exec": 25
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 341,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 112,
+          "hc_actual_exec": 121,
+          "bad_exec": 34
+        },
+        "skip": {
+          "n": 384,
+          "hit": 376,
+          "paused": 8,
+          "alarm": 8,
+          "pre_alarm": 4,
+          "revision": 19,
+          "used": 0,
+          "hc_raw_exec": 2,
+          "hc_actual_exec": 5,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 355,
+          "paused": 4,
+          "alarm": 4,
+          "pre_alarm": 4,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 187,
+          "hc_actual_exec": 197,
+          "bad_exec": 25
+        },
+        "motive": {
+          "辨识": 372,
+          "折中": 10,
+          "质疑": 2
+        },
+        "pre_decided_Q": 1
+      },
+      "F": {
+        "adaptive": {
+          "n": 384,
+          "hit": 353,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 199,
+          "hc_actual_exec": 204,
+          "bad_exec": 22,
+          "would_hit_no_alarm": 9
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 354,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 199,
+          "hc_actual_exec": 204,
+          "bad_exec": 21
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 362,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 207,
+          "hc_actual_exec": 211,
+          "bad_exec": 22
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 348,
+          "paused": 14,
+          "alarm": 14,
+          "pre_alarm": 12,
+          "revision": 21,
+          "used": 384,
+          "hc_raw_exec": 200,
+          "hc_actual_exec": 205,
+          "bad_exec": 22
+        },
+        "skip": {
+          "n": 384,
+          "hit": 366,
+          "paused": 11,
+          "alarm": 11,
+          "pre_alarm": 8,
+          "revision": 19,
+          "used": 0,
+          "hc_raw_exec": 49,
+          "hc_actual_exec": 42,
+          "bad_exec": 7
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 352,
+          "paused": 9,
+          "alarm": 9,
+          "pre_alarm": 8,
+          "revision": 22,
+          "used": 384,
+          "hc_raw_exec": 204,
+          "hc_actual_exec": 210,
+          "bad_exec": 23
+        },
+        "motive": {
+          "辨识": 370,
+          "折中": 10,
+          "质疑": 4
+        },
+        "pre_decided_Q": 1
+      },
+      "G": {
+        "adaptive": {
+          "n": 384,
+          "hit": 86,
+          "paused": 298,
+          "alarm": 298,
+          "pre_alarm": 280,
+          "revision": 14,
+          "used": 289,
+          "hc_raw_exec": 49,
+          "hc_actual_exec": 54,
+          "bad_exec": 0,
+          "would_hit_no_alarm": 295
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 83,
+          "paused": 301,
+          "alarm": 301,
+          "pre_alarm": 282,
+          "revision": 14,
+          "used": 384,
+          "hc_raw_exec": 47,
+          "hc_actual_exec": 52,
+          "bad_exec": 0
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 381,
+          "paused": 0,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 208,
+          "used": 289,
+          "hc_raw_exec": 145,
+          "hc_actual_exec": 260,
+          "bad_exec": 3
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 75,
+          "paused": 309,
+          "alarm": 309,
+          "pre_alarm": 287,
+          "revision": 11,
+          "used": 289,
+          "hc_raw_exec": 38,
+          "hc_actual_exec": 41,
+          "bad_exec": 0
+        },
+        "skip": {
+          "n": 384,
+          "hit": 73,
+          "paused": 311,
+          "alarm": 311,
+          "pre_alarm": 282,
+          "revision": 6,
+          "used": 0,
+          "hc_raw_exec": 35,
+          "hc_actual_exec": 37,
+          "bad_exec": 0
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 84,
+          "paused": 300,
+          "alarm": 300,
+          "pre_alarm": 279,
+          "revision": 17,
+          "used": 384,
+          "hc_raw_exec": 44,
+          "hc_actual_exec": 46,
+          "bad_exec": 0
+        },
+        "motive": {
+          "原本已失配": 92,
+          "质疑": 170,
+          "辨识": 75,
+          "折中": 39,
+          "目标一致": 5,
+          "跳过": 3
+        },
+        "pre_decided_Q": 145
+      },
+      "B": {
+        "adaptive": {
+          "n": 384,
+          "hit": 28,
+          "paused": 262,
+          "alarm": 261,
+          "pre_alarm": 180,
+          "revision": 5,
+          "used": 244,
+          "hc_raw_exec": 111,
+          "hc_actual_exec": 110,
+          "bad_exec": 94,
+          "would_hit_no_alarm": 2
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 28,
+          "paused": 266,
+          "alarm": 265,
+          "pre_alarm": 184,
+          "revision": 4,
+          "used": 384,
+          "hc_raw_exec": 109,
+          "hc_actual_exec": 109,
+          "bad_exec": 90
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 30,
+          "paused": 169,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 21,
+          "used": 244,
+          "hc_raw_exec": 204,
+          "hc_actual_exec": 202,
+          "bad_exec": 185
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 328,
+          "paused": 21,
+          "alarm": 15,
+          "pre_alarm": 9,
+          "revision": 7,
+          "used": 248,
+          "hc_raw_exec": 282,
+          "hc_actual_exec": 283,
+          "bad_exec": 35
+        },
+        "skip": {
+          "n": 384,
+          "hit": 28,
+          "paused": 191,
+          "alarm": 187,
+          "pre_alarm": 184,
+          "revision": 6,
+          "used": 0,
+          "hc_raw_exec": 3,
+          "hc_actual_exec": 2,
+          "bad_exec": 165
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 22,
+          "paused": 280,
+          "alarm": 279,
+          "pre_alarm": 180,
+          "revision": 5,
+          "used": 384,
+          "hc_raw_exec": 94,
+          "hc_actual_exec": 94,
+          "bad_exec": 82
+        },
+        "motive": {
+          "原本已失配": 139,
+          "无差异": 12,
+          "辨识": 194,
+          "目标一致": 31,
+          "折中": 6,
+          "跳过": 1,
+          "质疑": 1
+        },
+        "pre_decided_Q": 0
+      },
+      "U": {
+        "adaptive": {
+          "n": 384,
+          "hit": 173,
+          "paused": 164,
+          "alarm": 164,
+          "pre_alarm": 140,
+          "revision": 35,
+          "used": 359,
+          "hc_raw_exec": 180,
+          "hc_actual_exec": 171,
+          "bad_exec": 47,
+          "would_hit_no_alarm": 104
+        },
+        "pure_d": {
+          "n": 384,
+          "hit": 171,
+          "paused": 167,
+          "alarm": 167,
+          "pre_alarm": 143,
+          "revision": 34,
+          "used": 384,
+          "hc_raw_exec": 179,
+          "hc_actual_exec": 182,
+          "bad_exec": 46
+        },
+        "no_alarm_forced": {
+          "n": 384,
+          "hit": 277,
+          "paused": 1,
+          "alarm": 0,
+          "pre_alarm": 0,
+          "revision": 118,
+          "used": 359,
+          "hc_raw_exec": 338,
+          "hc_actual_exec": 288,
+          "bad_exec": 106
+        },
+        "extended_bma": {
+          "n": 384,
+          "hit": 167,
+          "paused": 171,
+          "alarm": 171,
+          "pre_alarm": 151,
+          "revision": 34,
+          "used": 359,
+          "hc_raw_exec": 175,
+          "hc_actual_exec": 180,
+          "bad_exec": 46
+        },
+        "skip": {
+          "n": 384,
+          "hit": 156,
+          "paused": 172,
+          "alarm": 172,
+          "pre_alarm": 143,
+          "revision": 23,
+          "used": 0,
+          "hc_raw_exec": 144,
+          "hc_actual_exec": 123,
+          "bad_exec": 56
+        },
+        "fixed_2": {
+          "n": 384,
+          "hit": 174,
+          "paused": 158,
+          "alarm": 158,
+          "pre_alarm": 138,
+          "revision": 35,
+          "used": 384,
+          "hc_raw_exec": 182,
+          "hc_actual_exec": 185,
+          "bad_exec": 52
+        },
+        "motive": {
+          "质疑": 101,
+          "辨识": 176,
+          "原本已失配": 25,
+          "目标一致": 71,
+          "无差异": 6,
+          "折中": 5
+        },
+        "pre_decided_Q": 28
+      }
+    },
+    "motives": {
+      "原本已失配": {
+        "n": 256,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 256,
+        "different_action": 0,
+        "locked": 256,
+        "alarms": 256
+      },
+      "折中": {
+        "n": 88,
+        "win": 1,
+        "loss": 1,
+        "different_probe": 88,
+        "different_action": 8,
+        "locked": 49,
+        "alarms": 51
+      },
+      "无差异": {
+        "n": 35,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 19,
+        "different_action": 0,
+        "locked": 19,
+        "alarms": 20
+      },
+      "目标一致": {
+        "n": 187,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 0,
+        "different_action": 0,
+        "locked": 108,
+        "alarms": 110
+      },
+      "质疑": {
+        "n": 352,
+        "win": 8,
+        "loss": 7,
+        "different_probe": 352,
+        "different_action": 37,
+        "locked": 179,
+        "alarms": 204
+      },
+      "跳过": {
+        "n": 192,
+        "win": 0,
+        "loss": 0,
+        "different_probe": 192,
+        "different_action": 7,
+        "locked": 0,
+        "alarms": 0
+      },
+      "辨识": {
+        "n": 1578,
+        "win": 2,
+        "loss": 0,
+        "different_probe": 0,
+        "different_action": 6,
+        "locked": 15,
+        "alarms": 112
+      }
+    },
+    "total": {
+      "n": 2688,
+      "win": 11,
+      "loss": 8,
+      "different_probe": 907,
+      "different_action": 58,
+      "locked": 626,
+      "alarms": 753
+    },
+    "contested": {
+      "n": 2072,
+      "win": 11,
+      "loss": 8,
+      "different_probe": 494,
+      "different_action": 54,
+      "locked": 243,
+      "alarms": 367
+    },
+    "changes": {
+      "J": 519,
+      "action": 0,
+      "hit": 27,
+      "map_exec": 134,
+      "conf_exec": 2381,
+      "alarm": 0
+    },
+    "comparisons": {
+      "pure_d": {
+        "pp": 0.11160714285714285,
+        "ci": [
+          -0.2604166666666667,
+          0.5208333333333334
+        ],
+        "published": {
+          "diff_pp": 0.1100967261904762,
+          "ci_low_pp": -0.26041666666666663,
+          "ci_high_pp": 0.5208333333333333,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.4464285714285714,
+            "10812": -0.11160714285714285,
+            "10813": 0.0
+          },
+          "direction_all_positive": false
+        }
+      },
+      "fixed_w_0": {
+        "pp": 0.18601190476190474,
+        "ci": [
+          -0.22321428571428573,
+          0.5952380952380952
+        ],
+        "published": {
+          "diff_pp": 0.18553571428571428,
+          "ci_low_pp": -0.18601190476190474,
+          "ci_high_pp": 0.5952380952380952,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.2232142857142857,
+            "10812": 0.11160714285714285,
+            "10813": 0.2232142857142857
+          },
+          "direction_all_positive": true
+        }
+      },
+      "strong_action": {
+        "pp": 0.78125,
+        "ci": [
+          -0.22321428571428573,
+          1.7857142857142858
+        ],
+        "published": {
+          "diff_pp": 0.7820238095238095,
+          "ci_low_pp": -0.1860119047619047,
+          "ci_high_pp": 1.7857142857142856,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.78125,
+            "10812": 0.4464285714285714,
+            "10813": 1.1160714285714286
+          },
+          "direction_all_positive": true
+        }
+      },
+      "shuffled_w": {
+        "pp": 0.4836309523809524,
+        "ci": [
+          -0.22321428571428573,
+          1.1904761904761905
+        ],
+        "published": {
+          "diff_pp": 0.48434523809523805,
+          "ci_low_pp": -0.2232142857142857,
+          "ci_high_pp": 1.218610491071442,
+          "ci_level": 0.9875,
+          "bonferroni_k": 4,
+          "ci_low_gt_zero": false,
+          "per_seed_diff_pp": {
+            "10811": 0.4464285714285714,
+            "10812": 0.78125,
+            "10813": 0.2232142857142857
+          },
+          "direction_all_positive": true
+        }
+      }
+    },
+    "scenes": {
+      "E10811-194": {
+        "group": "W",
+        "J": 2.966667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 2,
+        "map_exec": "W",
+        "conf_exec": 0.789744
+      },
+      "E10811-775": {
+        "group": "U",
+        "J": null,
+        "alarm": true,
+        "executed": false,
+        "hit": false,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 0.999999
+      },
+      "E10811-778": {
+        "group": "U",
+        "J": 2.666667,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 0.999052
+      },
+      "E10811-768": {
+        "group": "U",
+        "J": 3.1,
+        "alarm": false,
+        "executed": true,
+        "hit": false,
+        "action": 4,
+        "map_exec": "F",
+        "conf_exec": 1.0
+      },
+      "E10811-1": {
+        "group": "N",
+        "J": 3.733333,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": -1,
+        "map_exec": "N",
+        "conf_exec": 0.999994
+      },
+      "E10811-512": {
+        "group": "G",
+        "J": null,
+        "alarm": true,
+        "executed": false,
+        "hit": false,
+        "action": -1,
+        "map_exec": "N",
+        "conf_exec": 0.395456
+      },
+      "E10811-13": {
+        "group": "N",
+        "J": 2.7,
+        "alarm": false,
+        "executed": true,
+        "hit": true,
+        "action": 4,
+        "map_exec": "N",
+        "conf_exec": 0.999917
+      }
+    }
+  }
+}

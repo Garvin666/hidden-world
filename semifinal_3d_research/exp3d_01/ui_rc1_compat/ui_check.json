@@ -1,0 +1,278 @@
+{
+  "schema": "demo-v021-ui-check-01",
+  "checked_at": "2026-12-30T10:11:54+0800",
+  "html": "index_3d.html",
+  "html_sha256": "f10e123da8b609fb0ff9833965570d1c94499eedc2ab45fd449838ac34d974cd",
+  "offline": true,
+  "passed": true,
+  "checks": {
+    "zero_external_urls": true,
+    "zero_private_paths": true,
+    "no_leftover_placeholders": true,
+    "labels_mechanism_vs_replay": true,
+    "has_paired_preset_labels": true,
+    "act1_locks_neural_prediction": true,
+    "act1_twin_changes_prediction": true,
+    "act1_reveal_runs": true,
+    "act2_probe_runs_once": true,
+    "act2_probe_change_forces_restart": true,
+    "act2_new_control_runs_after_relock": true,
+    "act2_reset_restores": true,
+    "act3_subtabs_visible": true,
+    "paired_sealed_prediction_identical": true,
+    "paired_free_readings_identical_internal": true,
+    "paired_free_readings_analytic": true,
+    "paired_display_error_le_1mm": true,
+    "pairF_verify_passes": true,
+    "pairB_verify_rejects_attribution": true,
+    "truth_only_after_decision": true,
+    "unused_fields_hidden": true,
+    "bias_exact_not_slider_rounded": true,
+    "preset_switch_invalidates_clears": true,
+    "b_seal_has_no_previous_state": true,
+    "param_change_after_seal_invalidates": true,
+    "reset_syncs_labels_canvas_hints_buttons": true,
+    "double_click_single_budget": true,
+    "reseal_only_starts_next_round": true,
+    "reseal_reallows_one_probe": true,
+    "same_seed_replays_identically": true,
+    "mu030_within_interval_missed_detection": true,
+    "normal_world_within_no_trigger": true,
+    "replay_visible": true,
+    "replay_six_cases_68_rows": true,
+    "replay_case_190_and_640_text": true,
+    "replay_method_toggle": true,
+    "formal_results_table_5_methods": true,
+    "tab_switching": true,
+    "narrow_screen_no_horizontal_overflow": true,
+    "zero_network_requests": true,
+    "zero_console_errors": true
+  },
+  "details": {
+    "static": {
+      "html": "index_3d.html",
+      "html_bytes": 1182232,
+      "external_url_hits": 0,
+      "private_path_hits": 0
+    },
+    "act1": {
+      "neural_inputs_from_locked_message": "公共停距 0.443 m；B 额外测得反弹停点 0.134 m。A 与 B 的预测冲量分别为 3.43 / 3.20 N·s。",
+      "after_reveal": "A 未命中（终点 0.135 m，误差 0.210 m）　|　B 命中（终点 0.315 m，误差 0.030 m）",
+      "after_twin": "公共停距 0.443 m；B 额外测得反弹停点 0.383 m。A 与 B 的预测冲量分别为 3.43 / 4.00 N·s。",
+      "path": "frozen HW-02 NumPy MLP weights (results/nn01/*.npz) embedded"
+    },
+    "act2": {
+      "locked": "第 1 轮封存：常规预测 -0.156 m；实测 0.024 m（残差 0.180 m）。仅凭单次同墙读数后验：pW=0.50, pS=0.50, pN=0.00。理想无噪声时 W(e=0.55) 与 S 读数完全相同（差 < 10⁻¹⁵ m）。本轮只剩 1 次试探。",
+      "probe_retest": "第 1 轮试探 retest 实测 0.015 m → 更新后验：pW=0.50, pS=0.50, pN=0.00。同墙复测后 W 与 S 仍然无法分辨。 本轮探针已耗尽；换试探类别或参数必须重新封存。",
+      "after_change": "旧封存已作废。（试探类别改变） 必须重新点击「1) 封存预测并读常规值」开始新对照；同一轮只允许 1 次试探，多次试探不能合并为一次。",
+      "probe_move_low_after_relock": "第 2 轮试探 move_low 实测 -0.441 m → 更新后验：pW=0.70, pS=0.30, pN=0.00。移墙改变锚点位置打破了对称性。 本轮探针已耗尽；换试探类别或参数必须重新封存。"
+    },
+    "act3_mechanism": {
+      "pairF": {
+        "sealed_msg": "第 1 轮已封存：所有旧解释 N / W / S 对无墙自由滑行 J★=1.6425 N·s 的共同预测均为 0.550 m ± 0.099 m（区间 [0.451, 0.649] m）。尚未读取任何新观测。",
+        "yFree": 0.39285714285714296,
+        "yReg": 0.11235534076015741,
+        "anchor": {
+          "kind": "ood_low",
+          "yFree": 0.39285714285714296,
+          "resid": -0.15714285714285708,
+          "bound": 0.099,
+          "muHat": 0.3499999999999999,
+          "sigMu": 0.04009090909090907,
+          "yPred": 0.1123553407601573,
+          "vBound": 0.22241867110587177
+        },
+        "decision": {
+          "status": "revised",
+          "verifyResid": 1.1102230246251565e-16,
+          "verifyBound": 0.22241867110587177
+        },
+        "scores": {
+          "oldBma": {
+            "action": 3.066666666666667,
+            "x": 0.514880739573865,
+            "hit": true
+          },
+          "active": {
+            "abstain": false,
+            "action": 3.033333333333333,
+            "x": 0.5314287753321336,
+            "hit": true
+          }
+        },
+        "truth": {
+          "group": "ref_friction",
+          "mu_ref": 0.35,
+          "e": 0.65,
+          "a": 0,
+          "s": 1,
+          "seed": 1,
+          "noise": false,
+          "goal": 0.46
+        },
+        "display_free": "读数 0.392857 m，残差 -0.157143 m 超出 ±0.099 m → 触发质疑。仅由公开读数反演 μ̂=0.3500，预测下一次常规读数 0.112355 m，复验容差 ±0.222419 m。暂缓行动，等待独立复验。本轮预算已用 1/1。",
+        "display_done": "独立复验通过 → 只修正参考摩擦。 常规读数 0.112355 m 与摩擦预测 0.112355 m 差 0.000000 ≤ 容差 0.222419 m。写入 μ_ref=0.3500；工件评分的 task_mu=0.24 保持不变。",
+        "display_free_m": 0.392857,
+        "display_reg_m": 0.112355
+      },
+      "pairB": {
+        "sealed_msg": "第 2 轮已封存：所有旧解释 N / W / S 对无墙自由滑行 J★=1.6425 N·s 的共同预测均为 0.550 m ± 0.099 m（区间 [0.451, 0.649] m）。尚未读取任何新观测。",
+        "yFree": 0.3928571428571429,
+        "yReg": -0.31279538007863683,
+        "anchor": {
+          "kind": "ood_low",
+          "yFree": 0.3928571428571429,
+          "resid": -0.15714285714285714,
+          "bound": 0.099,
+          "muHat": 0.35,
+          "sigMu": 0.04009090909090909,
+          "yPred": 0.11235534076015741,
+          "vBound": 0.22241867110587182
+        },
+        "decision": {
+          "status": "unresolved_abstain",
+          "reason": "verify_failed",
+          "verifyResid": 0.42515072083879424,
+          "verifyBound": 0.22241867110587182
+        },
+        "scores": {
+          "oldBma": {
+            "action": 3.5,
+            "x": 0.2832986653830183,
+            "hit": false
+          },
+          "active": {
+            "abstain": true,
+            "hit": false,
+            "action": null,
+            "x": null
+          }
+        },
+        "truth": {
+          "group": "camera_shift",
+          "mu_ref": 0.25,
+          "e": 0.65,
+          "a": -0.15714285714285714,
+          "s": 1,
+          "seed": 1,
+          "noise": false,
+          "goal": 0.46
+        },
+        "display_done": "独立复验失败 → 拒绝摩擦归因，暂停行动（拒答）。 常规读数 -0.312795 m 与摩擦预测 0.112355 m 相差 0.425151 > 容差 0.222419 m。读数与“单纯更高摩擦”矛盾；仅说明较高摩擦这一单一解释证据不足，并未唯一识别相机平移。",
+        "display_free_m": 0.392857,
+        "display_reg_m": -0.312795
+      },
+      "f_done_before_next_enabled": true
+    },
+    "invalidation": {
+      "state": null,
+      "reveal": true,
+      "next": true,
+      "detail": "",
+      "truth": "",
+      "msg": "封存已作废：（参考摩擦 μ_new 改变） 旧分数已清空，执行按钮已禁用。请重新点击「1) 封存共同预测」开始新的一轮（每轮仅 1 次探针）。"
+    },
+    "reset": {
+      "state": null,
+      "reveal": true,
+      "next": true,
+      "detail": "",
+      "truth": "",
+      "stage": "01 / SETUP",
+      "msg": "当前为无噪声配对 F（参考摩擦 μ=0.35，精确值）。点击「1) 封存共同预测」开始：先封存，再揭示同一个自由观测。",
+      "mu_o": "0.350",
+      "goal_o": "0.460",
+      "seed": "1",
+      "noise": "0",
+      "group": "ref_friction",
+      "demo_visible": true,
+      "replay_hidden": true,
+      "f_active": true
+    },
+    "same_seed": {
+      "yFree": 0.38401560387944567,
+      "yReg": 0.0953867068624678
+    },
+    "mu030": {
+      "yFree": 0.4583333333333334,
+      "anchor": {
+        "kind": "within",
+        "yFree": 0.4583333333333334,
+        "resid": -0.09166666666666662,
+        "bound": 0.099
+      },
+      "decision": {
+        "status": "within_old"
+      },
+      "msg": "唯一探针读数 0.458333 m，|残差|=0.091667 ≤ 0.099 m → 未触发假设外：继续闭集 BMA（保留漏检）。本轮预算已用 1/1。"
+    },
+    "normal": {
+      "yFree": 0.55,
+      "yReg": -0.1556525229357797,
+      "decision": {
+        "status": "within_old"
+      },
+      "scores": {
+        "oldBma": {
+          "action": 3.1666666666666665,
+          "x": 0.46415151520015774,
+          "hit": true
+        },
+        "active": {
+          "abstain": false,
+          "action": 3.1666666666666665,
+          "x": 0.46415151520015774,
+          "hit": true
+        }
+      }
+    },
+    "replay": {
+      "cases": {
+        "512": {
+          "info": "#512 · ref_friction · τ=30 · ref_friction 成功案例：检出 → 独立复验通过 → 修正参考摩擦。真值 μ_new≈0.400，估计 μ̂≈0.459：参数精度仍有限，但首窗后 45/45 步命中并恢复任务，须把“任务恢复”与“参数精度”分开表述。当前方法 active_question_revise：窗口命中 4/5 · 执行/拒答 4/1 · 全序列命中 67/68 · 首事件 31 · 首探针 31 · 复验通过@32 · 归因 是 · μ̂ 0.4592 · 探针 1　",
+          "rows": 68
+        },
+        "515": {
+          "info": "#515 · ref_friction · τ=44 · ref_friction 失败案例：漏检（无 OOD 事件；探针读数未越界），但首窗 5/5 仍命中。当前方法 active_question_revise：窗口命中 5/5 · 执行/拒答 5/0 · 全序列命中 65/68 · 首事件 无 · 首探针 45 · 无复验 · 归因 否 · μ̂ — · 探针 1　｜　对照 old_bma：窗口命中 1/5 · 全序列 52/68 · 归因 否",
+          "rows": 68
+        },
+        "519": {
+          "info": "#519 · ref_friction · τ=28 · ref_friction 低信号边界：μ_new≈0.301，锚点读数贴近区间边缘未触发 OOD，保留漏检。当前方法 active_question_revise：窗口命中 5/5 · 执行/拒答 5/0 · 全序列命中 54/68 · 首事件 无 · 首探针 31 · 无复验 · 归因 否 · μ̂ — · 探针 1　｜　对照 old_bma：窗口命中 4/5 · 全序列 67/68 · 归因 否",
+          "rows": 68
+        },
+        "640": {
+          "info": "#640 · camera_shift · τ=43 · camera_shift 反例：锚点低读数触发，次步常规读数与摩擦预测矛盾，独立复验拒绝错误归因并拒答；首窗 0 命中。当前方法 active_question_revise：窗口命中 0/5 · 执行/拒答 1/4 · 全序列命中 31/68 · 首事件 44 · 首探针 44 · 复验失败@45 · 归因 否 · μ̂ — · 探针 1　｜　对照 old_bma：窗口命中 0/5 · 全序列 31/68 · 归因 否",
+          "rows": 68
+        },
+        "143": {
+          "info": "#143 · wall_change · τ=34 · wall_change 却被误写为摩擦：探针读数触发并复验通过，错误写入 μ̂≈0.337，首窗因此 1 步拒答。当前方法 active_question_revise：窗口命中 4/5 · 执行/拒答 4/1 · 全序列命中 66/68 · 首事件 35 · 首探针 35 · 复验通过@36 · 归因 是 · μ̂ 0.3375 · 探针 1　｜　对照 old_bma：窗口命中 5/5 · 全序列 68/68 · 归因 否",
+          "rows": 68
+        },
+        "190": {
+          "info": "#190 · wall_change · τ=20 · wall_change 下无 OOD 误报，但唯一探针被 free_anchor 占用，失去区分挡板与缩放的机会：候选 25/68，旧 BMA 68/68。当前方法 active_question_revise：窗口命中 2/5 · 执行/拒答 5/0 · 全序列命中 25/68 · 首事件 无 · 首探针 21 · 无复验 · 归因 否 · μ̂ — · 探针 1　｜　对照 old_bma：窗口命中 5/5 · 全序列 68/68 · 归因 否",
+          "rows": 68
+        }
+      },
+      "old_bma_info": "#190 · wall_change · τ=20 · wall_change 下无 OOD 误报，但唯一探针被 free_anchor 占用，失去区分挡板与缩放的机会：候选 25/68，旧 BMA 68/68。当前方法 old_bma：窗口命中 5/5 · 执行/拒答 5/0 · 全序列命中 68/68 · 首事件 无 · 首探针 20 · 无复验 · 归因 否 · μ̂ — · 探针 1　｜　对照 active_question_revise：窗口命中 2/5 · 全序列 25/68 · 归因 否",
+      "formal_table_rows": 5
+    },
+    "narrow": {
+      "inner": 390,
+      "scroll": 390,
+      "body": 390
+    },
+    "network": {
+      "requests_total": 1,
+      "non_file_requests": []
+    },
+    "console": {
+      "console_errors": [],
+      "page_errors": []
+    },
+    "versions": {
+      "python": "3.12.4",
+      "playwright": "1.61.0",
+      "chromium": "149.0.7827.55"
+    }
+  }
+}

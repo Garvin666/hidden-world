@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDDEN WORLD · 隐界 | HW-08 辨识、质疑与三维交互</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">HW<span>08</span></div>
+      <div class="titles">
+        <div class="kicker">HIDDEN WORLD · 隐界 &nbsp;|&nbsp; TEAM LATENT &nbsp;|&nbsp; TRACK 01 WORLD MODEL AI</div>
+        <h1>一个知道何时应该质疑自身认知的世界模型<small>一次试探下的辨识、质疑与三维交互</small></h1>
+      </div>
+    </div>
+    <div class="topBadges">
+      <span class="badge accent" id="modeBadge">冻结策略回放</span>
+      <span class="badge" id="inputBadge">输入：标量 · 一维动力学</span>
+      <span class="badge budget" id="budgetBadge">预算 1/1</span>
+    </div>
+  </header>
+
+  <div class="tabrow">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-mode="episodes">正式回放<small>冻结策略 · 7 例</small></button>
+      <button class="tab" data-mode="fixture">教学夹具<small>HW-06 配对 · 四因同史</small></button>
+      <button class="tab" data-mode="manual">手动试探<small>教学演示 · 不计入样本</small></button>
+    </div>
+    <div class="picker" id="scenePick"></div>
+  </div>
+
+  <ol class="stageribbon" id="stages"></ol>
+
+  <main class="grid">
+    <section class="panel" id="leftPanel">
+      <div class="panelHead"><h2>① 世界与观测</h2><span class="phHint" id="leftHint"></span></div>
+      <div class="panelBody" id="leftBody"></div>
+    </section>
+
+    <section class="panel centerPanel">
+      <div class="viewBar">
+        <div class="viewTags">
+          <span class="vtag" id="viewBadge">虚拟传感器视图</span>
+          <span class="vsub" id="viewSub"></span>
+        </div>
+        <div class="viewBtns">
+          <button class="mini" id="btnViewReset">回正视角</button>
+          <button class="mini" id="btnViewTop">俯视</button>
+        </div>
+      </div>
+      <div class="stageWrap" id="stageWrap">
+        <canvas id="gl"></canvas>
+        <canvas id="hud"></canvas>
+        <div class="banner" id="banner" hidden></div>
+        <div class="shotBadge" id="shotBadge" hidden></div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="viewHint">拖拽旋转 · 滚轮缩放</div>
+      </div>
+      <div class="readouts" id="readouts"></div>
+      <div class="controls" id="controls"></div>
+      <div class="stageNote" id="stageNote"></div>
+    </section>
+
+    <section class="panel" id="rightPanel">
+      <div class="panelHead"><h2>② 下一步决策</h2><span class="phHint" id="rightHint"></span></div>
+      <div class="panelBody" id="rightBody"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>HW-08 研究预览 · 所有 AI 决策为 Python 冻结输出；JS 仅重算精确一维运动学用于动画与教学。相机参数与真值只在事后双轨视图出现。</span>
+    <span>接口隔离（单文件不防查看源码）· 离线单文件 · 无外部请求</span>
+  </footer>
+</div>
+<script>window.__HW08_DATA__ = /*__DATA__*/;</script>
+<script>
+/*__PHYSICS__*/
+</script>
+<script>
+/*__BRIDGE__*/
+</script>
+<script>
+/*__RENDER__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

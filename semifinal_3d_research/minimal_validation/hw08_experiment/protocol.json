@@ -1,0 +1,231 @@
+{
+  "protocol_id": "hw08-1",
+  "title": "HIDDEN WORLD HW-08: one probe between identification and refutation (short episodes)",
+  "created": "2026-12-30",
+  "status": "design frozen in freeze.json before formal evaluation; all thresholds are internal engineering choices",
+  "positioning": "A world model that knows when to question its own understanding. Short-episode slice: only the probe-choice decision is tested; no claim of continuous change-point detection.",
+  "write_scope": [
+    "tasks/HW08_01/",
+    "交付/HW08研究预览_01/"
+  ],
+  "not_doing": [
+    "new training",
+    "pixel perception",
+    "modifying frozen hw04/hw05/hw06 or five-person sprint files",
+    "replacing 初赛候选_01",
+    "external submission"
+  ],
+  "episode": {
+    "steps": [
+      "two regular collision readings y1,y2",
+      "choose skip or one free-slide probe x in {0,0.1375,0.275,0.4125,0.55} m",
+      "seal posterior predictive distribution and 95% interval of the next regular reading",
+      "obtain independent regular reading y3",
+      "alarm gate on T=max a(H); interval miss -> local revision",
+      "terminal workpiece: execute one impulse or pause",
+      "score against hidden truth"
+    ],
+    "budget": 1,
+    "skip_costs_no_budget": true,
+    "x0_is_calibration_but_costs_one": true
+  },
+  "physics": {
+    "g": 9.81,
+    "m0": 1.0,
+    "mu0": 0.25,
+    "e0": 0.65,
+    "L0": 0.55,
+    "J0": 3.3,
+    "sigma": 0.045,
+    "term_wall": 0.9,
+    "term_time": 1.4,
+    "tol": 0.085,
+    "actions": {
+      "j_min": 0.5,
+      "j_max": 5.5,
+      "n": 151
+    },
+    "probe_formula": "J(x) = m0 * sqrt(2*mu0*g*x); free-slide reading = a + s * J(x)^2/(2*m0^2*mu_ref*g)",
+    "regular_reading": "y = a + s * x_stop(e, mu_ref, J0, L0), x_stop = L0 - e^2*(D-L0) if D>L0 else D, D=J0^2/(2*m0^2*mu_ref*g)"
+  },
+  "probe_library": {
+    "x_probes_m": [
+      0.0,
+      0.1375,
+      0.275,
+      0.4125,
+      0.55
+    ],
+    "probe_cost": 0.015
+  },
+  "groups": {
+    "N": "normal library world",
+    "W": "baffle restitution e = e0 - delta, delta ~ U[0.05,0.16]",
+    "S": "camera scale s=(e1/e0)^2, a=L0*(1-s), physical e=e0",
+    "F": "reference friction mu_ref ~ U[0.30,0.40], e=e0",
+    "G": "normal world with one transient sensor glitch in one of y1,y2 equal to W-match offset (single false-alarm count)",
+    "B": "out-of-library camera translation a=+-U[0.10,0.30], s=1 (stress)",
+    "U": "held-out combined W+F (both change independently); not in any library"
+  },
+  "library_groups": [
+    "N",
+    "W",
+    "S",
+    "F"
+  ],
+  "out_of_library_groups": [
+    "B",
+    "U"
+  ],
+  "hypothesis_grid": {
+    "priors": {
+      "N": 0.25,
+      "W": 0.25,
+      "S": 0.25,
+      "F": 0.25
+    },
+    "N": "single point (e0, mu0, 0, 1)",
+    "W": "25 points delta=linspace(0.05,0.16,25), prior 0.25/25",
+    "S": "25 points delta=linspace(0.05,0.16,25) mapped by camera_scale, prior 0.25/25",
+    "F": "25 points mu=linspace(0.30,0.40,25), prior 0.25/25",
+    "total_points": 76,
+    "extended_bma": "same 76 points + 24 camera translation points (12 magnitudes in [0.10,0.30] x 2 signs), priors 1/5 per class; B known to this method only; U remains out-of-library"
+  },
+  "values": {
+    "H": "observed readings with their action labels (prefix / with probe / with regular follow-up)",
+    "posterior": "p(h|H) proportional prior(h) * Gaussian likelihood with sigma",
+    "a(H)": "sqrt(d(H)/|H|), d(H)=min_h sum_i ((y_i-f_h(i))/sigma)^2 over all observations of one h",
+    "D(x)": "E_y[max_c p(c|H,x,y)] - max_c p(c|H); numerical integration on [min_h f_h(x)-6sigma, max_h f_h(x)+6sigma], step 0.05 sigma; halving check required < 0.001",
+    "Q(x)": "1 - union_length(C_x intersect [-W,W])/(2W) in residual y-x, W=0.40; C_x = union over surviving h of [f_h(x)-r_h, f_h(x)+r_h], r_h=sigma*sqrt((|H|+1) k^2 - d_h(H)); k=2.5; interval union keeps gaps",
+    "sensitivity_windows": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "severe_history_mismatch": "no h survives at (|H|+1)k^2 (all C_x empty) -> mark, skip probe, hold judgment and regular verification",
+    "adaptive_w": "w(a0) = clip((a0-0.75)/1.5, 0, 1)",
+    "U": "U(x) = (1-w) D(x) + w Q(x) - 0.015; skip if max U <= 0; ties -> smaller impulse",
+    "contested": "x_D != x_Q and |U(x_D)-U(x_Q)| > 1e-6",
+    "motivation": "x*=x_D -> 辨识; x*=x_Q -> 质疑; otherwise 折中; x_D=x_Q -> 目标一致; tie -> 无差异; skip -> 跳过; severe -> 原本已失配"
+  },
+  "alarm": {
+    "T": "max(a(H0), a(H0+probe) if probe used, a(all readings))",
+    "calibration": "per method independently on seed 10802 (512 per library group), threshold = max over N/W/S/F of the ceil((n+1)*0.95)-th sorted T; +inf if rank > n",
+    "revision": "if y3 outside sealed 95% predictive interval and not alarmed: drop the MAP class at seal time, keep and renormalize remaining posterior; if nothing remains -> pause",
+    "pause_reasons": [
+      "alarm",
+      "revision_empty",
+      "no_feasible",
+      "all_pause"
+    ]
+  },
+  "terminal_task": {
+    "verifier": "task_m ~ U[0.9,1.2], task_mu ~ U[0.21,0.30], goal_phys ~ U[0.25,0.76] independent per episode; policy sees only goal_cam, task_m, task_mu",
+    "planner": "151 impulses 0.5..5.5; per hypothesis h: goal_h=(goal_cam-a_h)/s_h; expected hit = sum_h p_h * 1[wall hit by 1.40 s and |x_h(J)-goal_h|<=0.085]; pick max; no feasible impulse -> pause reason no_feasible",
+    "scoring": "hidden e_true for terminal; pause counts as miss"
+  },
+  "methods": {
+    "skip": "no probe",
+    "fixed_0": "fixed x=0 (calibration, costs one probe)",
+    "fixed_1": "fixed x=0.1375",
+    "fixed_2": "fixed x=0.275",
+    "fixed_3": "fixed x=0.4125",
+    "fixed_4": "fixed x=0.55",
+    "pure_d": "argmax D always",
+    "pure_q": "argmax Q; skip on severe mismatch",
+    "fixed_w_0": "constant w=0: U=D-0.015, skip if max U<=0 (no severe gate)",
+    "fixed_w_0.25": "constant w=0.25 in U, severe gate on",
+    "fixed_w_0.5": "constant w=0.5 in U, severe gate on",
+    "fixed_w_0.75": "constant w=0.75 in U, severe gate on",
+    "fixed_w_1": "constant w=1: U=Q-0.015, severe gate on",
+    "adaptive": "w(a0) + U rule",
+    "no_alarm_forced": "adaptive selection, alarm gate disabled (forced classification)",
+    "all_pause": "always pause",
+    "d_history_alarm": "pure D selection; alarm if T > threshold or a0 > a0_gate (95% order stat max over groups)",
+    "extended_bma": "adaptive rule with extended library that explicitly includes B translation (knows B in advance)",
+    "strong_action": "same grid, per x expected terminal-hit gain relative to skip using fixed 8-workpiece library (seed 10999, M=16 prior-predictive draws per episode), minus same probe cost 0.015; skip if max <= 0; never reads the episode's own future workpiece",
+    "shuffled_w": "adaptive rule with w values permuted within the same seed (distribution kept); calibration re-run"
+  },
+  "splits": {
+    "dev": {
+      "seed": 10801,
+      "per_group": 32,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F"
+      ],
+      "n": 128
+    },
+    "calibrate": {
+      "seed": 10802,
+      "per_group": 512,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F"
+      ],
+      "n": 2048
+    },
+    "select": {
+      "seed": 10803,
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F"
+      ],
+      "n": 512
+    },
+    "evaluate": {
+      "seeds": [
+        10811,
+        10812,
+        10813
+      ],
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F",
+        "G",
+        "B",
+        "U"
+      ],
+      "n_per_seed": 896,
+      "n_total": 2688
+    },
+    "strong_library_seed": 10999,
+    "shuffle_seed_base": 990000,
+    "shuffle_eval_base": 991000
+  },
+  "statistics": {
+    "primary_metric": "equal-weight hit rate over 7 groups (N,W,S,F,G,B,U) over 3 eval seeds",
+    "controls": [
+      "pure_d",
+      "validation-selected constant w",
+      "strong_action",
+      "shuffled_w"
+    ],
+    "world_unit": "paired by world; stratified bootstrap within (seed, group) 21 strata x 128 worlds, 5000 resamples",
+    "ci": "four-comparison Bonferroni two-sided 98.75% percentile interval",
+    "in_library_gate": "in-library hit (4 groups) vs best constant w: one-sided 95% bootstrap lower bound >= -1 percentage point",
+    "alarm_gate": "N/W/S/F actual full-library alarm rate <= 5% each; G listed separately",
+    "high_conf_bu": "B/U fraction with max class posterior >= 0.8 (all wrong); accepted & executed high-conf error reported separately; denominator all episodes in group"
+  },
+  "acceptance_gates": {
+    "mechanism": "no leakage, no budget overrun; contested episodes contain >= 20 identifications and >= 20 refutations across >= 2 seeds each; action differences shown in counterfactual",
+    "worth_continuing": "primary metric vs all 4 controls corrected CI lower bound > 0; in-library vs best constant one-sided lower >= -1pp; N/W/S/F alarm <= 5% each; B/U high-conf accepted-executed error below pure D with same alarm right (disclose coverage loss)",
+    "report_rule": "any strong fixed point or extended BMA better must be reported side by side; if underpowered -> 证据不足"
+  },
+  "notes": [
+    "B/U/G never used for tuning or parameter selection.",
+    "Q is a geometric sensitivity to a hypothetical uniform disturbance, not a probability of unknown failure.",
+    "p-values are not used; no posterior over unknown causes is claimed.",
+    "short-episode results only; no claim of continuous change-point detection, inventing new laws or real-robot generalization."
+  ]
+}

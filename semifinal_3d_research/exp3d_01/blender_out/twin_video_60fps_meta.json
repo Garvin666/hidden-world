@@ -1,0 +1,9 @@
+{
+  "schema": "latent-twin-video-60fps-01",
+  "backend": "OPTIX",
+  "frames": 120,
+  "fps": 60,
+  "duration_s": 2.0,
+  "resolution": "960x600",
+  "samples": 12
+}

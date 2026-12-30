@@ -1,0 +1,11 @@
+{
+  "schema": "latent-robot-workstation-3d-01",
+  "passed": true,
+  "gate_frame120_z": 0.3400000035762787,
+  "puck_x_m": 0.112355,
+  "puck_scene_x": 0.09883999824523926,
+  "cam_shift_bias_m": -0.157143,
+  "gate_pad_local_x": -0.13500000536441803,
+  "render_res": "1280x720",
+  "samples": 16
+}

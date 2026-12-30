@@ -1,0 +1,95 @@
+{
+  "created": "2026-12-30T09:54:43+08:00",
+  "seed": 10803,
+  "per_group": 128,
+  "groups": [
+    "N",
+    "W",
+    "S",
+    "F"
+  ],
+  "split_digest": "269ecf5dbeea6fb4e92bc3a0b1bb0ed1b57c2f24f26b7d3a578751d6905b648a",
+  "rule": "highest in-library all-task hit on validation split; ties -> lower alarm rate -> lower probe rate -> method name",
+  "candidates": {
+    "fixed_w_0": {
+      "w": 0.0,
+      "in_lib_hits": 460,
+      "in_lib_n": 512,
+      "in_lib_hit_rate": 0.8984375,
+      "alarm_rate": 0.033203125,
+      "probe_rate": 0.759765625,
+      "hit_by_group": {
+        "N": 0.9140625,
+        "W": 0.8046875,
+        "S": 0.9609375,
+        "F": 0.9140625
+      }
+    },
+    "fixed_w_0.25": {
+      "w": 0.25,
+      "in_lib_hits": 459,
+      "in_lib_n": 512,
+      "in_lib_hit_rate": 0.896484375,
+      "alarm_rate": 0.03515625,
+      "probe_rate": 1.0,
+      "hit_by_group": {
+        "N": 0.890625,
+        "W": 0.828125,
+        "S": 0.953125,
+        "F": 0.9140625
+      }
+    },
+    "fixed_w_0.5": {
+      "w": 0.5,
+      "in_lib_hits": 458,
+      "in_lib_n": 512,
+      "in_lib_hit_rate": 0.89453125,
+      "alarm_rate": 0.03515625,
+      "probe_rate": 1.0,
+      "hit_by_group": {
+        "N": 0.890625,
+        "W": 0.828125,
+        "S": 0.953125,
+        "F": 0.90625
+      }
+    },
+    "fixed_w_0.75": {
+      "w": 0.75,
+      "in_lib_hits": 454,
+      "in_lib_n": 512,
+      "in_lib_hit_rate": 0.88671875,
+      "alarm_rate": 0.03125,
+      "probe_rate": 1.0,
+      "hit_by_group": {
+        "N": 0.90625,
+        "W": 0.8203125,
+        "S": 0.8984375,
+        "F": 0.921875
+      }
+    },
+    "fixed_w_1": {
+      "w": 1.0,
+      "in_lib_hits": 449,
+      "in_lib_n": 512,
+      "in_lib_hit_rate": 0.876953125,
+      "alarm_rate": 0.033203125,
+      "probe_rate": 1.0,
+      "hit_by_group": {
+        "N": 0.90625,
+        "W": 0.7265625,
+        "S": 0.9453125,
+        "F": 0.9296875
+      }
+    }
+  },
+  "ranking": [
+    "fixed_w_0",
+    "fixed_w_0.25",
+    "fixed_w_0.5",
+    "fixed_w_0.75",
+    "fixed_w_1"
+  ],
+  "chosen": "fixed_w_0",
+  "chosen_w": 0.0,
+  "elapsed_s": 0.305209
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "latent-robot-video-meta-01",
+  "frames": 96,
+  "fps": 24,
+  "duration_s": 4.0,
+  "resolution": "960x540",
+  "samples": 6,
+  "true_free_m": 0.39285714285714296,
+  "true_reg_m": 0.11235534076015741
+}

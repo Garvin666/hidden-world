@@ -1,0 +1,2586 @@
+<!doctype html>
+<!-- hw08-preview-build: generated from tasks/HW08_01/view by build.py -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDDEN WORLD · 隐界 | HW-08 辨识、质疑与三维交互</title>
+<style>
+/* HW-08 view/style.css — dark TwinEvidence desk, teal / orange dual scale */
+:root{
+  --bg:#070c10; --bg2:#0a1218; --panel:#0e171e; --panel2:#111c24; --line:#1d2c36; --line2:#2a3d49;
+  --text:#dce8ee; --dim:#93a7b3; --faint:#657a86;
+  --teal:#2fd3c0; --teal2:#7ff0e2; --tealBg:rgba(47,211,192,.10); --tealLine:rgba(47,211,192,.34);
+  --amber:#ff9f43; --amber2:#ffc07a; --amberBg:rgba(255,159,67,.10); --amberLine:rgba(255,159,67,.36);
+  --red:#ff6b7a; --redBg:rgba(255,107,122,.12); --green:#63e08f; --greenBg:rgba(99,224,143,.12);
+  --metal:#b8c7cf;
+  --mono:Consolas,"SFMono-Regular",Menlo,monospace;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#10202a 0%,var(--bg) 62%);color:var(--text);font:13px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:var(--text);background:#15222b;border:1px solid var(--line2);border-radius:7px;padding:6px 10px;cursor:pointer;transition:border-color .15s,background .15s,transform .05s}
+button:hover{border-color:var(--tealLine);background:#1a2a34}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default;transform:none}
+button.cta{background:linear-gradient(180deg,#2fbfae,#1d9387);border-color:#3fd9c7;color:#04110f;font-weight:700}
+button.cta:hover{background:linear-gradient(180deg,#3dd3c2,#22a295)}
+button.warm{background:linear-gradient(180deg,#f0a04a,#c77522);border-color:#ffb86c;color:#1c1003;font-weight:700}
+button.danger{color:#ffb1ba;border-color:rgba(255,107,122,.45)}
+button.mini{padding:3px 8px;font-size:11px;border-radius:6px}
+code,.mono{font-family:var(--mono)}
+
+#app{height:100vh;display:flex;flex-direction:column;min-width:1100px}
+/* ---------------- header ---------------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 16px 7px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(15,25,32,.96),rgba(10,17,23,.9))}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:44px;height:38px;border-radius:9px;border:1px solid var(--tealLine);background:linear-gradient(145deg,#123039,#0b1a20);display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--mono);color:var(--teal);letter-spacing:.5px;box-shadow:inset 0 0 18px rgba(47,211,192,.14)}
+.logo span{color:var(--amber)}
+.kicker{font:600 9.5px/1.2 var(--mono);letter-spacing:1.4px;color:var(--faint);text-transform:uppercase}
+h1{margin:2px 0 0;font-size:16.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1 small{font-weight:400;font-size:11px;color:var(--dim);margin-left:8px}
+.topBadges{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.badge{font:600 10.5px/1 var(--mono);padding:5px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);background:#101b22;white-space:nowrap}
+.badge.accent{color:var(--teal);border-color:var(--tealLine);background:var(--tealBg)}
+.badge.budget{color:var(--amber);border-color:var(--amberLine);background:var(--amberBg)}
+.badge.ok{color:var(--green);border-color:rgba(99,224,143,.4);background:var(--greenBg)}
+.badge.warn{color:var(--red);border-color:rgba(255,107,122,.45);background:var(--redBg)}
+
+/* ---------------- tabs ---------------- */
+.tabrow{display:flex;align-items:center;gap:10px;padding:6px 16px 0;border-bottom:1px solid var(--line);background:rgba(9,15,20,.6)}
+.tabs{display:flex;gap:4px}
+.tab{border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:transparent;padding:6px 12px 7px;color:var(--dim);display:flex;align-items:baseline;gap:7px;font-weight:600}
+.tab small{font:500 9.5px var(--mono);color:var(--faint);letter-spacing:.2px}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.on{color:var(--text);background:var(--panel);border-color:var(--line);position:relative;top:1px}
+.tab.on small{color:var(--teal)}
+.picker{margin-left:auto;display:flex;align-items:center;gap:6px;padding-bottom:5px;flex-wrap:wrap;justify-content:flex-end}
+.pick{font:600 11px var(--mono);padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);background:#0d171d}
+.pick:hover{border-color:var(--tealLine);color:var(--text)}
+.pick.on{color:#06201c;background:linear-gradient(180deg,#5fe3d2,#2fb3a3);border-color:#75ead9}
+.pick.fixture.on{background:linear-gradient(180deg,#ffc07a,#e08c2e);border-color:#ffd09a;color:#1d1104}
+
+/* ---------------- stage ribbon ---------------- */
+.stageribbon{list-style:none;margin:0;padding:6px 16px;display:flex;gap:4px;background:#0b1319;border-bottom:1px solid var(--line);overflow:hidden}
+.stageribbon li{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:7px;border:1px solid transparent;color:var(--faint);font-size:11px;white-space:nowrap;overflow:hidden}
+.stageribbon li .num{width:17px;height:17px;border-radius:50%;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;font:700 9.5px var(--mono);flex:none}
+.stageribbon li .lab{overflow:hidden;text-overflow:ellipsis}
+.stageribbon li.done{color:var(--dim)}
+.stageribbon li.done .num{color:var(--teal);border-color:var(--tealLine);background:var(--tealBg)}
+.stageribbon li.cur{color:var(--text);border-color:var(--tealLine);background:linear-gradient(180deg,rgba(47,211,192,.12),rgba(47,211,192,.03))}
+.stageribbon li.cur .num{background:var(--teal);color:#04201c;border-color:var(--teal)}
+.stageribbon.hidden{display:none}
+
+/* ---------------- main grid ---------------- */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(290px,0.88fr) minmax(430px,1.55fr) minmax(300px,0.95fr);gap:8px;padding:8px 12px 6px}
+.panel{min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(17,28,36,.94),rgba(12,20,26,.96));border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panelHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 7px;border-bottom:1px solid var(--line);background:rgba(9,16,21,.5)}
+.panelHead h2{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.4px;color:var(--text)}
+.phHint{font:500 10px var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panelBody{flex:1;min-height:0;overflow-y:auto;padding:9px 11px 10px;scrollbar-width:thin;scrollbar-color:#2a3d49 transparent}
+.panelBody::-webkit-scrollbar{width:7px}
+.panelBody::-webkit-scrollbar-thumb{background:#22333d;border-radius:4px}
+.centerPanel{background:radial-gradient(120% 90% at 50% 0%,#10212b 0%,#0a1319 55%,#080e12 100%)}
+.viewBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:rgba(8,14,18,.55);flex-wrap:wrap}
+.viewTags{display:flex;align-items:center;gap:8px;min-width:0}
+.vtag{font:700 10.5px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--tealLine);color:var(--teal);background:var(--tealBg);white-space:nowrap}
+.vtag.dual{color:var(--amber);border-color:var(--amberLine);background:var(--amberBg)}
+.vtag.fixture{color:#ffd49a;border-color:var(--amberLine);background:var(--amberBg)}
+.vsub{font-size:10.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewBtns{display:flex;gap:5px}
+
+.stageWrap{position:relative;flex:1;min-height:210px;overflow:hidden;margin:0 8px;border-radius:9px;border:1px solid rgba(42,61,73,.6);background:#070d11}
+.stageWrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+#gl{cursor:grab}
+#gl:active{cursor:grabbing}
+.banner{position:absolute;left:10px;right:10px;top:9px;padding:7px 11px;border-radius:8px;background:rgba(40,18,6,.92);border:1px solid var(--amberLine);color:#ffd7a6;font-size:11.5px;z-index:5;backdrop-filter:blur(4px)}
+.banner.err{background:rgba(45,12,18,.94);border-color:rgba(255,107,122,.55);color:#ffc1c8}
+.banner.info{background:rgba(8,22,26,.9);border-color:var(--tealLine);color:#a9efe6}
+.shotBadge{position:absolute;left:10px;bottom:9px;padding:4px 9px;border-radius:6px;background:rgba(6,12,16,.82);border:1px solid var(--line2);color:var(--dim);font:600 10.5px var(--mono);z-index:4;max-width:70%}
+.shotBadge b{color:var(--teal);font-weight:700}
+.toast{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);padding:6px 12px;border-radius:99px;background:rgba(6,12,16,.94);border:1px solid var(--tealLine);color:var(--teal2);font-size:11px;z-index:6;white-space:nowrap}
+.viewHint{position:absolute;right:9px;bottom:8px;font:500 9.5px var(--mono);color:rgba(147,167,179,.55);z-index:3;pointer-events:none}
+
+.readouts{display:flex;gap:6px;padding:7px 8px 2px;flex-wrap:wrap}
+.ro{flex:1;min-width:76px;padding:5px 8px;border-radius:7px;background:rgba(10,18,24,.8);border:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.ro .k{font:600 9px var(--mono);color:var(--faint);letter-spacing:.5px;text-transform:uppercase}
+.ro .v{font:700 13px var(--mono);color:var(--text)}
+.ro.hidden .v{color:var(--faint);font-weight:500}
+.ro.teal{border-color:rgba(47,211,192,.25)} .ro.teal .v{color:var(--teal2)}
+.ro.amber{border-color:rgba(255,159,67,.25)} .ro.amber .v{color:var(--amber2)}
+.ro.red{border-color:rgba(255,107,122,.35)} .ro.red .v{color:#ff9aa6}
+.ro.green{border-color:rgba(99,224,143,.35)} .ro.green .v{color:#94f0b5}
+
+.controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:6px 8px 3px}
+.controls .spacer{flex:1}
+.controls .sim{font:600 10.5px var(--mono);color:var(--dim);padding:0 4px;white-space:nowrap}
+.stageNote{padding:0 10px 7px;font-size:11px;color:var(--dim);min-height:20px;line-height:1.45}
+.stageNote b{color:var(--teal2);font-weight:600}
+.stageNote .amber{color:var(--amber2)}
+.stageNote .red{color:#ff9aa6}
+
+/* ---------------- left / right cards ---------------- */
+.card{border:1px solid var(--line);border-radius:9px;background:rgba(9,16,21,.55);padding:8px 9px;margin-bottom:8px}
+.card:last-child{margin-bottom:0}
+.card h3{margin:0 0 5px;font-size:11.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;letter-spacing:.2px}
+.card h3 .tag{font:600 9.5px var(--mono);padding:1px 6px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);font-weight:600}
+.card h3 .tag.teal{color:var(--teal);border-color:var(--tealLine);background:var(--tealBg)}
+.card h3 .tag.amber{color:var(--amber);border-color:var(--amberLine);background:var(--amberBg)}
+.card p{margin:4px 0;color:var(--dim);font-size:11.5px;line-height:1.5}
+.card p.note{color:var(--faint);font-size:10.5px}
+.card.locked{border-style:dashed;border-color:var(--line2);background:rgba(8,14,18,.4)}
+.card.reveal{border-color:var(--amberLine);background:linear-gradient(180deg,rgba(255,159,67,.07),rgba(9,16,21,.55))}
+.card.seal{border-color:var(--tealLine);background:linear-gradient(180deg,rgba(47,211,192,.08),rgba(9,16,21,.55))}
+.histRow{display:flex;gap:7px;align-items:stretch}
+.histChip{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:rgba(6,12,16,.65)}
+.histChip .lab{font:600 9.5px var(--mono);color:var(--faint);display:flex;justify-content:space-between}
+.histChip .val{font:700 16px var(--mono);color:var(--teal2);letter-spacing:.2px}
+.histChip .val small{font-size:10px;color:var(--faint);font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:11.5px}
+.kv dt{color:var(--faint);font-family:var(--mono);font-size:10.5px;margin:0}
+.kv dd{margin:0;color:var(--text);font-family:var(--mono);font-size:11px;text-align:right}
+.bigPick{display:flex;align-items:baseline;gap:8px;margin:3px 0 5px}
+.bigPick .val{font:700 20px var(--mono);color:var(--teal2)}
+.bigPick .val.skip{color:var(--dim)}
+.bigPick .motiv{font:700 11px var(--mono);padding:2px 8px;border-radius:99px;background:var(--tealBg);border:1px solid var(--tealLine);color:var(--teal)}
+.bigPick .motiv.amber{background:var(--amberBg);border-color:var(--amberLine);color:var(--amber2)}
+.pillrow{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+.pill{font:600 10px var(--mono);padding:2px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);background:#0d171d;white-space:nowrap}
+.pill.teal{color:var(--teal);border-color:var(--tealLine);background:var(--tealBg)}
+.pill.amber{color:var(--amber);border-color:var(--amberLine);background:var(--amberBg)}
+.pill.red{color:#ff9aa6;border-color:rgba(255,107,122,.45);background:var(--redBg)}
+.pill.green{color:#94f0b5;border-color:rgba(99,224,143,.4);background:var(--greenBg)}
+.barRow{display:grid;grid-template-columns:42px 1fr 42px;gap:5px;align-items:center;font:600 10px var(--mono);color:var(--dim)}
+.bar{height:6px;border-radius:99px;background:#142029;overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;display:block}
+.bar i.d{background:linear-gradient(90deg,#1b9a8f,#2fd3c0)}
+.bar i.q{background:linear-gradient(90deg,#b0641e,#ff9f43)}
+.bar i.u{background:linear-gradient(90deg,#3a6a78,#7cd3e6)}
+.bar i.skip{background:#3a4a54}
+table.tbl{width:100%;border-collapse:collapse;font:10.5px var(--mono);color:var(--text)}
+table.tbl th{color:var(--faint);font-weight:600;text-align:right;padding:3px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left}
+table.tbl td{padding:3px 4px;text-align:right;border-bottom:1px solid rgba(29,44,54,.55);white-space:nowrap}
+table.tbl tr.on td{background:rgba(47,211,192,.09);color:var(--teal2)}
+table.tbl tr.dim td{color:var(--faint)}
+table.tbl tr.clickable{cursor:pointer}
+table.tbl tr.clickable:hover td{background:rgba(255,159,67,.08)}
+table.tbl td .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.sensLine{display:grid;grid-template-columns:34px 1fr 34px;gap:4px;align-items:center;margin-top:3px}
+.sensLine .bar{height:4px}
+.miniBar{height:4px;border-radius:4px;background:#142029;overflow:hidden}
+.miniBar i{display:block;height:100%;background:linear-gradient(90deg,#1b9a8f,#2fd3c0)}
+.miniBar.q i{background:linear-gradient(90deg,#b0641e,#ff9f43)}
+.refute{margin:4px 0 0;padding-left:15px;color:var(--dim);font-size:11px}
+.refute li{margin:2px 0}
+.refute b{color:var(--amber2);font-weight:600}
+.resultBig{font:700 22px var(--mono);letter-spacing:.3px;margin:2px 0 4px}
+.resultBig.hit{color:#8ff0b0}
+.resultBig.miss{color:#ff9aa6}
+.emptyHint{padding:10px 6px;color:var(--faint);font-size:11.5px;text-align:center;line-height:1.6}
+.errList{margin:4px 0 0;padding-left:16px;color:#ffb1ba;font-size:11px}
+.foot{padding:3px 16px 5px;font-size:10px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);background:rgba(6,11,15,.7)}
+.foot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hintBox{border:1px dashed var(--tealLine);border-radius:8px;padding:6px 8px;background:var(--tealBg);font-size:11px;color:#b6ede5;line-height:1.5}
+.warnBox{border:1px solid rgba(255,107,122,.45);border-radius:8px;padding:6px 8px;background:var(--redBg);font-size:11px;color:#ffc1c8}
+.legendRow{display:flex;gap:10px;flex-wrap:wrap;font:600 10px var(--mono);color:var(--dim);align-items:center}
+.legendRow i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+@media (min-height:920px){
+  body{font-size:14px}
+  h1{font-size:19px}
+  .kicker{font-size:10.5px}
+  .panelHead h2{font-size:14px}
+  .grid{gap:10px;padding:10px 16px 8px}
+  .stageribbon li{font-size:12px;padding:6px 10px}
+  .stageNote{font-size:12px}
+  .card p{font-size:12.5px}
+  .ro .v{font-size:15px}
+  .histChip .val{font-size:19px}
+  table.tbl{font-size:11.5px}
+  .bigPick .val{font-size:24px}
+}
+@media (max-height:790px){
+  .top{padding:5px 14px 5px}
+  h1{font-size:15px}
+  .tabrow{padding-top:4px}
+  .stageribbon{padding:4px 14px}
+  .stageribbon li{padding:3px 6px;font-size:10.5px}
+  .grid{padding:6px 10px 4px;gap:6px}
+  .panelHead{padding:6px 10px 5px}
+  .panelBody{padding:7px 9px 8px}
+  .card{padding:6px 8px;margin-bottom:6px}
+  .stageWrap{min-height:180px}
+  .foot{padding:2px 14px 3px}
+}
+
+/* busy / error body */
+body.corrupt .grid{filter:saturate(.65)}
+.errState{padding:18px 12px;text-align:center;color:#ffc1c8}
+.errState h3{color:#ff9aa6;margin:0 0 6px;font-size:13px}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">HW<span>08</span></div>
+      <div class="titles">
+        <div class="kicker">HIDDEN WORLD · 隐界 &nbsp;|&nbsp; TEAM LATENT &nbsp;|&nbsp; TRACK 01 WORLD MODEL AI</div>
+        <h1>质疑这一次，行动会变好吗？<small>修正后验 · 同一世界换一次试探</small></h1>
+      </div>
+    </div>
+    <div class="topBadges">
+      <span class="badge accent" id="modeBadge">冻结复核回放</span>
+      <span class="badge" id="inputBadge">输入：标量 · 一维动力学</span>
+      <span class="badge budget" id="budgetBadge">预算 1/1</span>
+    </div>
+  </header>
+
+  <div class="tabrow">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-mode="episodes">复核回放<small>同阈值 · 3 例</small></button>
+      <button class="tab" data-mode="fixture">教学夹具<small>HW-06 配对 · 四因同史</small></button>
+      <button class="tab" data-mode="manual">手动试探<small>教学演示 · 不计入样本</small></button>
+    </div>
+    <div class="picker" id="scenePick"></div>
+  </div>
+
+  <ol class="stageribbon" id="stages"></ol>
+
+  <main class="grid">
+    <section class="panel" id="leftPanel">
+      <div class="panelHead"><h2>① 世界与观测</h2><span class="phHint" id="leftHint"></span></div>
+      <div class="panelBody" id="leftBody"></div>
+    </section>
+
+    <section class="panel centerPanel">
+      <div class="viewBar">
+        <div class="viewTags">
+          <span class="vtag" id="viewBadge">虚拟传感器视图</span>
+          <span class="vsub" id="viewSub"></span>
+        </div>
+        <div class="viewBtns">
+          <button class="mini" id="btnViewReset">回正视角</button>
+          <button class="mini" id="btnViewTop">俯视</button>
+        </div>
+      </div>
+      <div class="stageWrap" id="stageWrap">
+        <canvas id="gl"></canvas>
+        <canvas id="hud"></canvas>
+        <div class="banner" id="banner" hidden></div>
+        <div class="shotBadge" id="shotBadge" hidden></div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="viewHint">拖拽旋转 · 滚轮缩放</div>
+      </div>
+      <div class="readouts" id="readouts"></div>
+      <div class="controls" id="controls"></div>
+      <div class="stageNote" id="stageNote"></div>
+    </section>
+
+    <section class="panel" id="rightPanel">
+      <div class="panelHead"><h2>② 下一步决策</h2><span class="phHint" id="rightHint"></span></div>
+      <div class="panelBody" id="rightBody"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>HW-08 复核样本 · 事后选例，不代表平均收益 · 所有 AI 决策为 Python 冻结输出；JS 仅重算精确一维运动学用于动画与教学。相机参数与真值只在事后双轨视图出现。</span>
+    <span>接口隔离（单文件不防查看源码）· 离线单文件 · 无外部请求</span>
+  </footer>
+</div>
+<script>window.__HW08_DATA__ = {"version":"hw08-view-1","mode":"frozen_policy_replay","note":"All AI decisions are frozen Python outputs; JavaScript recomputes exact 1D kinematics for animation and manual teaching probes only. Interface isolation, not security.","scenes":[{"id":"E10811-809","kind":"episode","label":"样本 809","tag":"质疑","public":{"id":"E10811-809","kind":"episode","label":"样本 809","tag":"质疑","anonymous_history":{"y1":0.277408,"y2":0.238735},"a0":1.442465,"w":0.461644,"severe":false,"D":[0.010844,0.010643,0.010612,0.011592,0.009659],"Q":[0.343527,0.353275,0.363023,0.372771,0.382519],"U":[0.149425,0.153817,0.158301,0.163328,0.166788],"Qsens30":[0.213537,0.1377,0.150698,0.20797,0.306905],"Qsens50":[0.474822,0.48262,0.490419,0.498217,0.506015],"xD":3,"xQ":4,"xstar":4,"maxU":0.166788,"gap":0.00346,"contested":true,"motivation":"质疑","pred_ranges":[{"x":0.0,"mean":0.002711,"sd":0.05149,"lo":-0.098207,"hi":0.10363},{"x":0.1375,"mean":0.090484,"sd":0.051346,"lo":-0.010152,"hi":0.191119},{"x":0.275,"mean":0.178256,"sd":0.051827,"lo":0.076677,"hi":0.279835},{"x":0.4125,"mean":0.266028,"sd":0.052917,"lo":0.162312,"hi":0.369744},{"x":0.55,"mean":0.3538,"sd":0.05458,"lo":0.246826,"hi":0.460774}],"budget_total":1,"budget_used":1,"probe_cost":0.015,"threshold":1.739393,"q_window":0.4,"k_tol":2.5,"seal":{"mean":0.186586,"sd":0.046295,"lo":0.095849,"hi":0.277323},"probe":{"x":0.55,"J":1.642483,"z":0.364089},"a1":1.20633,"a2":1.552826,"T":1.552826,"y3":0.299504,"interval_miss":true,"alarm":false,"revision":true,"executed":true,"pause_reason":"","J":3.0,"hit":true,"map_class":"F","conf":1.0,"map_exec":"W","conf_exec":0.5,"workpiece":{"task_m":1.061207,"task_mu":0.294994,"goal_cam":0.701384},"choice_full":{"D":[0.01084403489389607,0.010643416887438084,0.010612443136788996,0.011591773219155277,0.009659446960992968],"Q":[0.34352705225110314,0.35327511068305584,0.3630231691150084,0.372771227546961,0.3825192859789135],"U":[0.1494250026687754,0.15381712692980049,0.15830058027085075,0.1633279372010633,0.1667877851480682],"a0":1.4424653187660779,"w":0.46164354584405193,"severe":false,"maxU":0.1667877851480682}},"future":{"branches":{"-1":{"action":-1,"x":null,"probe_J":null,"z":null,"a1":null,"a0":1.442465,"a2":1.773959,"T":1.773959,"seal_mean":0.185925,"seal_sd":0.046702,"seal_lo":0.094391,"seal_hi":0.277458,"interval_miss":true,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.998624,"map_exec":"F","conf_exec":0.998624},"0":{"action":0,"x":0.0,"probe_J":0.0,"z":-0.041164,"a1":1.290761,"a0":1.442465,"a2":1.602932,"T":1.602932,"seal_mean":0.186418,"seal_sd":0.04649,"seal_lo":0.0953,"seal_hi":0.277536,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.0,"hit":true,"map_class":"F","conf":0.999311,"map_exec":"W","conf_exec":1.0},"1":{"action":1,"x":0.1375,"probe_J":0.821241,"z":0.043803,"a1":1.295905,"a0":1.442465,"a2":1.606042,"T":1.606042,"seal_mean":0.187192,"seal_sd":0.04624,"seal_lo":0.096563,"seal_hi":0.277821,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.0,"hit":true,"map_class":"F","conf":0.999876,"map_exec":"W","conf_exec":1.0},"2":{"action":2,"x":0.275,"probe_J":1.161411,"z":0.301231,"a1":2.035076,"a0":1.442465,"a2":2.103805,"T":2.103805,"seal_mean":0.16926,"seal_sd":0.050333,"seal_lo":0.07061,"seal_hi":0.267911,"interval_miss":true,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.963639,"map_exec":"F","conf_exec":0.963639},"3":{"action":3,"x":0.4125,"probe_J":1.422432,"z":0.357313,"a1":1.736897,"a0":1.442465,"a2":1.892737,"T":1.892737,"seal_mean":0.182054,"seal_sd":0.047569,"seal_lo":0.088821,"seal_hi":0.275288,"interval_miss":true,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.996383,"map_exec":"F","conf_exec":0.996383},"4":{"action":4,"x":0.55,"probe_J":1.642483,"z":0.364089,"a1":1.20633,"a0":1.442465,"a2":1.552826,"T":1.552826,"seal_mean":0.186586,"seal_sd":0.046295,"seal_lo":0.095849,"seal_hi":0.277323,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.0,"hit":true,"map_class":"F","conf":1.0,"map_exec":"W","conf_exec":0.5}},"branch_order":["skip","0","1","2","3","4"]},"truth":{"group":"U","group_desc":"combined W+F (held-out mechanism)","reg_mean":0.265929,"delta":0.078054,"mu_ref":0.39132,"a_true":0.0,"s_true":1.0,"e_true":0.571946,"shift":0.287296,"glitch_pos":1,"glitch_off":[0.0,0.0],"terminal_e":0.571946,"probe_means":[0.0,0.087844,0.175687,0.263531,0.351375],"goal_phys":0.701384,"task_m":1.061207,"task_mu":0.294994,"hit_truth":true,"executed":true,"pause_reason":"","J":3.0},"physics":{"g":9.81,"m0":1.0,"mu0":0.25,"e0":0.65,"L0":0.55,"J0":3.3,"sigma":0.045,"term_wall":0.9,"term_time":1.4,"tol":0.085,"xs":[0.0,0.1375,0.275,0.4125,0.55],"J_probe":[0.0,0.821241,1.161411,1.422432,1.642483]},"source":{"seed":10811,"episode":809,"group":"U","motivation":"质疑"}},{"id":"E10811-830","kind":"episode","label":"样本 830","tag":"质疑","public":{"id":"E10811-830","kind":"episode","label":"样本 830","tag":"质疑","anonymous_history":{"y1":0.221381,"y2":0.268942},"a0":1.21142,"w":0.307614,"severe":false,"D":[0.018562,0.018271,0.01883,0.020676,0.016803],"Q":[0.310222,0.31997,0.329718,0.339466,0.349214],"U":[0.093281,0.096078,0.099463,0.10374,0.104057],"Qsens30":[0.20174,0.115803,0.10629,0.17536,0.274295],"Qsens50":[0.448177,0.455976,0.463774,0.471573,0.479371],"xD":3,"xQ":4,"xstar":4,"maxU":0.104057,"gap":0.000317,"contested":true,"motivation":"质疑","pred_ranges":[{"x":0.0,"mean":0.004576,"sd":0.055413,"lo":-0.104032,"hi":0.113184},{"x":0.1375,"mean":0.092921,"sd":0.055136,"lo":-0.015143,"hi":0.200985},{"x":0.275,"mean":0.181267,"sd":0.055811,"lo":0.07188,"hi":0.290654},{"x":0.4125,"mean":0.269612,"sd":0.057404,"lo":0.157102,"hi":0.382123},{"x":0.55,"mean":0.357958,"sd":0.059843,"lo":0.240668,"hi":0.475248}],"budget_total":1,"budget_used":1,"probe_cost":0.015,"threshold":1.739393,"q_window":0.4,"k_tol":2.5,"seal":{"mean":0.186286,"sd":0.046349,"lo":0.095444,"hi":0.277129},"probe":{"x":0.55,"J":1.642483,"z":0.32864},"a1":1.00794,"a2":1.468111,"T":1.468111,"y3":0.302346,"interval_miss":true,"alarm":false,"revision":true,"executed":true,"pause_reason":"","J":3.7,"hit":false,"map_class":"F","conf":1.0,"map_exec":"W","conf_exec":0.5,"workpiece":{"task_m":1.186491,"task_mu":0.263345,"goal_cam":0.55743},"choice_full":{"D":[0.01856215940190975,0.01827132481963989,0.018830245013547797,0.020676130252379576,0.016802760771098768],"Q":[0.3102215261424378,0.3199695845743905,0.3297176430063431,0.3394657014382957,0.3492137598702483],"U":[0.09328051857375332,0.09607778302702381,0.09946340621399576,0.10374010662156942,0.10405687228187682],"a0":1.2114202528852467,"w":0.3076135019234978,"severe":false,"maxU":0.10405687228187682}},"future":{"branches":{"-1":{"action":-1,"x":null,"probe_J":null,"z":null,"a1":null,"a0":1.21142,"a2":1.684107,"T":1.684107,"seal_mean":0.183618,"seal_sd":0.04726,"seal_lo":0.09099,"seal_hi":0.276246,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.7,"hit":false,"map_class":"F","conf":0.997726,"map_exec":"W","conf_exec":0.5},"0":{"action":0,"x":0.0,"probe_J":0.0,"z":0.039477,"a1":1.111258,"a0":1.21142,"a2":1.523012,"T":1.523012,"seal_mean":0.184429,"seal_sd":0.046935,"seal_lo":0.092439,"seal_hi":0.276419,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.8,"hit":true,"map_class":"F","conf":0.998861,"map_exec":"W","conf_exec":0.999879},"1":{"action":1,"x":0.1375,"probe_J":0.821241,"z":0.134151,"a1":1.166618,"a0":1.21142,"a2":1.55375,"T":1.55375,"seal_mean":0.183382,"seal_sd":0.047241,"seal_lo":0.090792,"seal_hi":0.275972,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.8,"hit":true,"map_class":"F","conf":0.998023,"map_exec":"W","conf_exec":0.99965},"2":{"action":2,"x":0.275,"probe_J":1.161411,"z":0.198541,"a1":1.046618,"a0":1.21142,"a2":1.488271,"T":1.488271,"seal_mean":0.184598,"seal_sd":0.046749,"seal_lo":0.092971,"seal_hi":0.276224,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.8,"hit":true,"map_class":"F","conf":0.999685,"map_exec":"W","conf_exec":0.999611},"3":{"action":3,"x":0.4125,"probe_J":1.422432,"z":0.301477,"a1":1.136749,"a0":1.21142,"a2":1.537056,"T":1.537056,"seal_mean":0.184058,"seal_sd":0.046796,"seal_lo":0.092338,"seal_hi":0.275777,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.8,"hit":true,"map_class":"F","conf":0.999916,"map_exec":"W","conf_exec":0.98338},"4":{"action":4,"x":0.55,"probe_J":1.642483,"z":0.32864,"a1":1.00794,"a0":1.21142,"a2":1.468111,"T":1.468111,"seal_mean":0.186286,"seal_sd":0.046349,"seal_lo":0.095444,"seal_hi":0.277129,"interval_miss":true,"alarm":false,"revision":true,"revision_failed":false,"executed":true,"pause_reason":"","J":3.7,"hit":false,"map_class":"F","conf":1.0,"map_exec":"W","conf_exec":0.5}},"branch_order":["skip","0","1","2","3","4"]},"truth":{"group":"U","group_desc":"combined W+F (held-out mechanism)","reg_mean":0.297775,"delta":0.152685,"mu_ref":0.353572,"a_true":0.0,"s_true":1.0,"e_true":0.497315,"shift":0.213074,"glitch_pos":0,"glitch_off":[0.0,0.0],"terminal_e":0.497315,"probe_means":[0.0,0.097222,0.194444,0.291666,0.388888],"goal_phys":0.55743,"task_m":1.186491,"task_mu":0.263345,"hit_truth":false,"executed":true,"pause_reason":"","J":3.7},"physics":{"g":9.81,"m0":1.0,"mu0":0.25,"e0":0.65,"L0":0.55,"J0":3.3,"sigma":0.045,"term_wall":0.9,"term_time":1.4,"tol":0.085,"xs":[0.0,0.1375,0.275,0.4125,0.55],"J_probe":[0.0,0.821241,1.161411,1.422432,1.642483]},"source":{"seed":10811,"episode":830,"group":"U","motivation":"质疑"}},{"id":"E10811-775","kind":"episode","label":"样本 775","tag":"质疑","public":{"id":"E10811-775","kind":"episode","label":"样本 775","tag":"质疑","anonymous_history":{"y1":0.242883,"y2":0.301418},"a0":1.810678,"w":0.707119,"severe":false,"D":[0.005909,0.005776,0.005629,0.006019,0.005153],"Q":[0.414846,0.420367,0.430115,0.439863,0.449611],"U":[0.280076,0.283941,0.290791,0.297798,0.304437],"Qsens30":[0.24375,0.227155,0.240153,0.27285,0.371785],"Qsens50":[0.531877,0.536293,0.544092,0.55189,0.559689],"xD":3,"xQ":4,"xstar":4,"maxU":0.304437,"gap":0.006639,"contested":true,"motivation":"质疑","pred_ranges":[{"x":0.0,"mean":0.001504,"sd":0.048733,"lo":-0.094011,"hi":0.097018},{"x":0.1375,"mean":0.088849,"sd":0.048665,"lo":-0.006532,"hi":0.184231},{"x":0.275,"mean":0.176195,"sd":0.048979,"lo":0.080198,"hi":0.272192},{"x":0.4125,"mean":0.263541,"sd":0.049668,"lo":0.166194,"hi":0.360888},{"x":0.55,"mean":0.350887,"sd":0.050716,"lo":0.251486,"hi":0.450287}],"budget_total":1,"budget_used":1,"probe_cost":0.015,"threshold":1.739393,"q_window":0.4,"k_tol":2.5,"seal":{"mean":0.1877,"sd":0.046099,"lo":0.097348,"hi":0.278053},"probe":{"x":0.55,"J":1.642483,"z":0.376764},"a1":1.537894,"a2":1.574239,"T":1.810678,"y3":0.271643,"interval_miss":false,"alarm":true,"revision":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.999999,"map_exec":"F","conf_exec":0.999999,"workpiece":{"task_m":1.078009,"task_mu":0.265155,"goal_cam":0.669746},"choice_full":{"D":[0.005909166633627061,0.005776321943188556,0.005629217789019592,0.006018879297640667,0.0051528930580378995],"Q":[0.41484637732319296,0.4203665133657385,0.4301145717976911,0.4398626302296438,0.44961068866159604],"U":[0.2800762785528322,0.28394076173954014,0.2907907111970364,0.2977978693280612,0.3044372716009871],"a0":1.8106779147033365,"w":0.7071186098022243,"severe":false,"maxU":0.3044372716009871}},"future":{"branches":{"-1":{"action":-1,"x":null,"probe_J":null,"z":null,"a1":null,"a0":1.810678,"a2":1.767735,"T":1.810678,"seal_mean":0.187794,"seal_sd":0.046264,"seal_lo":0.097119,"seal_hi":0.27847,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.998633,"map_exec":"F","conf_exec":0.998633},"0":{"action":0,"x":0.0,"probe_J":0.0,"z":0.039466,"a1":1.562718,"a0":1.810678,"a2":1.592468,"T":1.810678,"seal_mean":0.188073,"seal_sd":0.046138,"seal_lo":0.097645,"seal_hi":0.278501,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.999316,"map_exec":"F","conf_exec":0.999316},"1":{"action":1,"x":0.1375,"probe_J":0.821241,"z":0.070278,"a1":1.492002,"a0":1.810678,"a2":1.54076,"T":1.810678,"seal_mean":0.188373,"seal_sd":0.046032,"seal_lo":0.098152,"seal_hi":0.278595,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.99976,"map_exec":"F","conf_exec":0.99976},"2":{"action":2,"x":0.275,"probe_J":1.161411,"z":0.191019,"a1":1.498676,"a0":1.810678,"a2":1.545611,"T":1.810678,"seal_mean":0.188107,"seal_sd":0.046061,"seal_lo":0.097829,"seal_hi":0.278385,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.99987,"map_exec":"F","conf_exec":0.99987},"3":{"action":3,"x":0.4125,"probe_J":1.422432,"z":0.347901,"a1":1.876607,"a0":1.810678,"a2":1.829106,"T":1.876607,"seal_mean":0.18581,"seal_sd":0.046606,"seal_lo":0.094463,"seal_hi":0.277157,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.998258,"map_exec":"F","conf_exec":0.998258},"4":{"action":4,"x":0.55,"probe_J":1.642483,"z":0.376764,"a1":1.537894,"a0":1.810678,"a2":1.574239,"T":1.810678,"seal_mean":0.1877,"seal_sd":0.046099,"seal_lo":0.097348,"seal_hi":0.278053,"interval_miss":false,"alarm":true,"revision":false,"revision_failed":false,"executed":false,"pause_reason":"alarm","J":null,"hit":false,"map_class":"F","conf":0.999999,"map_exec":"F","conf_exec":0.999999}},"branch_order":["skip","0","1","2","3","4"]},"truth":{"group":"U","group_desc":"combined W+F (held-out mechanism)","reg_mean":0.242876,"delta":0.142866,"mu_ref":0.318228,"a_true":0.0,"s_true":1.0,"e_true":0.507134,"shift":-0.270308,"glitch_pos":1,"glitch_off":[0.0,0.0],"terminal_e":0.507134,"probe_means":[0.0,0.10802,0.21604,0.32406,0.43208],"goal_phys":0.669746,"task_m":1.078009,"task_mu":0.265155,"hit_truth":false,"executed":false,"pause_reason":"alarm","J":null},"physics":{"g":9.81,"m0":1.0,"mu0":0.25,"e0":0.65,"L0":0.55,"J0":3.3,"sigma":0.045,"term_wall":0.9,"term_time":1.4,"tol":0.085,"xs":[0.0,0.1375,0.275,0.4125,0.55],"J_probe":[0.0,0.821241,1.161411,1.422432,1.642483]},"source":{"seed":10811,"episode":775,"group":"U","motivation":"质疑"}},{"id":"FIX-FB","kind":"fixture_fb","label":"教学夹具 · 相同读数","tag":"HW-06 配对","fixture":{"FB":{"J_anchor":1.642483,"mu_f":0.35,"shift_b":-0.157143,"free_reading_F":0.392857,"free_reading_B":0.392857,"regular_reading_F":0.112355,"regular_reading_B":-0.312795,"expected_free":0.392857,"expected_reg_F":0.112355,"expected_reg_B":-0.312795},"J_anchor":1.642483,"worlds":{"F":{"mu_ref":0.35,"e_true":0.65,"a":0.0,"s":1.0,"label":"F · 参考摩擦 μ=0.35"},"B":{"mu_ref":0.25,"e_true":0.65,"a":-0.157143,"s":1.0,"label":"B · 相机平移 b=−0.1571 m"}},"four_causes":{"delta_e":0.08,"r_star":0.007357,"r0":-0.155653,"params_in_range":true,"worlds":{"W":{"e":0.57,"mu":0.25,"a":0.0,"s":1.0},"S":{"e":0.65,"mu":0.25,"a":0.127053,"s":0.768994},"B":{"e":0.65,"mu":0.25,"a":0.16301,"s":1.0},"F":{"e":0.65,"mu":0.302583,"a":0.0,"s":1.0}},"probe_pred":{"W":[0.0,0.1375,0.275,0.4125,0.55],"S":[0.127053,0.23279,0.338527,0.444263,0.55],"B":[0.16301,0.30051,0.43801,0.57551,0.71301],"F":[0.0,0.113605,0.227211,0.340816,0.454421]}}},"physics":{"g":9.81,"m0":1.0,"mu0":0.25,"e0":0.65,"L0":0.55,"J0":3.3,"sigma":0.045,"term_wall":0.9,"term_time":1.4,"tol":0.085,"xs":[0.0,0.1375,0.275,0.4125,0.55],"J_probe":[0.0,0.821241,1.161411,1.422432,1.642483]}}],"text":{"no_webgl":"WebGL2 不可用：三维场景未通过，已降级为双轨二维回放（同一冻结数据与状态机）。","mode_badge":"复核样本 · 冻结回放","manual_badge":"手动试探 · 教学演示，不计入样本"}};</script>
+<script>
+/* HW-08 view/physics.js — exact 1-D kinematics + decision re-derivation.
+ * Pure functions, no DOM, no truth access.  Units: m, s, N*s, kg.
+ * Mirrors tasks/HW08_01/world.py (free_stop, impact_stop, probe_impulse,
+ * camera_scale, regular_mean, probe_mean, terminal_motion / terminal_point).
+ * NOTE: detection of "design-time frozen replay" lives in bridge.js; this file
+ * only evaluates closed-form motion for animation and verification.
+ */
+(function (global) {
+  'use strict';
+  var C = {
+    G: 9.81, M0: 1.0, MU0: 0.25, E0: 0.65, L0: 0.55, J0: 3.3, SIGMA: 0.045,
+    TERM_WALL: 0.90, TERM_TIME: 1.40, TOL: 0.085,
+    PROBE_COST: 0.015, X_PROBES: [0.0, 0.1375, 0.275, 0.4125, 0.55],
+    T95_Z: 1.959963984540054, K_TOL: 2.5, Q_WINDOW: 0.40
+  };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function freeStop(m, mu, J) { return (J * J) / (2 * m * m * mu * C.G); }
+
+  function impactStop(m, mu, e, J, wall) {
+    var D = freeStop(m, mu, J);
+    return D > wall ? wall - e * e * (D - wall) : D;
+  }
+
+  function probeImpulse(x) { return C.M0 * Math.sqrt(2 * C.MU0 * C.G * Math.max(x, 0)); }
+
+  function cameraScale(delta) {
+    var e1 = C.E0 - delta;
+    var s = (e1 / C.E0) * (e1 / C.E0);
+    return { a: C.L0 * (1 - s), s: s };
+  }
+
+  function sensorY(a, s, x) { return a + s * x; }
+
+  function regularMean(mu, e, a, s, J) {
+    return a + s * impactStop(C.M0, mu, e, J === undefined ? C.J0 : J, C.L0);
+  }
+
+  function probeMean(mu, e, a, s, x) {
+    var J = probeImpulse(x);
+    var D = freeStop(C.M0, mu, J);
+    return a + s * D;
+  }
+
+  /* Closed-form shot.  wall=null/Infinity or freeOnly=true => no baffle.
+   * pos(t) = free slide before impact; after impact at tHit:
+   *   x = wall - u*tau + 0.5*a*tau^2, tau clamped to min(t-tHit, u/a).
+   */
+  function shot(m, mu, e, J, wall, freeOnly) {
+    var v0 = J / m, acc = C.G * mu;
+    var D = v0 * v0 / (2 * acc);
+    var hasWall = (!freeOnly) && isFinite(wall) && D > wall;
+    var tHit = Infinity, u = 0, xStop = D, tStop = v0 / acc;
+    if (hasWall) {
+      // vImp = speed at the wall just before impact; u = rebound speed after restitution e.
+      // Contact time matches wall = (v0 + vImp)/2 * tHit  <=>  tHit = (v0 - vImp)/acc.
+      var vImp = Math.sqrt(Math.max(0, 2 * acc * (D - wall)));
+      u = e * vImp;
+      tHit = 2 * wall / (v0 + vImp);
+      xStop = wall - (u * u) / (2 * acc);
+      tStop = tHit + u / acc;
+    }
+    function pos(t) {
+      if (!(t > 0)) return 0;
+      if (!hasWall) {
+        var tt = Math.min(t, v0 / acc);
+        return v0 * tt - 0.5 * acc * tt * tt;
+      }
+      if (t < tHit) return v0 * t - 0.5 * acc * t * t;
+      var tau = Math.min(t - tHit, u / acc);
+      return wall - u * tau + 0.5 * acc * tau * tau;
+    }
+    function vel(t) {
+      if (hasWall) {
+        if (t < tHit) return v0 - acc * t;
+        var tau = Math.min(t - tHit, u / acc);
+        return (-u + acc * tau) * (tau < u / acc ? 1 : 0);
+      }
+      var tt = Math.min(t, v0 / acc);
+      return (tt < v0 / acc) ? (v0 - acc * tt) : 0;
+    }
+    return {
+      m: m, mu: mu, e: e, J: J, wall: hasWall ? wall : Infinity, freeOnly: !hasWall,
+      acc: acc, v0: v0, D: D, tHit: tHit, u: u, xStop: xStop, tStop: tStop,
+      bounced: hasWall, pos: pos, vel: vel
+    };
+  }
+
+  /* Terminal workpiece: wall=0.90 m, scoring time t=1.40 s, tol=0.085 m. */
+  function terminal(taskM, taskMu, terminalE, J, goal, wall, tEnd, tol) {
+    wall = wall === undefined ? C.TERM_WALL : wall;
+    tEnd = tEnd === undefined ? C.TERM_TIME : tEnd;
+    tol = tol === undefined ? C.TOL : tol;
+    var sh = shot(taskM, taskMu, terminalE, J, wall, false);
+    var xEnd = sh.pos(tEnd);
+    var hit = sh.bounced && sh.tHit <= tEnd;
+    var ok = hit && Math.abs(xEnd - goal) <= tol;
+    return { shot: sh, xEnd: xEnd, hit: hit, ok: ok, dist: Math.abs(xEnd - goal), goal: goal };
+  }
+
+  /* Re-derive the frozen selection from full-precision D/Q/w (no policy in JS:
+   * this is only a consistency check of the stored decision). */
+  function deriveAction(D, Q, w, severe) {
+    var n = D.length, U = new Array(n), best = 0, maxU = -Infinity, xD = 0, xQ = 0;
+    for (var i = 0; i < n; i++) {
+      U[i] = (1 - w) * D[i] + w * Q[i] - C.PROBE_COST;
+      if (U[i] > maxU) { maxU = U[i]; best = i; }
+      if (i === 0 || D[i] > D[xD]) xD = i;
+      if (i === 0 || Q[i] > Q[xQ]) xQ = i;
+    }
+    var xstar = (severe || maxU <= 0) ? -1 : best;
+    return { xstar: xstar, U: U, maxU: maxU, xD: xD, xQ: xQ, skipped: xstar < 0,
+      motivation: (function () {
+        if (severe) return '原本已失配';
+        if (xstar < 0) return '跳过';
+        if (xD === xQ) return '目标一致';
+        var gap = Math.abs(U[xD] - U[xQ]);
+        if (gap <= 1e-6) return '无差异';
+        if (xstar === xD) return '辨识';
+        if (xstar === xQ) return '质疑';
+        return '折中';
+      })() };
+  }
+
+  global.HW08Physics = {
+    C: C, clamp: clamp, freeStop: freeStop, impactStop: impactStop,
+    probeImpulse: probeImpulse, cameraScale: cameraScale, sensorY: sensorY,
+    regularMean: regularMean, probeMean: probeMean, shot: shot, terminal: terminal,
+    deriveAction: deriveAction
+  };
+})(window);
+
+</script>
+<script>
+/* HW-08 view/bridge.js — the ONLY door between exported Python data and the UI.
+ *
+ * It accepts only the anonymous history, candidate predictions and calibration
+ * outputs exported by tasks/HW08_01/view/export_scenes.py (embedded once as
+ * window.__HW08_DATA__).  No network, no async loading, no live policy:
+ *
+ *   - 冻结复核回放 (episodes): all AI decisions are frozen Python outputs.
+ *   - 教学夹具 / 手动试探: fixture worlds + precomputed probe means only.
+ *
+ * Stage-gated accessors keep truth (group, parameters, future readings, branch
+ * outcomes) out of the DOM before the reveal stage.  A single HTML file cannot
+ * hide data from someone reading source, so this is interface isolation only.
+ */
+(function (global) {
+  'use strict';
+  var DATA = global.__HW08_DATA__ || { scenes: [], text: {} };
+  var TEXT = DATA.text || {};
+  var PH = global.HW08Physics;
+
+  function byId(id) {
+    for (var i = 0; i < DATA.scenes.length; i++) if (DATA.scenes[i].id === id) return DATA.scenes[i];
+    return null;
+  }
+
+  function listPublic() {
+    return DATA.scenes.map(function (s, i) {
+      return { id: s.id, kind: s.kind, label: s.kind === 'episode' ? (s.label || ('案例 ' + (i + 1))) : s.label };
+    });
+  }
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function isNumArr(a, n) {
+    if (!Array.isArray(a) || a.length !== n) return false;
+    for (var i = 0; i < n; i++) if (!isNum(a[i])) return false;
+    return true;
+  }
+
+  /* Structural validation.  Returns an array of human-readable problems (empty = ok). */
+  function validate(scene) {
+    var errs = [];
+    if (!scene || typeof scene !== 'object') return ['场景对象为空'];
+    if (scene.kind === 'episode') {
+      var p = scene.public, t = scene.truth, f = scene.future;
+      if (!p || typeof p !== 'object') { errs.push('缺少 public'); return errs; }
+      if (!p.anonymous_history || !isNum(p.anonymous_history.y1) || !isNum(p.anonymous_history.y2)) errs.push('历史读数无效');
+      if (!isNumArr(p.D, 5) || !isNumArr(p.Q, 5) || !isNumArr(p.U, 5)) errs.push('D/Q/U 长度或数值无效');
+      if (!Array.isArray(p.pred_ranges) || p.pred_ranges.length !== 5) errs.push('候选读数区间缺失');
+      else {
+        for (var i = 0; i < 5; i++) {
+          var r = p.pred_ranges[i];
+          if (!r || !isNum(r.lo) || !isNum(r.hi) || !isNum(r.mean) || r.lo > r.hi) { errs.push('候选区间第 ' + (i + 1) + ' 项无效'); break; }
+        }
+      }
+      if (!p.seal || !isNum(p.seal.lo) || !isNum(p.seal.hi) || p.seal.lo > p.seal.hi) errs.push('封存区间无效');
+      if (!isNum(p.threshold) || p.threshold <= 0) errs.push('报警阈值无效');
+      if (p.xstar !== -1 && !(p.xstar >= 0 && p.xstar <= 4)) errs.push('x* 越界');
+      if (p.budget_total !== 1) errs.push('预算不为 1/1');
+      if (!p.choice_full || !isNumArr(p.choice_full.D, 5) || !isNumArr(p.choice_full.Q, 5) || !isNum(p.choice_full.w)) errs.push('全精度选择输入缺失');
+      if (!p.workpiece || !isNum(p.workpiece.task_m) || !isNum(p.workpiece.task_mu) || !isNum(p.workpiece.goal_cam)) errs.push('工件信息无效');
+      if (!t || typeof t !== 'object' || !isNum(t.mu_ref) || !isNum(t.e_true) || !isNum(t.a_true) || !isNum(t.s_true) || !isNum(t.goal_phys) || !isNum(t.terminal_e)) errs.push('真值记录无效');
+      if (!f || !f.branches) errs.push('分支记录缺失');
+      else {
+        var keys = ['-1', '0', '1', '2', '3', '4'];
+        for (var k = 0; k < keys.length; k++) {
+          var b = f.branches[keys[k]];
+          if (!b || !isNum(b.T) || typeof b.alarm !== 'boolean' || typeof b.executed !== 'boolean' || typeof b.hit !== 'boolean') { errs.push('分支 ' + keys[k] + ' 无效'); break; }
+          if (b.executed && !isNum(b.J)) { errs.push('分支 ' + keys[k] + ' 已执行但缺少 J'); break; }
+        }
+      }
+      if (!errs.length && p.choice_full) {
+        var d = PH ? PH.deriveAction(p.choice_full.D, p.choice_full.Q, p.choice_full.w, p.choice_full.severe) : null;
+        if (d && d.xstar !== p.xstar) errs.push('冻结选择与全精度 D/Q/w 不一致');
+      }
+    } else if (scene.kind === 'fixture_fb') {
+      var fx = scene.fixture;
+      if (!fx || !fx.FB || !fx.four_causes) return ['教学夹具数据缺失'];
+      var fb = fx.FB, fc = fx.four_causes;
+      ['J_anchor', 'mu_f', 'shift_b', 'free_reading_F', 'free_reading_B', 'regular_reading_F', 'regular_reading_B'].forEach(function (k) {
+        if (!isNum(fb[k])) errs.push('HW-06 配对字段 ' + k + ' 无效');
+      });
+      ['W', 'S', 'B', 'F'].forEach(function (c) {
+        if (!fc.worlds || !fc.worlds[c]) errs.push('四因世界 ' + c + ' 缺失');
+        if (!fc.probe_pred || !isNumArr(fc.probe_pred[c], 5)) errs.push('四因预测 ' + c + ' 无效');
+      });
+    } else {
+      errs.push('未知场景类型 ' + scene.kind);
+    }
+    return errs;
+  }
+
+  function history(scene) {
+    var h = scene.public.anonymous_history;
+    return { y1: h.y1, y2: h.y2 };
+  }
+
+  /* Pre-seal candidates: predicted range + D + Q only (no U / w / x* / motivation). */
+  function candidates(scene) {
+    var p = scene.public, out = [];
+    for (var i = 0; i < 5; i++) {
+      var r = p.pred_ranges[i];
+      out.push({ idx: i, x: r.x, mean: r.mean, sd: r.sd, lo: r.lo, hi: r.hi, D: p.D[i], Q: p.Q[i] });
+    }
+    return out;
+  }
+
+  function sealed(scene) {
+    var p = scene.public;
+    var cf = p.choice_full;
+    return {
+      xstar: p.xstar, x: p.xstar >= 0 ? p.probe.x : null, probeJ: p.xstar >= 0 ? p.probe.J : null,
+      motivation: p.motivation, contested: p.contested, gap: p.gap, maxU: p.maxU,
+      w: cf.w, a0: cf.a0, severe: cf.severe, U: p.U, D: p.D, Q: p.Q,
+      xD: p.xD, xQ: p.xQ, D_full: cf.D, Q_full: cf.Q, U_full: cf.U,
+      seal: { mean: p.seal.mean, sd: p.seal.sd, lo: p.seal.lo, hi: p.seal.hi },
+      threshold: p.threshold, probeCost: p.probe_cost, kTol: p.k_tol, qWindow: p.q_window,
+      budgetTotal: p.budget_total, budgetUsed: p.budget_used,
+      qSens: { 30: p.Qsens30, 50: p.Qsens50 }
+    };
+  }
+
+  function workpiece(scene) { return scene.public.workpiece; }
+
+  function recheck(scene) {
+    var p = scene.public;
+    return {
+      y3: p.y3, a1: p.a1, a2: p.a2, T: p.T, threshold: p.threshold,
+      intervalMiss: p.interval_miss, alarm: p.alarm, revision: p.revision,
+      executed: p.executed, pauseReason: p.pause_reason, J: p.J, hit: p.hit,
+      mapClass: p.map_class, conf: p.conf, mapExec: p.map_exec, confExec: p.conf_exec
+    };
+  }
+
+  function truth(scene) { return scene.truth; }
+
+  function fixture(scene) { return scene.fixture; }
+
+  function branch(scene, action) {
+    var b = scene.future.branches[String(action)];
+    return b || null;
+  }
+
+  function branchOrder(scene) { return scene.future.branch_order.slice(); }
+
+  /* Consistency self-check for one episode (used by UI and tests). */
+  function choiceCheck(scene) {
+    if (!scene || scene.kind !== 'episode') return { ok: false, reasons: ['非回合场景'] };
+    var p = scene.public, cf = p.choice_full;
+    var d = PH.deriveAction(cf.D, cf.Q, cf.w, cf.severe);
+    var reasons = [];
+    if (d.xstar !== p.xstar) reasons.push('x* 不一致');
+    var expectUsed = p.xstar >= 0 ? 1 : 0;
+    if (p.budget_used !== expectUsed) reasons.push('预算与动作不一致');
+    return {
+      ok: reasons.length === 0, reasons: reasons,
+      derived: { xstar: d.xstar, maxU: d.maxU, xD: d.xD, xQ: d.xQ, motivation: d.motivation },
+      frozen: { xstar: p.xstar, maxU: p.maxU, xD: p.xD, xQ: p.xQ, motivation: p.motivation },
+      budgetUsed: p.budget_used
+    };
+  }
+
+  global.HW08Bridge = {
+    data: DATA, text: TEXT, list: listPublic, get: byId, validate: validate,
+    history: history, candidates: candidates, sealed: sealed, workpiece: workpiece,
+    recheck: recheck, truth: truth, fixture: fixture, branch: branch,
+    branchOrder: branchOrder, choiceCheck: choiceCheck
+  };
+})(window);
+
+</script>
+<script>
+/* HW-08 view/render.js — offline WebGL2 "TwinEvidence" desk + Canvas2D fallback.
+ *
+ * The renderer is data-driven: app.js builds a frame description (which lane,
+ * puck physical x, camera transform, baffle, target zones, observed pins, seal
+ * band) and render.js draws it.  Units are metres in world space.
+ * WebGL2 is native (no libraries, no network).  If WebGL2 is unavailable or the
+ * context is lost, the same projection and layout are drawn with Canvas2D.
+ */
+(function (global) {
+  'use strict';
+
+  var PH = global.HW08Physics;
+  var LANE_PHYS = -0.115, LANE_SENS = 0.115;
+  var RAIL_X0 = -0.52, RAIL_X1 = 1.28;
+  var LIGHT = [0.34, 0.86, 0.38];
+
+  /* ---------------- small mat4 helpers (column-major) ---------------- */
+  function mat4Identity() { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); }
+  function mat4Mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    }
+    return o;
+  }
+  function mat4Perspective(fovy, aspect, near, far) {
+    var f = 1 / Math.tan(fovy / 2), o = new Float32Array(16);
+    o[0] = f / aspect; o[5] = f; o[10] = (far + near) / (near - far); o[11] = -1;
+    o[14] = (2 * far * near) / (near - far); return o;
+  }
+  function mat4LookAt(eye, target, up) {
+    var zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    var zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+    var xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    var xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([
+      xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]), 1
+    ]);
+  }
+  function mat4Translate(x, y, z) { var m = mat4Identity(); m[12] = x; m[13] = y; m[14] = z; return m; }
+  function mat4Scale(x, y, z) { var m = mat4Identity(); m[0] = x; m[5] = y; m[10] = z; return m; }
+
+  function hexToRgb(hex) {
+    if (hex.charAt(0) === '#') hex = hex.slice(1);
+    if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+    var n = parseInt(hex, 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+  function rgba(hex, a) { var c = hexToRgb(hex); return 'rgba(' + Math.round(c[0] * 255) + ',' + Math.round(c[1] * 255) + ',' + Math.round(c[2] * 255) + ',' + a + ')'; }
+  function shade(hex, k) {
+    var c = hexToRgb(hex);
+    return 'rgb(' + Math.min(255, Math.round(c[0] * 255 * k)) + ',' + Math.min(255, Math.round(c[1] * 255 * k)) + ',' + Math.min(255, Math.round(c[2] * 255 * k)) + ')';
+  }
+
+  /* ---------------- geometry cube / shadow quad ---------------- */
+  function cubeData() {
+    var faces = [
+      { n: [0, 0, 1], v: [[-.5, -.5, .5], [.5, -.5, .5], [.5, .5, .5], [-.5, .5, .5]] },
+      { n: [0, 0, -1], v: [[.5, -.5, -.5], [-.5, -.5, -.5], [-.5, .5, -.5], [.5, .5, -.5]] },
+      { n: [1, 0, 0], v: [[.5, -.5, .5], [.5, -.5, -.5], [.5, .5, -.5], [.5, .5, .5]] },
+      { n: [-1, 0, 0], v: [[-.5, -.5, -.5], [-.5, -.5, .5], [-.5, .5, .5], [-.5, .5, -.5]] },
+      { n: [0, 1, 0], v: [[-.5, .5, .5], [.5, .5, .5], [.5, .5, -.5], [-.5, .5, -.5]] },
+      { n: [0, -1, 0], v: [[-.5, -.5, -.5], [.5, -.5, -.5], [.5, -.5, .5], [-.5, -.5, .5]] }
+    ];
+    var pos = [], nor = [], idx = [];
+    faces.forEach(function (f, fi) {
+      f.v.forEach(function (p) { pos.push(p[0], p[1], p[2]); nor.push(f.n[0], f.n[1], f.n[2]); });
+      idx.push(fi * 4, fi * 4 + 1, fi * 4 + 2, fi * 4, fi * 4 + 2, fi * 4 + 3);
+    });
+    return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx) };
+  }
+
+  function compile(gl, type, src) {
+    var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  function program(gl, vs, fs) {
+    var p = gl.createProgram();
+    gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  var VS_SOLID = '#version 300 es\n' +
+    'in vec3 aPos; in vec3 aNor; uniform mat4 uVP; uniform mat4 uModel;\n' +
+    'out vec3 vN; out vec3 vW;\n' +
+    'void main(){ vec4 w = uModel * vec4(aPos, 1.0); vW = w.xyz; vN = mat3(uModel) * aNor; gl_Position = uVP * w; }\n';
+  var FS_SOLID = '#version 300 es\nprecision highp float;\n' +
+    'in vec3 vN; in vec3 vW; uniform vec4 uColor; uniform vec3 uEye; uniform float uEmissive; uniform float uLight;\n' +
+    'out vec4 o;\n' +
+    'void main(){\n' +
+    '  vec3 N = normalize(vN);\n' +
+    '  vec3 L = normalize(vec3(0.34, 0.86, 0.38));\n' +
+    '  float diff = max(dot(N, L), 0.0);\n' +
+    '  float hemi = 0.42 + 0.30 * N.y;\n' +
+    '  vec3 V = normalize(uEye - vW);\n' +
+    '  float rim = pow(1.0 - max(dot(N, V), 0.0), 2.4) * 0.30;\n' +
+    '  vec3 c = uColor.rgb * (hemi + 0.62 * diff) * uLight + vec3(0.32, 0.55, 0.62) * rim * 0.35;\n' +
+    '  c = mix(c, uColor.rgb, uEmissive);\n' +
+    '  o = vec4(c, uColor.a);\n' +
+    '}\n';
+  var VS_SHADOW = '#version 300 es\n' +
+    'in vec2 aXZ; uniform mat4 uVP; uniform mat4 uModel; out vec2 vP;\n' +
+    'void main(){ vP = aXZ; gl_Position = uVP * uModel * vec4(aXZ.x, 0.0, aXZ.y, 1.0); }\n';
+  var FS_SHADOW = '#version 300 es\nprecision highp float;\n' +
+    'in vec2 vP; uniform float uAlpha; out vec4 o;\n' +
+    'void main(){ float r = length(vP) * 2.0; float a = smoothstep(1.0, 0.12, r); o = vec4(0.0, 0.0, 0.0, a * uAlpha); }\n';
+
+  /* ---------------- renderer factory ---------------- */
+  function create(glCanvas, hudCanvas) {
+    var self = {
+      kind: 'canvas2d', gl: null, ctx: null, w: 1, h: 1, dpr: 1,
+      cam: { yaw: 0.42, pitch: 0.40, dist: 2.38, target: [0.36, 0.03, 0], fovy: 38 * Math.PI / 180 },
+      view: {}, vp: null, eye: [0, 1, 2], lost: false, glError: null,
+      initError: null, totalFrames: 0
+    };
+    var gl = null, ctx = null, progSolid = null, progShadow = null, cube = null, quad = null;
+    var locS = {}, locH = {};
+
+    function initGL() {
+      try {
+        gl = glCanvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+      } catch (e) { gl = null; self.glError = String(e && e.message || e); }
+      if (!gl) { self.glError = self.glError || 'WebGL2 context unavailable'; return false; }
+      try {
+        progSolid = program(gl, VS_SOLID, FS_SOLID);
+        progShadow = program(gl, VS_SHADOW, FS_SHADOW);
+        cube = cubeData();
+        var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+        var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, cube.pos, gl.STATIC_DRAW);
+        var lp = gl.getAttribLocation(progSolid, 'aPos'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 0, 0);
+        var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, cube.nor, gl.STATIC_DRAW);
+        var ln = gl.getAttribLocation(progSolid, 'aNor'); gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 3, gl.FLOAT, false, 0, 0);
+        var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, cube.idx, gl.STATIC_DRAW);
+        cube.vao = vao;
+        // shadow quad VAO
+        var vaoS = gl.createVertexArray(); gl.bindVertexArray(vaoS);
+        var qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5, -.5, .5, -.5, .5, .5, -.5, .5]), gl.STATIC_DRAW);
+        var la = gl.getAttribLocation(progShadow, 'aXZ'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+        gl.bindVertexArray(null);
+        quad = { vao: vaoS };
+        ['uVP', 'uModel', 'uColor', 'uEye', 'uEmissive', 'uLight'].forEach(function (k) { locS[k] = gl.getUniformLocation(progSolid, k); });
+        ['uVP', 'uModel', 'uAlpha'].forEach(function (k) { locH[k] = gl.getUniformLocation(progShadow, k); });
+        self.gl = gl; self.kind = 'webgl2';
+        return true;
+      } catch (e) {
+        self.initError = String(e && e.message || e);
+        self.glError = self.initError;
+        self.kind = 'canvas2d';
+        return false;
+      }
+    }
+
+    ctx = hudCanvas.getContext('2d');
+    self.ctx = ctx;
+    var okGL = initGL();
+    if (!okGL) {
+      gl = null; self.gl = null;
+      // ensure the GL canvas is visually retired
+      try { glCanvas.style.display = 'none'; } catch (e) { /* ignore */ }
+    }
+    glCanvas.addEventListener('webglcontextlost', function (ev) {
+      ev.preventDefault();
+      self.lost = true; self.kind = 'canvas2d'; gl = null;
+      try { glCanvas.style.display = 'none'; } catch (e) { /* ignore */ }
+      if (typeof self.onContextLost === 'function') self.onContextLost();
+    });
+
+    function resize(w, h) {
+      w = Math.max(2, Math.floor(w)); h = Math.max(2, Math.floor(h));
+      self.w = w; self.h = h; self.dpr = Math.min(2, window.devicePixelRatio || 1);
+      [glCanvas, hudCanvas].forEach(function (c) {
+        c.width = Math.floor(w * self.dpr); c.height = Math.floor(h * self.dpr);
+      });
+      if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
+
+    function updateCamera() {
+      var c = self.cam, cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+      self.eye = [c.target[0] + c.dist * Math.sin(c.yaw) * cp, c.target[1] + sp * c.dist, c.target[2] + c.dist * Math.cos(c.yaw) * cp];
+      var aspect = self.w / self.h;
+      var P = mat4Perspective(c.fovy, aspect, 0.05, 20.0);
+      var V = mat4LookAt(self.eye, c.target, [0, 1, 0]);
+      self.view = { P: P, V: V }; self.vp = mat4Mul(P, V);
+    }
+    function project(x, y, z) {
+      var m = self.vp; if (!m) return { x: 0, y: 0, depth: 0, behind: true };
+      var cx = m[0] * x + m[4] * y + m[8] * z + m[12];
+      var cy = m[1] * x + m[5] * y + m[9] * z + m[13];
+      var cz = m[2] * x + m[6] * y + m[10] * z + m[14];
+      var cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+      var behind = cw <= 0.0001;
+      var iw = behind ? 1 : 1 / cw;
+      return { x: (cx * iw * 0.5 + 0.5) * self.w, y: (1 - (cy * iw * 0.5 + 0.5)) * self.h, depth: cw, behind: behind };
+    }
+    function depthOf(x, y, z) {
+      var c = self.cam, e = self.eye;
+      var dx = x - e[0], dy = y - e[1], dz = z - e[2];
+      return dx * dx + dy * dy + dz * dz;
+    }
+
+    /* ---------------- geometry list from frame model ---------------- */
+    function buildBoxes(model) {
+      var boxes = [], shadows = [];
+      var dual = !!model.dual;
+      // desk + plate
+      boxes.push({ c: [0.38, -0.045, 0], s: [2.30, 0.09, 0.86], col: '#0d161c', alpha: 1 });
+      boxes.push({ c: [0.38, -0.006, 0], s: [2.06, 0.016, 0.52], col: '#132029', alpha: 1 });
+      var lanes = dual ? [{ z: LANE_PHYS, accent: '#ff9f43', role: 'phys' }, { z: LANE_SENS, accent: '#2fd3c0', role: 'sensor' }]
+        : [{ z: 0, accent: '#2fd3c0', role: 'sensor' }];
+      lanes.forEach(function (ln) {
+        var z = ln.z;
+        boxes.push({ c: [0.38, 0.010, z], s: [1.86, 0.012, 0.115], col: '#101b23', alpha: 1 });
+        // tie bars
+        for (var tx = -0.42; tx <= 1.20; tx += 0.135) {
+          boxes.push({ c: [tx, 0.018, z], s: [0.014, 0.008, 0.23], col: '#1e2d37', alpha: 1 });
+        }
+        // rails
+        boxes.push({ c: [0.38, 0.032, z - 0.078], s: [1.84, 0.020, 0.016], col: '#5f7380', alpha: 1 });
+        boxes.push({ c: [0.38, 0.032, z + 0.078], s: [1.84, 0.020, 0.016], col: '#6c8290', alpha: 1 });
+      });
+      // baffle
+      if (model.baffle) {
+        var bf = model.baffle;
+        lanes.forEach(function (ln) {
+          var bx = (ln.role === 'phys') ? bf.xTrue : bf.sensorX;
+          if (bx === null || bx === undefined) return;
+          var hgt = bf.kind === 'terminal' ? 0.175 : 0.145;
+          boxes.push({ c: [bx, 0.030 + hgt / 2, ln.z], s: [0.030, hgt, 0.235], col: bf.kind === 'terminal' ? '#a3b2bb' : '#7b8e9a', alpha: 1 });
+          boxes.push({ c: [bx, 0.030 + hgt + 0.009, ln.z], s: [0.048, 0.018, 0.26], col: bf.kind === 'terminal' ? '#ff9f43' : (ln.accent), alpha: 1, emissive: 0.25 });
+        });
+      }
+      // target zones
+      if (model.target) {
+        lanes.forEach(function (ln) {
+          var g = (ln.role === 'phys') ? model.target.physGoal : model.target.sensorGoal;
+          if (g === null || g === undefined) return;
+          var tol = model.target.tol || PH.C.TOL;
+          boxes.push({ c: [g, 0.0225, ln.z], s: [tol * 2, 0.005, 0.118], col: '#ff9f43', alpha: 0.30, emissive: 0.85 });
+          boxes.push({ c: [g, 0.027, ln.z], s: [0.007, 0.006, 0.128], col: '#ffb463', alpha: 0.95, emissive: 0.6 });
+          boxes.push({ c: [g - tol, 0.027, ln.z], s: [0.005, 0.006, 0.128], col: '#ffb463', alpha: 0.7, emissive: 0.5 });
+          boxes.push({ c: [g + tol, 0.027, ln.z], s: [0.005, 0.006, 0.128], col: '#ffb463', alpha: 0.7, emissive: 0.5 });
+        });
+      }
+      // pucks
+      if (model.xTrue !== null && model.xTrue !== undefined) {
+        var xT = model.xTrue, xS = model.camA + model.camS * xT;
+        var list = dual ? [{ x: xT, z: LANE_PHYS, accent: '#ff9f43' }, { x: xS, z: LANE_SENS, accent: '#2fd3c0' }]
+          : [{ x: xS, z: 0, accent: '#2fd3c0' }];
+        list.forEach(function (p) {
+          boxes.push({ c: [p.x, 0.050, p.z], s: [0.104, 0.024, 0.104], col: '#2a3a45', alpha: 1 });
+          boxes.push({ c: [p.x, 0.083, p.z], s: [0.084, 0.044, 0.084], col: '#c7d5dc', alpha: 1 });
+          boxes.push({ c: [p.x, 0.108, p.z + 0.010], s: [0.086, 0.010, 0.034], col: p.accent, alpha: 1, emissive: 0.35 });
+          boxes.push({ c: [p.x, 0.108, p.z - 0.022], s: [0.086, 0.010, 0.018], col: '#8fa3ae', alpha: 1 });
+          shadows.push({ x: p.x - 0.015, z: p.z - 0.02, sx: 0.27, sz: 0.25, alpha: 0.62 });
+        });
+      }
+      return { boxes: boxes, shadows: shadows };
+    }
+
+    /* ---------------- WebGL draw ---------------- */
+    function drawWebGL(geo, model) {
+      if (!gl || self.kind !== 'webgl2') return;
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.clearColor(0.031, 0.047, 0.063, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+      gl.useProgram(progSolid);
+      gl.uniformMatrix4fv(locS.uVP, false, self.vp);
+      gl.uniform3fv(locS.uEye, new Float32Array(self.eye));
+      gl.bindVertexArray(cube.vao);
+      // opaque solids first
+      geo.boxes.forEach(function (b) {
+        if (b.alpha !== undefined && b.alpha < 1) return;
+        var M = mat4Mul(mat4Translate(b.c[0], b.c[1], b.c[2]), mat4Scale(b.s[0], b.s[1], b.s[2]));
+        gl.uniformMatrix4fv(locS.uModel, false, M);
+        var rgb = hexToRgb(b.col);
+        gl.uniform4f(locS.uColor, rgb[0], rgb[1], rgb[2], 1);
+        gl.uniform1f(locS.uEmissive, b.emissive || 0);
+        gl.uniform1f(locS.uLight, 1.0);
+        gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0);
+      });
+      // shadows + translucent overlays
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      gl.disable(gl.CULL_FACE);
+      gl.useProgram(progShadow);
+      gl.uniformMatrix4fv(locH.uVP, false, self.vp);
+      gl.bindVertexArray(quad.vao);
+      geo.shadows.forEach(function (s) {
+        var M = mat4Mul(mat4Translate(s.x, 0.024, s.z), mat4Scale(s.sx, 1, s.sz));
+        gl.uniformMatrix4fv(locH.uModel, false, M); gl.uniform1f(locH.uAlpha, s.alpha);
+        gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
+      });
+      // translucent boxes (target zones) with solid program
+      gl.useProgram(progSolid);
+      gl.bindVertexArray(cube.vao);
+      gl.uniformMatrix4fv(locS.uVP, false, self.vp);
+      gl.uniform3fv(locS.uEye, new Float32Array(self.eye));
+      geo.boxes.forEach(function (b) {
+        if (!(b.alpha !== undefined && b.alpha < 1)) return;
+        var M = mat4Mul(mat4Translate(b.c[0], b.c[1], b.c[2]), mat4Scale(b.s[0], b.s[1], b.s[2]));
+        gl.uniformMatrix4fv(locS.uModel, false, M);
+        var rgb = hexToRgb(b.col);
+        gl.uniform4f(locS.uColor, rgb[0], rgb[1], rgb[2], b.alpha);
+        gl.uniform1f(locS.uEmissive, b.emissive || 0);
+        gl.uniform1f(locS.uLight, 1.0);
+        gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0);
+      });
+      gl.depthMask(true); gl.disable(gl.BLEND);
+      gl.bindVertexArray(null);
+    }
+
+    /* ---------------- Canvas2D fallback: projected solids ---------------- */
+    function drawBox2D(c, b) {
+      var d = b.s.map(function (v) { return v / 2; });
+      var cx = b.c[0], cy = b.c[1], cz = b.c[2];
+      var faces = [
+        { n: [0, 0, 1], v: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
+        { n: [0, 0, -1], v: [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]] },
+        { n: [1, 0, 0], v: [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]] },
+        { n: [-1, 0, 0], v: [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]] },
+        { n: [0, 1, 0], v: [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]] },
+        { n: [0, -1, 0], v: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]] }
+      ];
+      var list = [];
+      faces.forEach(function (f) {
+        // visible only if facing camera (world center to eye)
+        var nx = f.n[0], ny = f.n[1], nz = f.n[2];
+        var fx = cx + nx * d[0], fy = cy + ny * d[1], fz = cz + nz * d[2];
+        var ex = self.eye[0] - fx, ey = self.eye[1] - fy, ez = self.eye[2] - fz;
+        if (nx * ex + ny * ey + nz * ez <= 0) return;
+        var pts = f.v.map(function (q) {
+          var wx = cx + q[0] * d[0], wy = cy + q[1] * d[1], wz = cz + q[2] * d[2];
+          var p = project(wx, wy, wz); return { x: p.x, y: p.y, wx: wx, wy: wy, wz: wz, behind: p.behind };
+        });
+        if (pts.some(function (p) { return p.behind; })) return;
+        var avg = pts.reduce(function (s, p) { return s + depthOf(p.wx, p.wy, p.wz); }, 0) / 4;
+        var ndl = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+        var hemi = 0.42 + 0.30 * ny;
+        var k = b.alpha < 1 ? 1 : (hemi + 0.62 * ndl);
+        list.push({ pts: pts, avg: avg, fill: shade(b.col, k), alpha: b.alpha === undefined ? 1 : b.alpha });
+      });
+      list.sort(function (a, b2) { return b2.avg - a.avg; });
+      list.forEach(function (f) {
+        c.beginPath(); c.moveTo(f.pts[0].x, f.pts[0].y);
+        for (var i = 1; i < f.pts.length; i++) c.lineTo(f.pts[i].x, f.pts[i].y);
+        c.closePath(); c.globalAlpha = f.alpha; c.fillStyle = f.fill; c.fill();
+        c.globalAlpha = 1;
+      });
+    }
+
+    function drawFallback(geo, model) {
+      var c = ctx;
+      c.setTransform(self.dpr, 0, 0, self.dpr, 0, 0);
+      c.clearRect(0, 0, self.w, self.h);
+      // backdrop
+      var g = c.createLinearGradient(0, 0, 0, self.h);
+      g.addColorStop(0, '#0a1117'); g.addColorStop(0.62, '#0c161d'); g.addColorStop(1, '#070c10');
+      c.fillStyle = g; c.fillRect(0, 0, self.w, self.h);
+      // soft glow behind desk
+      var rg = c.createRadialGradient(self.w * 0.5, self.h * 0.55, 10, self.w * 0.5, self.h * 0.55, self.w * 0.55);
+      rg.addColorStop(0, 'rgba(47,211,192,0.07)'); rg.addColorStop(1, 'rgba(47,211,192,0)');
+      c.fillStyle = rg; c.fillRect(0, 0, self.w, self.h);
+      // shadows (soft ellipses)
+      geo.shadows.forEach(function (s) {
+        var p = project(s.x, 0.022, s.z); if (p.behind) return;
+        var p2 = project(s.x + s.sx * 0.5, 0.022, s.z); if (p2.behind) return;
+        var rx = Math.max(4, Math.abs(p2.x - p.x)), ry = rx * 0.48;
+        var rg2 = c.createRadialGradient(p.x, p.y, 1, p.x, p.y, rx);
+        rg2.addColorStop(0, 'rgba(0,0,0,0.58)'); rg2.addColorStop(0.65, 'rgba(0,0,0,0.28)'); rg2.addColorStop(1, 'rgba(0,0,0,0)');
+        c.save(); c.translate(p.x, p.y); c.scale(1, ry / rx); c.translate(-p.x, -p.y);
+        c.fillStyle = rg2; c.beginPath(); c.arc(p.x, p.y, rx, 0, Math.PI * 2); c.fill(); c.restore();
+      });
+      // translucent boxes first (target pads), then opaque sorted back-to-front
+      geo.sorted = geo.sorted || null;
+      var trans = geo.boxes.filter(function (b) { return b.alpha !== undefined && b.alpha < 1; });
+      var solid = geo.boxes.filter(function (b) { return !(b.alpha !== undefined && b.alpha < 1); });
+      trans.forEach(function (b) { drawBox2D(c, b); });
+      // rough camera-depth sort by box center
+      solid.sort(function (a, b) { return depthOf(b.c[0], b.c[1], b.c[2]) - depthOf(a.c[0], a.c[1], a.c[2]); });
+      solid.forEach(function (b) { drawBox2D(c, b); });
+    }
+
+    /* ---------------- HUD annotation layer ---------------- */
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+    }
+    function tagBox(c, text, px, py, color, opts) {
+      opts = opts || {};
+      var fs = opts.fs || 11, padX = 6, padY = 3.5;
+      c.font = (opts.bold ? '600 ' : '') + fs + 'px Consolas, "Microsoft YaHei", monospace';
+      var tw = c.measureText(text).width;
+      var w = tw + padX * 2, h = fs + padY * 2;
+      var x = px - w / 2, y = py - h;
+      if (opts.align === 'left') x = px; else if (opts.align === 'right') x = px - w;
+      c.fillStyle = opts.bg || 'rgba(7,12,16,0.84)'; roundRect(c, x, y, w, h, 4); c.fill();
+      c.strokeStyle = rgba(color, 0.62); c.lineWidth = 1; roundRect(c, x + 0.5, y + 0.5, w - 1, h - 1, 4); c.stroke();
+      c.fillStyle = color; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText(text, x + padX, y + h / 2 + 0.5);
+      return { x: x, y: y, w: w, h: h };
+    }
+    function seg(c, a, b, color, lw, dash) {
+      c.save(); c.strokeStyle = color; c.lineWidth = lw || 1; if (dash) c.setLineDash(dash);
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.restore();
+    }
+
+    function drawHUD(model, clear) {
+      var c = ctx; c.setTransform(self.dpr, 0, 0, self.dpr, 0, 0);
+      if (clear) c.clearRect(0, 0, self.w, self.h);
+      var dual = !!model.dual;
+      var lanes = dual ? [{ z: LANE_PHYS, color: '#ff9f43', role: 'phys', label: '真实物理位置 x / m（事后）' },
+        { z: LANE_SENS, color: '#2fd3c0', role: 'sensor', label: '传感器读数 y / m（相机坐标）' }]
+        : [{ z: 0, color: '#2fd3c0', role: 'sensor', label: '虚拟传感器坐标 y / m' }];
+
+      // faint floor grid lines behind desk for depth
+      c.save(); c.globalAlpha = 0.35;
+      for (var gx = -0.4; gx <= 1.2; gx += 0.2) {
+        var a = project(gx, 0.0, -0.36), b = project(gx, 0.0, 0.38);
+        if (!a.behind && !b.behind) seg(c, a, b, 'rgba(70,110,125,0.22)', 1);
+      }
+      c.restore();
+
+      // scale ticks
+      lanes.forEach(function (ln) {
+        var zFront = ln.role === 'sensor' ? ln.z + 0.145 : ln.z - 0.145;
+        var dir = ln.role === 'sensor' ? 1 : -1;
+        var lo = ln.role === 'sensor' ? -0.4 : -0.1, hi = ln.role === 'sensor' ? 1.2 : 1.0;
+        if (dual && ln.role === 'phys') { lo = -0.1; hi = 1.0; }
+        for (var k = Math.round(lo * 10); k <= Math.round(hi * 10); k++) {
+          var v = k / 10, major = (k % 1 === 0);
+          var p0 = project(v, 0.030, ln.z + dir * 0.085), p1 = project(v, 0.012, zFront + dir * (major ? 0.022 : 0.008));
+          if (p0.behind || p1.behind) continue;
+          seg(c, p0, p1, rgba(ln.color, major ? 0.78 : 0.32), major ? 1.4 : 1);
+          if (!major) continue;
+          var lab = project(v, 0.0, zFront + dir * 0.035);
+          if (lab.behind) continue;
+          c.font = '10px Consolas, monospace'; c.textAlign = 'center'; c.textBaseline = 'top';
+          c.fillStyle = rgba(ln.color, v === 0 ? 0.98 : 0.72);
+          c.fillText((v > 0 ? v.toFixed(1) : v.toFixed(1)), lab.x, lab.y + (dir > 0 ? 1 : 9));
+        }
+        // (lane name/color legend is rendered in the HTML view bar; keeps the 3D HUD clean)
+      });
+
+      // seal band on sensor lane
+      if (model.sealBand) {
+        var sb = model.sealBand, lz = dual ? LANE_SENS : 0;
+        var pts = [project(sb.lo, 0.021, lz - 0.062), project(sb.hi, 0.021, lz - 0.062), project(sb.hi, 0.021, lz + 0.062), project(sb.lo, 0.021, lz + 0.062)];
+        if (!pts.some(function (p) { return p.behind; })) {
+          c.save(); c.beginPath(); c.moveTo(pts[0].x, pts[0].y); for (var i = 1; i < 4; i++) c.lineTo(pts[i].x, pts[i].y); c.closePath();
+          c.fillStyle = 'rgba(255,159,67,0.20)'; c.fill(); c.strokeStyle = 'rgba(255,176,92,0.85)'; c.lineWidth = 1.1; c.setLineDash([5, 3]); c.stroke(); c.restore();
+        }
+      }
+
+      // observed reading pins
+      (model.pins || []).forEach(function (pin, idx) {
+        var laneZ = dual ? (pin.lane === 'phys' ? LANE_PHYS : LANE_SENS) : 0;
+        var x = pin.value;
+        var lift = 0.12 + idx * 0.062;
+        var p0 = project(x, 0.028, laneZ + 0.045), p1 = project(x, lift, laneZ + 0.045);
+        if (p0.behind || p1.behind) return;
+        var col = pin.color || '#2fd3c0';
+        seg(c, p0, p1, rgba(col, 0.9), 1.4);
+        c.fillStyle = col; c.beginPath(); c.arc(p0.x, p0.y, 3.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = rgba(col, 0.55); c.lineWidth = 1.2; c.beginPath(); c.arc(p0.x, p0.y, 5.8, 0, Math.PI * 2); c.stroke();
+        tagBox(c, pin.label, p1.x, p1.y - 2, col, { fs: 10.5, bold: true, bg: pin.bg || 'rgba(6,13,17,0.88)' });
+      });
+
+      // custom labels
+      (model.labels || []).forEach(function (lb) {
+        var p = project(lb.x, lb.y, lb.z); if (p.behind) return;
+        tagBox(c, lb.text, p.x, p.y, lb.color || '#cfe0e6', { fs: lb.fs || 10.5, bold: !!lb.bold, align: lb.align || 'center', bg: lb.bg });
+      });
+
+      // shot badge in 3D
+      if (model.badge) {
+        var bp = project(0.36, 0.20, (dual ? LANE_SENS : 0) - 0.12);
+        if (!bp.behind) tagBox(c, model.badge, bp.x, bp.y, model.badgeColor || '#dbe7ee', { fs: 11.5, bold: true, bg: 'rgba(8,14,18,0.8)' });
+      }
+    }
+
+    self.render = function (model) {
+      // fill defaults
+      model = model || {};
+      model.camA = model.camA || 0; model.camS = model.camS === undefined ? 1 : model.camS;
+      if (model.xTrue === undefined) model.xTrue = null;
+      updateCamera();
+      var geo = buildBoxes(model);
+      self.totalFrames++;
+      if (self.kind === 'webgl2' && gl) {
+        try { drawWebGL(geo, model); } catch (e) {
+          self.initError = 'draw: ' + (e && e.message || e); self.kind = 'canvas2d'; gl = null;
+          try { glCanvas.style.display = 'none'; } catch (e2) { /* ignore */ }
+        }
+      }
+      if (self.kind === 'webgl2') {
+        drawHUD(model, true);
+      } else {
+        drawFallback(geo, model);
+        drawHUD(model, false);
+      }
+      self.lastModel = model;
+    };
+
+    self.resize = resize;
+    self.project = project;
+    self.orbit = function (dx, dy) {
+      self.cam.yaw -= dx * 0.0075;
+      self.cam.pitch = Math.max(0.10, Math.min(1.32, self.cam.pitch + dy * 0.0055));
+    };
+    self.zoom = function (delta) { self.cam.dist = Math.max(1.0, Math.min(4.6, self.cam.dist * Math.exp(delta * 0.0011))); };
+    self.resetView = function () { self.cam.yaw = 0.42; self.cam.pitch = 0.40; self.cam.dist = 2.38; };
+    self.topView = function () { self.cam.yaw = 0.0; self.cam.pitch = 1.22; self.cam.dist = 2.35; };
+    self.setView = function (v) {
+      if (v.yaw !== undefined) self.cam.yaw = v.yaw;
+      if (v.pitch !== undefined) self.cam.pitch = Math.max(0.10, Math.min(1.32, v.pitch));
+      if (v.dist !== undefined) self.cam.dist = Math.max(1.0, Math.min(4.6, v.dist));
+    };
+    self.getView = function () { return { yaw: self.cam.yaw, pitch: self.cam.pitch, dist: self.cam.dist }; };
+    self.forceFallback = function () { self.kind = 'canvas2d'; gl = null; try { glCanvas.style.display = 'none'; } catch (e) { /* ignore */ } };
+    return self;
+  }
+
+  global.HW08Render = {
+    create: create,
+    LANE_PHYS: LANE_PHYS, LANE_SENS: LANE_SENS
+  };
+})(window);
+
+</script>
+<script>
+/* HW-08 view/app.js — offline interactive state machine for the 3D replay.
+ *
+ * Modes (never mixed, each has its own badge):
+ *   episodes : 冻结复核回放 — 7 curated frozen cases, 7-stage state machine.
+ *   fixture  : 教学夹具 — HW-06 exact pairing (F vs B) + four-cause same-history fixture.
+ *   manual   : 手动试探 · 教学演示，不计入样本 — four-cause probe sandbox (no policy).
+ *
+ * No live policy exists in JS: D/Q/U, x*, thresholds and branch outcomes are
+ * frozen Python outputs read through bridge.js.  physics.js only animates the
+ * closed-form 1-D motion and re-derives x* from full-precision stored inputs.
+ */
+(function () {
+  'use strict';
+  var BR = window.HW08Bridge, PH = window.HW08Physics, RD = window.HW08Render;
+  var $ = function (id) { return document.getElementById(id); };
+  var C = PH.C;
+  var GROUP_CN = {
+    N: '稳定正常世界', W: '挡板恢复系数变化', S: '围绕 L 的相机缩放', F: '参考摩擦变化',
+    G: '前两次读数之一瞬时跳变', B: '相机平移（库外压力组）', U: '挡板 + 摩擦复合（留出机制）'
+  };
+  var PAUSE_CN = {
+    alarm: '整库报警（T 超过校准阈值）', revision_empty: '局部修正后无可行后验',
+    no_feasible: '没有可行冲量', all_pause: '全部暂停', '': '—'
+  };
+  var STAGE_NAMES = ['锁定隐藏条件', '展示两次观测', 'AI 封存选择', '执行试探 / 跳过', '常规碰撞复验', '执行或暂停', '公开真值与结果'];
+
+  function fmt(v, d) {
+    d = d === undefined ? 3 : d;
+    if (v === null || v === undefined || !isFinite(Number(v))) return '—';
+    return Number(v).toFixed(d);
+  }
+  function sgn(v, d) { d = d === undefined ? 4 : d; var s = Number(v).toFixed(d); return Number(v) >= 0 ? '+' + s : s; }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function pct(v) { return (100 * v).toFixed(1) + '%'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function debounceToast(text, ms) {
+    if (S.toastTimer) clearTimeout(S.toastTimer);
+    var el = $('toast'); el.textContent = text; el.hidden = false;
+    S.toastTimer = setTimeout(function () { el.hidden = true; }, ms || 1800);
+  }
+
+  var S = {
+    mode: 'episodes', sceneId: null, scene: null, stage: 0, sealed: false, revealed: false,
+    budgetTotal: 1, budgetUsed: 0, auto: false, paused: false, autoDelay: 0,
+    anim: null, stageDone: true, pins: [], pose: null, error: null, sceneLabel: '',
+    cf: null, cfAction: null, cfBranch: null, cfPlaying: false, cfDone: false, cfStage: '',
+    zSeen: false, y3Seen: false, lastHit: null, terminalResult: null,
+    fixtureWorld: 'F', fixtureShot: null, fixtureBaffle: false, fixtureResult: null, fixtureBadge: '',
+    manual: { cause: 'W', xIdx: 2 }, manualResult: null,
+    token: 0, lastNow: 0, renderer: null, round: 0,
+    uiSeq: 0, toastTimer: null, bannerKind: '', bannerText: '', viewInitialized: false
+  };
+  window.__hw08State = S;
+
+  /* ================================================================ renderer */
+  function initRenderer() {
+    var r = RD.create($('gl'), $('hud'));
+    S.renderer = r;
+    r.onContextLost = function () {
+      setBanner('WebGL 上下文丢失：已降级为双轴二维回放（同一数据与状态机）。', 'err');
+      refresh();
+    };
+    var wrap = $('stageWrap');
+    function resize() {
+      var w = wrap.clientWidth, h = wrap.clientHeight;
+      if (w > 2 && h > 2) { r.resize(w, h); drawFrame(); }
+    }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap);
+    window.addEventListener('resize', resize);
+    resize();
+    if (r.kind !== 'webgl2') {
+      setBanner((BR.text && BR.text.no_webgl) || 'WebGL2 不可用：已降级为双轴二维回放。', 'info');
+    }
+    var drag = null;
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId };
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      e.preventDefault();
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+      r.orbit(dx, dy); drawFrame();
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null;
+    }
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+    wrap.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      r.zoom(e.deltaY); drawFrame();
+    }, { passive: false });
+    wrap.addEventListener('dblclick', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.banner')) return;
+      r.resetView(); drawFrame(); debounceToast('视角已回正', 900);
+    });
+  }
+
+  function setBanner(text, kind) {
+    S.bannerText = text || ''; S.bannerKind = kind || '';
+    var el = $('banner');
+    if (!text) { el.hidden = true; el.textContent = ''; el.className = 'banner'; return; }
+    el.hidden = false; el.textContent = text;
+    el.className = 'banner' + (kind === 'err' ? ' err' : (kind === 'info' ? ' info' : ''));
+  }
+  function refreshBanner() {
+    if (S.error && S.error.length) {
+      setBanner('场景数据无效：' + S.error.join('；') + '。本场回放已停用。', 'err');
+    } else if (S.renderer && S.renderer.kind !== 'webgl2') {
+      if (S.renderer.lost) setBanner('WebGL 上下文丢失：已降级为双轴二维回放（同一数据与状态机）。', 'err');
+      else if (S.renderer.initError && !S.renderer.lost) setBanner((BR.text && BR.text.no_webgl) || 'WebGL2 不可用：已降级为双轴二维回放。', 'info');
+      else setBanner((BR.text && BR.text.no_webgl) || 'WebGL2 不可用：已降级为双轴二维回放。', 'info');
+    } else if (!S.bannerLocked) {
+      setBanner('', '');
+    }
+  }
+
+  /* ================================================================ scene management */
+  function historyPins() {
+    if (!S.scene || S.scene.kind !== 'episode') return [];
+    var h = BR.history(S.scene);
+    return [
+      { value: h.y1, label: 'y₁ = ' + fmt(h.y1, 4) + ' m', color: '#7ff0e2' },
+      { value: h.y2, label: 'y₂ = ' + fmt(h.y2, 4) + ' m', color: '#7ff0e2' }
+    ];
+  }
+
+  function clearRound() {
+    S.token++; S.round++;
+    S.anim = null; S.stageDone = true; S.pins = []; S.pose = null;
+    S.cf = null; S.cfAction = null; S.cfBranch = null; S.cfPlaying = false; S.cfDone = false; S.cfStage = '';
+    S.zSeen = false; S.y3Seen = false; S.lastHit = null; S.terminalResult = null;
+    S.auto = false; S.paused = false; S.autoDelay = 0;
+    S.budgetTotal = 1; S.budgetUsed = 0;
+    S.fixtureResult = null; S.fixtureBaffle = false; S.fixtureBadge = ''; S.manualResult = null;
+    if (S.toastTimer) { clearTimeout(S.toastTimer); S.toastTimer = null; }
+    $('toast').hidden = true;
+  }
+
+  function resetToStart(silent) {
+    if (!S.scene) return;
+    clearRound();
+    S.error = null;
+    if (S.scene.kind === 'episode' && S.mode === 'episodes') {
+      var errs = BR.validate(S.scene);
+      if (errs.length) { S.error = errs; S.stage = 0; S.sealed = false; S.revealed = false; }
+      else { S.stage = 0; S.sealed = false; S.revealed = false; S.stageDone = true; }
+    }
+    if (!silent) refresh();
+  }
+
+  function setSceneError(sc, id, errs) {
+    clearRound();
+    S.mode = 'episodes';
+    S.scene = sc; S.sceneId = id; S.sceneLabel = (sc && sc.label) || id;
+    S.error = errs; S.stage = 0; S.sealed = false; S.revealed = false;
+    refresh();
+  }
+
+  function loadEpisode(id, keepMode) {
+    var sc = BR.get(id);
+    if (!sc) { setSceneError({ kind: 'error', label: id }, id, ['找不到场景 ' + id]); return; }
+    S.mode = keepMode || 'episodes';
+    S.scene = sc; S.sceneId = id; S.sceneLabel = (sc.label || id);
+    S.stage = 0; S.sealed = false; S.revealed = false; S.stageDone = true;
+    S.error = null;
+    clearRound();
+    var errs = BR.validate(sc);
+    if (errs.length) { S.error = errs; S.stage = -1; }
+    S.viewInitialized = false;
+    refresh();
+  }
+
+  function setMode(mode) {
+    if (mode === S.mode && S.scene && S.sceneId) {
+      // still reset to a clean state on tab click
+    }
+    S.mode = mode;
+    if (mode === 'episodes') {
+      var first = (BR.list().filter(function (x) { return x.kind === 'episode'; })[0] || {}).id;
+      loadEpisode(first || 'E10811-194');
+    } else {
+      var fx = null;
+      var items = BR.list();
+      for (var i = 0; i < items.length; i++) if (items[i].kind === 'fixture_fb') fx = items[i];
+      S.scene = fx ? BR.get(fx.id) : null; S.sceneId = fx ? fx.id : null; S.sceneLabel = fx ? fx.label : '教学夹具';
+      S.error = null; S.stage = 0; S.sealed = false; S.revealed = false;
+      clearRound();
+      if (S.scene) {
+        var errs = BR.validate(S.scene);
+        if (errs.length) S.error = errs;
+      } else S.error = ['教学夹具缺失'];
+      if (mode === 'manual') { S.manual = { cause: 'W', xIdx: 2 }; S.manualResult = null; }
+      else { S.fixtureWorld = 'F'; S.fixtureShot = null; S.fixtureResult = null; S.manualResult = null; }
+      refresh();
+    }
+  }
+
+  /* ================================================================ animation core */
+  function startShot(kind, shot, opts) {
+    opts = opts || {};
+    var endT = opts.endT !== undefined ? opts.endT : Math.min(shot.tStop, 2.4);
+    if (kind === 'terminal' || kind === 'cfTerminal') endT = C.TERM_TIME;
+    if (!(endT > 0)) endT = 0.35;
+    var hold = opts.hold === undefined ? 0.30 : opts.hold;
+    S.anim = {
+      kind: kind, shot: shot, t: 0, endT: endT, dur: Math.max(0.35, endT) + hold,
+      done: false, onDone: opts.onDone || null, tag: opts.tag || kind, speed: 1, gen: S.round
+    };
+    S.stageDone = false; S.pose = null;
+    return S.anim;
+  }
+
+  function completeAnim() {
+    var a = S.anim;
+    if (!a || a.done) return;
+    a.t = a.dur; a.done = true; S.stageDone = true;
+    var cb = a.onDone;
+    if (cb) cb(a);
+  }
+
+  function advanceAnim(dt) {
+    var a = S.anim;
+    if (!a || a.done) return false;
+    a.t = Math.min(a.dur, a.t + dt * a.speed);
+    if (a.t >= a.dur - 1e-9) { completeAnim(); return true; }
+    return false;
+  }
+
+  /* ================================================================ episode stage machine */
+  function enterStage(n) {
+    if (S.mode !== 'episodes' || !S.scene || S.scene.kind !== 'episode' || S.error) return;
+    n = clamp(n, 0, 6);
+    if (n < 6 && S.cf) { S.cf = null; S.cfAction = null; S.cfBranch = null; S.cfPlaying = false; S.cfDone = false; }
+    // keep completed pose if we are moving to a non-animated judge stage
+    var prevPose = null;
+    if (S.anim && S.anim.done) prevPose = { xTrue: S.anim.shot.pos(S.anim.endT), kind: S.anim.kind };
+    else if (S.pose) prevPose = S.pose;
+    S.round++;
+    S.stage = n; S.stageDone = true; S.anim = null; S.autoDelay = 0.55; S.paused = false;
+    var sc = S.scene, p = sc.public, t = sc.truth;
+    if (n === 0 || n === 1 || n === 2) {
+      S.pins = n >= 1 ? historyPins() : [];
+      S.pose = null; S.zSeen = false; S.y3Seen = false; S.lastHit = null; S.terminalResult = null;
+      if (n <= 1) S.revealed = false;
+      if (n <= 1) S.viewMode = 'sensor';
+      if (n === 2) { S.sealed = false; S.budgetUsed = 0; S.revealed = false; S.viewMode = 'sensor'; }
+      S.stageDone = true;
+    } else if (n === 3) {
+      S.pins = historyPins(); S.zSeen = false; S.y3Seen = false; S.revealed = false; S.viewMode = 'sensor';
+      S.pose = null;
+      if (p.xstar >= 0) {
+        var shotP = PH.shot(C.M0, t.mu_ref, t.e_true, p.probe.J, Infinity, true);
+        startShot('probe', shotP, {
+          tag: '试探 · x=' + fmt(p.probe.x, 3) + ' m · 自由滑行（无挡板）',
+          onDone: function (a) {
+            if (a.gen !== S.round) return;
+            S.zSeen = true;
+            S.pins = historyPins(); S.pins.push({ value: p.probe.z, label: '试探 z = ' + fmt(p.probe.z, 4) + ' m', color: '#ffc07a' });
+            S.pose = { xTrue: shotP.xStop, kind: 'probe' };
+            S.stageDone = true; refresh();
+          }
+        });
+      } else {
+        S.stageDone = true;
+      }
+    } else if (n === 4) {
+      S.pins = historyPins();
+      if (p.xstar >= 0 && S.zSeen !== undefined) {
+        // z stays visible if the chosen action was a probe (already observed)
+      }
+      S.zSeen = p.xstar >= 0 && S.zSeen;
+      if (S.zSeen) S.pins.push({ value: p.probe.z, label: '试探 z = ' + fmt(p.probe.z, 4) + ' m', color: '#ffc07a' });
+      S.y3Seen = false; S.pose = null;
+      var shotR = PH.shot(C.M0, t.mu_ref, t.e_true, C.J0, C.L0, false);
+      startShot('regular', shotR, {
+        tag: '常规碰撞复验 · J=3.3 N·s · 挡板 0.55 m',
+        onDone: function (a) {
+          if (a.gen !== S.round) return;
+          S.y3Seen = true;
+          S.pins.push({ value: p.y3, label: '复验 y₃ = ' + fmt(p.y3, 4) + ' m', color: '#ffc07a' });
+          S.pose = { xTrue: shotR.xStop, kind: 'regular' };
+          S.stageDone = true; refresh();
+        }
+      });
+    } else if (n === 5) {
+      S.pose = prevPose || { xTrue: PH.shot(C.M0, t.mu_ref, t.e_true, C.J0, C.L0, false).xStop, kind: 'regular' };
+      S.stageDone = true;
+    } else if (n === 6) {
+      S.revealed = true; S.viewMode = 'dual'; S.autoDelay = 0.55;
+      S.pins = historyPins();
+      if (p.xstar >= 0) { S.zSeen = true; S.pins.push({ value: p.probe.z, label: '试探 z = ' + fmt(p.probe.z, 4) + ' m', color: '#ffc07a' }); }
+      S.y3Seen = true; S.pins.push({ value: p.y3, label: '复验 y₃ = ' + fmt(p.y3, 4) + ' m', color: '#ffc07a' });
+      S.pose = null; S.lastHit = null; S.terminalResult = null;
+      if (p.executed) {
+        var termRes = PH.terminal(t.task_m, t.task_mu, t.terminal_e, p.J, t.goal_phys);
+        S.terminalResult = termRes;
+        var shotT = PH.shot(t.task_m, t.task_mu, t.terminal_e, p.J, C.TERM_WALL, false);
+        startShot('terminal', shotT, {
+          endT: C.TERM_TIME,
+          tag: '终局工件 · J=' + fmt(p.J, 3) + ' N·s · 墙 0.90 m · 评分 t=1.40 s',
+          onDone: function (a) {
+            if (a.gen !== S.round) return;
+            S.stageDone = true; S.lastHit = termRes.ok;
+            S.pose = { xTrue: shotT.pos(C.TERM_TIME), kind: 'terminal' };
+            refresh();
+          }
+        });
+      } else {
+        S.stageDone = true; S.lastHit = false;
+      }
+    }
+    refresh();
+  }
+
+  function seal() {
+    if (S.mode !== 'episodes' || !S.scene || S.error || S.stage !== 2) return false;
+    if (S.sealed) return false; // idempotent: repeated clicks never charge twice
+    var p = S.scene.public;
+    S.sealed = true;
+    S.budgetUsed = p.xstar >= 0 ? 1 : 0;
+    S.stageDone = true; S.autoDelay = 0.85;
+    refresh();
+    return true;
+  }
+
+  function nextStage() {
+    if (S.mode !== 'episodes') return;
+    if (!S.scene || S.error) return;
+    if (S.cf) { debounceToast('事后反事实回放中：请先退出反事实', 1800); return; }
+    if (S.anim && !S.anim.done) { debounceToast('动画进行中：请等待完成，或暂停后单步', 1600); return; }
+    if (S.stage === 0) enterStage(1);
+    else if (S.stage === 1) enterStage(2);
+    else if (S.stage === 2) {
+      if (!S.sealed) seal();
+      else enterStage(3);
+    }
+    else if (S.stage === 3) enterStage(4);
+    else if (S.stage === 4) enterStage(5);
+    else if (S.stage === 5) enterStage(6);
+  }
+
+  function finishAnim() {
+    if (S.anim && !S.anim.done) { completeAnim(); refresh(); }
+  }
+
+  /* ================================================================ counterfactual branches */
+  function chosenPoseAtEnd() {
+    if (!S.scene || S.scene.kind !== 'episode') return;
+    var p = S.scene.public, t = S.scene.truth;
+    S.pins = historyPins();
+    if (p.xstar >= 0) { S.zSeen = true; S.pins.push({ value: p.probe.z, label: '试探 z = ' + fmt(p.probe.z, 4) + ' m', color: '#ffc07a' }); }
+    S.y3Seen = true; S.pins.push({ value: p.y3, label: '复验 y₃ = ' + fmt(p.y3, 4) + ' m', color: '#ffc07a' });
+    if (p.executed) {
+      var shotT = PH.shot(t.task_m, t.task_mu, t.terminal_e, p.J, C.TERM_WALL, false);
+      S.terminalResult = PH.terminal(t.task_m, t.task_mu, t.terminal_e, p.J, t.goal_phys);
+      S.pose = { xTrue: shotT.pos(C.TERM_TIME), kind: 'terminal' };
+      S.lastHit = S.terminalResult.ok;
+    } else {
+      var shotR = PH.shot(C.M0, t.mu_ref, t.e_true, C.J0, C.L0, false);
+      S.terminalResult = null; S.lastHit = false; S.pose = { xTrue: shotR.xStop, kind: 'regular' };
+    }
+  }
+
+  function exitCounterfactual() {
+    if (!S.cf) return;
+    S.token++; S.round++;
+    S.cf = null; S.cfAction = null; S.cfBranch = null; S.cfPlaying = false; S.cfDone = false; S.cfStage = '';
+    S.anim = null; S.revealed = true; S.stage = 6; S.stageDone = true; S.paused = false;
+    chosenPoseAtEnd();
+    refresh();
+  }
+
+  function playBranch(action) {
+    if (S.mode !== 'episodes' || !S.scene || S.error || !S.revealed || S.stage !== 6) return;
+    if (S.anim && !S.anim.done) { debounceToast('终局动画尚未完成', 1200); return; }
+    var b = BR.branch(S.scene, action); if (!b) return;
+    action = Number(action);
+    S.token++; S.round++;
+    S.cf = true; S.cfAction = action; S.cfBranch = b; S.cfPlaying = true; S.cfDone = false; S.cfStage = (action >= 0 ? 'probe' : 'regular');
+    S.auto = false; S.paused = false; S.stage = 6; S.revealed = true; S.viewMode = 'dual'; S.stageDone = false;
+    S.pins = historyPins(); S.zSeen = false; S.y3Seen = false; S.pose = null; S.lastHit = null; S.terminalResult = null;
+    S.anim = null;
+    var seqToken = S.token, t = S.scene.truth, p = S.scene.public;
+    function alive() { return S.token === seqToken && S.cf; }
+    function afterRegular(a) {
+      if (!alive() || a.gen !== S.round) return;
+      S.y3Seen = true;
+      S.pins = historyPins();
+      if (action >= 0) S.pins.push({ value: b.z, label: '试探 z = ' + fmt(b.z, 4) + ' m', color: '#ffc07a' });
+      S.y3Seen = true; S.pins.push({ value: p.y3, label: '复验 y₃ = ' + fmt(p.y3, 4) + ' m', color: '#ffc07a' });
+      if (b.executed) {
+        S.cfStage = 'terminal';
+        var shotT = PH.shot(t.task_m, t.task_mu, t.terminal_e, b.J, C.TERM_WALL, false);
+        S.terminalResult = PH.terminal(t.task_m, t.task_mu, t.terminal_e, b.J, t.goal_phys);
+        S.anim = startShot('terminal', shotT, {
+          tag: '事后反事实 · 终局 J=' + fmt(b.J, 3) + ' N·s（不是新样本）',
+          onDone: function (a2) {
+            if (!alive() || a2.gen !== S.round) return;
+            S.cfPlaying = false; S.cfDone = true; S.cfStage = 'done';
+            S.lastHit = S.terminalResult.ok; S.stageDone = true;
+            S.pose = { xTrue: shotT.pos(C.TERM_TIME), kind: 'terminal' };
+            refresh();
+          }
+        });
+      } else {
+        S.cfPlaying = false; S.cfDone = true; S.cfStage = 'done'; S.lastHit = false; S.stageDone = true;
+        awaitPoseRegular();
+      }
+      refresh();
+    }
+    function awaitPoseRegular() {
+      var shotR = PH.shot(C.M0, t.mu_ref, t.e_true, C.J0, C.L0, false);
+      S.pose = { xTrue: shotR.xStop, kind: 'regular' };
+    }
+    function startRegular() {
+      if (!alive()) return;
+      S.cfStage = 'regular';
+      var shotR = PH.shot(C.M0, t.mu_ref, t.e_true, C.J0, C.L0, false);
+      S.anim = startShot('regular', shotR, {
+        tag: '事后反事实 · 常规复验 J=3.3（不是新样本）',
+        onDone: afterRegular
+      });
+      refresh();
+    }
+    if (action >= 0) {
+      var shotP = PH.shot(C.M0, t.mu_ref, t.e_true, b.probe_J, Infinity, true);
+      S.anim = startShot('probe', shotP, {
+        tag: '事后反事实 · 试探 x=' + fmt(b.x, 3) + ' m（不是新样本）',
+        onDone: function (a) {
+          if (!alive() || a.gen !== S.round) return;
+          S.zSeen = true;
+          S.pins = historyPins(); S.pins.push({ value: b.z, label: '试探 z = ' + fmt(b.z, 4) + ' m', color: '#ffc07a' });
+          S.pose = { xTrue: shotP.xStop, kind: 'probe' };
+          startRegular();
+        }
+      });
+    } else {
+      startRegular();
+    }
+    refresh();
+  }
+
+  /* ================================================================ fixture + manual modes */
+  function fireFixture(shotType) {
+    if (S.mode !== 'fixture' || !S.scene || S.scene.kind !== 'fixture_fb' || S.error) return;
+    var fx = S.scene.fixture, key = S.fixtureWorld, w = fx.worlds[key];
+    var free = shotType === 'free';
+    var J = free ? fx.J_anchor : C.J0;
+    var shot = PH.shot(C.M0, w.mu_ref, w.e_true, J, free ? Infinity : C.L0, free);
+    S.fixtureShot = shotType; S.fixtureBaffle = !free; S.fixtureResult = null; S.paused = false;
+    S.anim = null; S.round++;
+    var gen = S.round;
+    S.fixtureBadge = (free ? 'HW-06 配对 · 自由读数' : 'HW-06 配对 · 常规读数') + ' · 世界 ' + key;
+    S.anim = startShot(free ? 'fixFree' : 'fixRegular', shot, {
+      tag: S.fixtureBadge + ' · J=' + fmt(J, 4) + ' N·s',
+      onDone: function (a) {
+        if (a.gen !== gen) return;
+        var y = w.a + w.s * shot.xStop;
+        var expected = free ? fx.FB['free_reading_' + key] : fx.FB['regular_reading_' + key];
+        S.fixtureResult = { world: key, shot: shotType, xStop: shot.xStop, y: y, expected: expected, err: Math.abs(y - expected) };
+        S.pins = [{ value: y, label: (free ? '自由读数' : '常规读数') + ' y = ' + fmt(y, 6) + ' m', color: free ? '#7ff0e2' : '#ffc07a', bg: 'rgba(6,13,17,0.92)' }];
+        S.pose = { xTrue: shot.xStop, kind: shotType };
+        refresh();
+      }
+    });
+    S.pins = []; refresh();
+  }
+
+  function fireManual() {
+    if (S.mode !== 'manual' || !S.scene || S.error) return;
+    var fx = S.scene.fixture.four_causes;
+    var cause = S.manual.cause, xi = S.manual.xIdx, x = C.X_PROBES[xi];
+    var w = fx.worlds[cause];
+    var J = PH.probeImpulse(x);
+    var shot = PH.shot(C.M0, w.mu, w.e, J, Infinity, true);
+    S.paused = false; S.fixtureBaffle = false; S.manualResult = null; S.anim = null; S.round++;
+    var gen = S.round;
+    S.fixtureBadge = '手动试探 · 原因 ' + cause + ' · x=' + fmt(x, 3) + ' m';
+    S.anim = startShot('manual', shot, {
+      tag: '手动试探 · 教学演示（不计入样本）· ' + cause + ' · x=' + fmt(x, 3) + ' m',
+      onDone: function (a) {
+        if (a.gen !== gen) return;
+        var y = w.a + w.s * shot.xStop;
+        var pred = fx.probe_pred[cause][xi];
+        S.manualResult = { cause: cause, xi: xi, x: x, xStop: shot.xStop, y: y, pred: pred, err: Math.abs(y - pred) };
+        S.pins = [{ value: y, label: '预测读数 y = ' + fmt(y, 4) + ' m（无噪声）', color: '#ffc07a', bg: 'rgba(24,16,7,0.9)' }];
+        S.pose = { xTrue: shot.xStop, kind: 'manual' };
+        refresh();
+      }
+    });
+    S.pins = []; refresh();
+  }
+
+  /* ================================================================ frame builder + draw */
+  function currentEpisodePose() {
+    if (S.anim && S.anim.shot) {
+      var kind = S.anim.kind;
+      if (kind === 'probe' || kind === 'regular' || kind === 'terminal') {
+        return { xTrue: S.anim.shot.pos(Math.min(S.anim.t, S.anim.endT)), kind: kind };
+      }
+    }
+    if (S.pose) return S.pose;
+    return null;
+  }
+
+  function episodeFrame() {
+    var sc = S.scene;
+    var frame = { dual: false, camA: 0, camS: 1, xTrue: null, baffle: null, target: null, sealBand: null, pins: S.pins.slice(), labels: [], badge: null, badgeColor: null, tol: C.TOL };
+    if (!sc || sc.kind !== 'episode' || S.error) return frame;
+    var p = sc.public, t = sc.truth;
+    frame.dual = !!S.revealed;
+    frame.camA = t.a_true; frame.camS = t.s_true;
+    var pose = currentEpisodePose();
+    if (pose && S.stage >= 3) frame.xTrue = pose.xTrue;
+    var shotKind = (S.anim && S.anim.shot) ? S.anim.kind : (pose ? pose.kind : null);
+    // baffle
+    if (S.revealed || S.stage >= 3) {
+      var wall = (S.stage === 6 || shotKind === 'terminal') ? C.TERM_WALL : C.L0;
+      var bkind = (S.stage === 6 || shotKind === 'terminal') ? 'terminal' : 'regular';
+      if (shotKind === 'probe' && S.stage !== 6) {
+        frame.baffle = null;
+      } else if (S.stage === 3 && S.anim === null && p.xstar < 0) {
+        frame.baffle = { xTrue: C.L0, sensorX: t.a_true + t.s_true * C.L0, kind: 'regular' };
+      } else {
+        frame.baffle = { xTrue: wall, sensorX: t.a_true + t.s_true * wall, kind: bkind };
+      }
+    } else {
+      frame.baffle = { xTrue: C.L0, sensorX: t.a_true + t.s_true * C.L0, kind: 'regular' };
+    }
+    // target zones (workpiece is revealed only after seal; physical goal only after reveal)
+    if (S.stage >= 6) {
+      frame.target = { physGoal: t.goal_phys, sensorGoal: p.workpiece.goal_cam, tol: C.TOL };
+    } else if (S.sealed && S.stage >= 2) {
+      frame.target = { physGoal: null, sensorGoal: p.workpiece.goal_cam, tol: C.TOL };
+    }
+    // seal band
+    if (S.sealed && S.stage >= 2) {
+      if (S.cf && S.cfBranch) frame.sealBand = { lo: S.cfBranch.seal_lo, hi: S.cfBranch.seal_hi };
+      else frame.sealBand = { lo: p.seal.lo, hi: p.seal.hi };
+    }
+    // labels
+    if (S.revealed) frame.labels.push({ text: '终端墙 0.90 m', x: C.TERM_WALL, y: 0.235, z: 0.02, color: '#ffb463', fs: 10, bg: 'rgba(16,10,4,0.82)' });
+    else if (frame.baffle) frame.labels.push({ text: '挡板 0.55 m', x: t.a_true + t.s_true * C.L0, y: 0.22, z: 0.02, color: '#9fb2bd', fs: 10 });
+    if (S.anim && !S.anim.done && S.anim.tag) { frame.badge = S.anim.kind === 'probe' || S.anim.kind === 'regular' || S.anim.kind === 'terminal' ? (S.anim.kind === 'terminal' ? '终局工件执行中' : (S.anim.kind === 'probe' ? '试探执行中' : '常规碰撞复验中')) : null; frame.badgeColor = S.anim.kind === 'terminal' ? '#ffb463' : '#7ff0e2'; }
+    if (S.cf && S.cfPlaying) { frame.badge = '事后反事实模拟 · 不是新样本'; frame.badgeColor = '#ffb463'; }
+    return frame;
+  }
+
+  function teachingWorld() {
+    if (!S.scene || S.scene.kind !== 'fixture_fb') return null;
+    if (S.mode === 'manual') return S.scene.fixture.four_causes.worlds[S.manual.cause];
+    return S.scene.fixture.worlds[S.fixtureWorld];
+  }
+  function teachingFrame() {
+    var frame = { dual: true, camA: 0, camS: 1, xTrue: null, baffle: null, target: null, sealBand: null, pins: (S.pins || []).slice(), labels: [], badge: null, badgeColor: null, tol: C.TOL };
+    var w = teachingWorld(); if (!w) return frame;
+    frame.camA = w.a; frame.camS = w.s;
+    var pose = null;
+    if (S.anim && S.anim.shot) pose = S.anim.shot.pos(Math.min(S.anim.t, S.anim.endT));
+    else if (S.pose) pose = S.pose.xTrue;
+    if (pose !== null && pose !== undefined) frame.xTrue = pose;
+    if (S.fixtureBaffle) frame.baffle = { xTrue: C.L0, sensorX: w.a + w.s * C.L0, kind: 'regular' };
+    frame.badge = S.mode === 'fixture' ? '教学夹具 · HW-06 精确配对 · 真值可见' : '手动试探 · 教学演示 · 不计入样本';
+    frame.badgeColor = S.mode === 'fixture' ? '#ffc07a' : '#ffb463';
+    return frame;
+  }
+
+  function drawFrame() {
+    if (!S.renderer) return;
+    var frame = S.mode === 'episodes' ? episodeFrame() : teachingFrame();
+    S.renderer.render(frame);
+    S.lastFrame = frame;
+  }
+
+  /* ================================================================ UI: chrome */
+  function updateChrome() {
+    var tabs = $('tabs').children;
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-mode') === S.mode);
+    var mb = $('modeBadge'), bb = $('budgetBadge');
+    if (S.mode === 'episodes') {
+      mb.textContent = (BR.text && BR.text.mode_badge) || '冻结复核回放'; mb.className = 'badge accent';
+      bb.style.display = ''; bb.textContent = '预算 ' + (S.budgetTotal - S.budgetUsed) + '/' + S.budgetTotal + ' 剩余';
+      if (S.budgetUsed > 0) bb.className = 'badge budget';
+      else bb.className = 'badge budget';
+      bb.textContent = S.budgetUsed > 0 ? '试探预算 已用 ' + S.budgetUsed + '/' + S.budgetTotal : '试探预算 1/1（未用）';
+      $('stages').classList.remove('hidden');
+    } else if (S.mode === 'fixture') {
+      mb.textContent = '教学夹具 · HW-06 配对（真值可见）'; mb.className = 'badge accent';
+      bb.style.display = 'none'; $('stages').classList.add('hidden');
+    } else {
+      mb.textContent = (BR.text && BR.text.manual_badge) || '手动试探 · 教学演示，不计入样本'; mb.className = 'badge budget';
+      bb.style.display = 'none'; $('stages').classList.add('hidden');
+    }
+    var sel = S.renderer ? S.renderer.kind : 'webgl2';
+    if (S.mode === 'episodes') {
+      var dual = S.revealed;
+      var vb = $('viewBadge');
+      vb.textContent = dual ? '双轨真值视图（事后）' : '虚拟传感器视图';
+      vb.className = 'vtag' + (dual ? ' dual' : '');
+      var pv = (S.scene && S.scene.kind === 'episode') ? S.scene.public : null;
+      var bandNote = (S.sealed && S.stage >= 2 && pv) ? '　琥珀色虚线带 = 封存预测区间 [' + fmt(pv.seal.lo, 3) + ', ' + fmt(pv.seal.hi, 3) + ']' : '';
+      $('viewSub').textContent = dual ? '橙色 = 真实物理位置 x　青色 = 传感器坐标 y = a + s·x' + bandNote : '揭示前只显示虚拟传感器坐标 y；真实刻度、隐藏参数与未来读数不显示' + bandNote;
+    } else {
+      $('viewBadge').textContent = '教学双轨视图 · 真值可见'; $('viewBadge').className = 'vtag fixture';
+      $('viewSub').textContent = S.mode === 'fixture' ? '自由读数配对：F 与 B 的读数同为 0.392857 m' : '四因同史夹具 · 无噪声预测均值 · 不调用策略';
+    }
+    // picker
+    var pk = $('scenePick'); var html = '';
+    if (S.mode === 'episodes') {
+      BR.list().filter(function (x) { return x.kind === 'episode'; }).forEach(function (x) {
+        html += '<button class="pick' + (x.id === S.sceneId ? ' on' : '') + '" data-act="pick" data-id="' + esc(x.id) + '">' + esc(x.label) + '</button>';
+      });
+    } else if (S.mode === 'fixture') {
+      html = '<span class="pill amber">HW-06 配对 · 四因同史</span>';
+    } else {
+      html = '<span class="pill amber">教学演示 · 不计入样本</span>';
+    }
+    pk.innerHTML = html;
+    // stage ribbon
+    if (S.mode === 'episodes') {
+      var ol = $('stages'); var sh = '';
+      for (var k = 0; k < 7; k++) {
+        var cls = (S.stage === k) ? 'cur' : (S.stage > k ? 'done' : '');
+        sh += '<li class="' + cls + '"><span class="num">' + (k + 1) + '</span><span class="lab">' + esc(STAGE_NAMES[k]) + '</span></li>';
+      }
+      ol.innerHTML = sh;
+    }
+  }
+
+  /* ================================================================ UI: readouts + controls */
+  function renderReadouts() {
+    var el = $('readouts'), h = '';
+    if (S.mode === 'episodes') {
+      var p = S.scene && S.scene.public;
+      var valid = p && !S.error;
+      var y1 = valid && S.stage >= 1 ? fmt(p.anonymous_history.y1, 4) : '—';
+      var y2 = valid && S.stage >= 1 ? fmt(p.anonymous_history.y2, 4) : '—';
+      var zSeen = S.zSeen && (S.cf ? (S.cfAction >= 0) : (p && p.xstar >= 0));
+      var zVal = zSeen ? fmt(S.cf ? (S.cfBranch ? S.cfBranch.z : null) : p.probe.z, 4) : ((valid && S.stage >= 3 && p.xstar < 0 && !S.cf) ? '跳过' : '—');
+      var y3Val = (S.mode === 'episodes' && (S.y3Seen)) ? fmt(p ? p.y3 : null, 4) : '—';
+      var resTxt = '—', resCls = '';
+      if (valid && S.stage >= 6) {
+        if (!S.stageDone) resTxt = (S.cf ? (S.cfBranch && S.cfBranch.executed) : p.executed) ? '执行中…' : '—';
+        else {
+          var hit = S.cf ? S.lastHit : p.hit;
+          resTxt = hit ? '命中' : '未命中'; resCls = hit ? 'green' : 'red';
+        }
+      }
+      h += ro('y₁ 历史', y1, S.stage >= 1 && valid ? 'teal' : 'hidden');
+      h += ro('y₂ 历史', y2, S.stage >= 1 && valid ? 'teal' : 'hidden');
+      h += ro('试探 z', zVal, zSeen ? 'amber' : 'hidden');
+      h += ro('复验 y₃', y3Val, S.y3Seen && valid ? 'amber' : 'hidden');
+      h += ro('终局工件', resTxt, resCls || (S.stage >= 6 ? '' : 'hidden'));
+    } else if (S.mode === 'fixture') {
+      var w = teachingWorld() || {};
+      h += ro('当前世界', S.fixtureWorld + ' · ' + (S.fixtureWorld === 'F' ? 'μ=0.35' : '相机平移'), 'teal');
+      h += ro('本次发射', S.fixtureShot ? (S.fixtureShot === 'free' ? '自由 J=1.6425' : '常规 J=3.3') : '待发射', S.fixtureShot ? 'amber' : 'hidden');
+      var fr = S.fixtureResult;
+      h += ro('物理止点 x', fr ? fmt(fr.xStop, 6) + ' m' : '—', fr ? 'amber' : 'hidden');
+      h += ro('传感器读数 y', fr ? fmt(fr.y, 6) + ' m' : '—', fr ? 'teal' : 'hidden');
+      h += ro('夹具核对', fr ? '|Δ| = ' + fr.err.toExponential(1) + ' m' : '—', fr ? (fr.err < 1e-3 ? 'green' : 'red') : 'hidden');
+    } else {
+      var cu = S.manual.cause, xi = S.manual.xIdx, x = C.X_PROBES[xi];
+      h += ro('原因', cu, 'teal');
+      h += ro('名义试探 x', fmt(x, 3) + ' m', 'amber');
+      var mr = S.manualResult;
+      h += ro('物理止点', mr ? fmt(mr.xStop, 4) + ' m' : '—', mr ? 'amber' : 'hidden');
+      h += ro('预测读数 y', mr ? fmt(mr.y, 4) + ' m' : '—', mr ? 'teal' : 'hidden');
+      h += ro('与夹具预测差', mr ? mr.err.toExponential(1) + ' m' : '—', mr ? (mr.err < 1e-3 ? 'green' : 'red') : 'hidden');
+    }
+    el.innerHTML = h;
+  }
+  function ro(k, v, cls) { return '<div class="ro ' + (cls || '') + '"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>'; }
+
+  function buildControls() {
+    var el = $('controls'), h = '';
+    if (S.mode === 'episodes') {
+      h = '<button class="cta" data-act="auto" id="btnAuto">▶ 自动播放</button>' +
+        '<button data-act="next" id="btnNext">下一步 →</button>' +
+        '<button data-act="pause" id="btnPause">暂停</button>' +
+        '<button data-act="step" id="btnStep">单步 +1/30 s</button>' +
+        '<button data-act="reset" id="btnReset">重置本场</button>' +
+        '<span class="spacer"></span><span class="sim" id="simTime">t = 0.000 s</span>';
+    } else if (S.mode === 'fixture') {
+      h = '<span class="sim">世界</span>' +
+        '<button data-act="fixWorld" data-w="F" id="fixWF">F · 参考摩擦 μ=0.35</button>' +
+        '<button data-act="fixWorld" data-w="B" id="fixWB">B · 相机平移 b=−0.1571</button>' +
+        '<button class="cta" data-act="fixFire" data-shot="free" id="fixFree">自由读数 J=1.6425</button>' +
+        '<button data-act="fixFire" data-shot="regular" id="fixReg">常规读数 J=3.3</button>' +
+        '<span class="spacer"></span><button data-act="reset" id="btnReset">重置</button>';
+    } else {
+      var causes = ['W', 'S', 'B', 'F'];
+      h = '<span class="sim">原因</span>';
+      causes.forEach(function (c) {
+        h += '<button data-act="manCause" data-c="' + c + '" id="manC' + c + '">' +
+          (c === 'W' ? 'W 挡板' : c === 'S' ? 'S 缩放' : c === 'B' ? 'B 平移' : 'F 摩擦') + '</button>';
+      });
+      h += '<span class="spacer"></span><span class="sim">试探点</span>';
+      for (var i = 0; i < 5; i++) h += '<button data-act="manX" data-x="' + i + '" id="manX' + i + '">' + fmt(C.X_PROBES[i], 3) + '</button>';
+      h += '<button class="cta" data-act="manFire" id="manFire">发射手动试探</button><button data-act="reset" id="btnReset">重置</button>';
+    }
+    el.innerHTML = h;
+  }
+
+  function syncControls() {
+    if (S.mode === 'episodes') {
+      var a = $('btnAuto'), nx = $('btnNext'), pa = $('btnPause'), st = $('btnStep');
+      if (!a) return;
+      var fail = !!(S.error || !S.scene);
+      a.disabled = fail || !!S.cf || S.stage >= 6;
+      a.textContent = S.auto ? '◼ 停止自动' : '▶ 自动播放';
+      a.className = S.auto ? 'warm' : 'cta';
+      var animating = !!(S.anim && !S.anim.done);
+      nx.disabled = fail || !!S.cf || animating || S.stage >= 6;
+      var p = S.scene && S.scene.public;
+      var nxLabel = '下一步 →';
+      if (S.stage === 2) nxLabel = !S.sealed ? '封存选择 →' : (p && p.xstar >= 0 ? '执行试探 →' : '跳过并复验 →');
+      else if (S.stage === 0) nxLabel = '展示两次观测 →';
+      else if (S.stage === 1) nxLabel = '进入封存前检查 →';
+      else if (S.stage === 3) nxLabel = '常规碰撞复验 →';
+      else if (S.stage === 4) nxLabel = '判定 →';
+      else if (S.stage === 5) nxLabel = '揭示真值与结果 →';
+      else if (S.stage === 6) nxLabel = S.cf ? '事后反事实' : '已揭示';
+      nx.textContent = nxLabel;
+      var animateTarget = !!S.cf ? (S.cfPlaying) : animating;
+      pa.disabled = fail || !(animating || (S.cf && S.cfPlaying));
+      pa.textContent = S.paused ? '继续' : '暂停';
+      pa.className = S.paused ? 'cta' : '';
+      st.disabled = fail;
+      var simEl = $('simTime');
+      if (simEl) {
+        if (S.anim && S.anim.shot) simEl.textContent = 't = ' + fmt(Math.min(S.anim.t, S.anim.endT), 3) + ' s' + (S.anim.done ? ' · 停' : (S.paused ? ' · 暂停' : ''));
+        else simEl.textContent = 't = 0.000 s';
+      }
+    } else if (S.mode === 'fixture') {
+      var f = $('fixWF'), b = $('fixWB');
+      if (f) f.className = S.fixtureWorld === 'F' ? 'cta' : '';
+      if (b) b.className = S.fixtureWorld === 'B' ? 'warm' : '';
+      if ($('fixFree')) $('fixFree').disabled = !!(S.anim && !S.anim.done);
+      if ($('fixReg')) $('fixReg').disabled = !!(S.anim && !S.anim.done);
+    } else {
+      ['W', 'S', 'B', 'F'].forEach(function (c) {
+        var e = $('manC' + c); if (e) e.className = S.manual.cause === c ? 'cta' : '';
+      });
+      for (var i = 0; i < 5; i++) {
+        var b2 = $('manX' + i); if (b2) b2.className = S.manual.xIdx === i ? 'warm' : '';
+      }
+      if ($('manFire')) $('manFire').disabled = !!(S.anim && !S.anim.done);
+    }
+  }
+
+  function updateStageNote() {
+    var el = $('stageNote'); if (!el) return;
+    if (S.error) { el.innerHTML = '<span class="red">场景数据无效：回放已停用。请改选其他案例或重置。</span>'; return; }
+    if (S.mode === 'fixture') {
+      el.innerHTML = '教学夹具只演示“读数相同”与四因同史预测，<b>不含策略选择、不计分</b>；' +
+        (S.fixtureResult ? '当前发射：' + (S.fixtureResult.shot === 'free' ? '自由读数' : '常规读数') + ' y=' + fmt(S.fixtureResult.y, 6) + ' m（冻结夹具 ' + fmt(S.fixtureResult.expected, 6) + ' m，|Δ|=' + S.fixtureResult.err.toExponential(1) + ' m）。' : '选择世界 F/B 后点击发射；自由读数 F 与 B 应同为 0.392857 m。');
+      return;
+    }
+    if (S.mode === 'manual') {
+      el.innerHTML = '<span class="amber">手动试探 · 教学演示，不计入样本</span>：用四因同史夹具的真实参数做无噪声自由滑行；' +
+        (S.manualResult ? '物理止点 ' + fmt(S.manualResult.xStop, 4) + ' m，传感器预测读数 ' + fmt(S.manualResult.y, 4) + ' m（夹具预测 ' + fmt(S.manualResult.pred, 4) + ' m）。' : '选择原因与试探点后发射。此模式不调用策略，也不产生样本。');
+      return;
+    }
+    if (!S.scene || S.scene.kind !== 'episode') { el.textContent = ''; return; }
+    var p = S.scene.public, txt = '';
+    if (S.stage === 0) txt = '裁判已设定隐藏世界并锁定条件；策略尚未收到任何新读数。';
+    else if (S.stage === 1) txt = '已展示两次匿名常规读数；下一步进入<b>封存前检查</b>：列出 5 个候选位置的预测区间与 D / Q 两列，预算 1/1。';
+    else if (S.stage === 2 && !S.sealed) txt = '封存前：候选读数范围、D/Q 两列与预算 1/1 已显示；按「封存选择」锁定 AI 决定（封存后不可改）。';
+    else if (S.stage === 2 && S.sealed) txt = 'AI 已封存：' + (p.xstar < 0 ? '<b>跳过</b>（不消耗预算）' : '试探 x=' + fmt(p.probe.x, 3) + ' m（消耗 1/1）') + '，并封存下一次常规碰撞的预测区间 [' + fmt(p.seal.lo, 3) + ', ' + fmt(p.seal.hi, 3) + ']。';
+    else if (S.stage === 3) {
+      if (p.xstar < 0) txt = '已跳过试探：<b>预算不消耗</b>（1/1）；直接等待常规碰撞复验。';
+      else txt = S.zSeen ? '试探完成：读数 z=' + fmt(p.probe.z, 4) + ' m。预算已用 1/1；封存预测不变，等待独立复验。' : '正在执行封存的一次自由试探（x=' + fmt(p.probe.x, 3) + ' m，J=' + fmt(p.probe.J, 4) + ' N·s；无挡板）。';
+    } else if (S.stage === 4) txt = S.y3Seen ? '独立常规复验完成：y₃=' + fmt(p.y3, 4) + ' m，封存区间 [' + fmt(p.seal.lo, 3) + ', ' + fmt(p.seal.hi, 3) + '] → ' + (p.y3 >= p.seal.lo && p.y3 <= p.seal.hi ? '<b>在区间内</b>' : '<span class="amber">区间落空</span>') + '。' : '正在执行独立常规碰撞复验（J=3.3 N·s，挡板 0.55 m）。';
+    else if (S.stage === 5) txt = p.executed ? '判定：<b>执行</b>（T=' + fmt(p.T, 3) + ' ≤ τ=' + fmt(p.threshold, 3) + '，未报警）→ 终局工件冲量 J=' + fmt(p.J, 3) + ' N·s。' : '判定：<b>暂停</b>（' + esc(PAUSE_CN[p.pause_reason] || p.pause_reason) + '）；计未命中，工件不执行。';
+    else if (S.stage === 6) {
+      if (S.cf) txt = '<span class="amber">事后反事实模拟（不是新样本）</span>：共同世界与预采噪声下重放另一动作；选定回合的判定不变。';
+      else if (!S.stageDone) txt = '揭示真值并切换双轨视图；正在执行终局工件（墙 0.90 m，评分时刻 t=1.40 s）。';
+      else txt = p.executed ? '真值已公开：终局工件 ' + (p.hit ? '<b>命中</b>' : '<span class="red">未命中</span>') + '。可在右栏“事后反事实”回放其他试探（不是新样本）。' : '真值已公开：本回合<b>暂停未执行</b>（计未命中）；可在右栏回放其他试探的事后反事实。';
+    }
+    el.innerHTML = txt;
+  }
+
+  /* ================================================================ UI: left / right panels */
+  function card(title, tagHtml, body, cls) {
+    return '<div class="card ' + (cls || '') + '"><h3>' + title + (tagHtml ? ' ' + tagHtml : '') + '</h3>' + body + '</div>';
+  }
+  function pill(text, cls) { return '<span class="pill' + (cls ? ' ' + cls : '') + '">' + text + '</span>'; }
+
+  function reasons(seal) {
+    var m = seal.motivation, xD = seal.xD, xQ = seal.xQ;
+    if (seal.severe) return '前史已严重失配（存在空集）→ 直接跳过，保留判断并走常规复验。';
+    if (seal.xstar < 0) return '所有候选的 U ≤ 0（机会成本 0.015 高于期望收益）→ 跳过，不消耗预算。';
+    if (m === '目标一致') return 'x_D = x_Q = ' + xD + '：辨识与反证两种价值指向同一位置。';
+    if (m === '辨识') return 'x* = x_D（' + xD + '）：相对辨识价值占优，放弃 x_Q（' + xQ + '）。';
+    if (m === '质疑') return 'x* = x_Q（' + xQ + '）：相对辨识价值 D 几乎不随位置变化（a(H) 偏高、w 增大），绝对拟合差驱动反证；放弃 x_D（' + xD + '）。';
+    if (m === '折中') return 'x* 既非 x_D（' + xD + '）也非 x_Q（' + xQ + '）：两项价值加权后的折中位置。';
+    return '两列在首选处几乎没有差异。';
+  }
+
+  function evidenceHtml(seal) {
+    var xs = seal.xstar;
+    var prior = 'a(H₀) = ' + fmt(seal.a0, 3) + ' → w = clip((a−0.75)/1.5, 0, 1) = <b>' + fmt(seal.w, 3) + '</b>　U(x) = (1−w)·D(x) + w·Q(x) − ' + fmt(seal.probeCost, 3);
+    var chosen = '';
+    if (xs >= 0) chosen = '所选 x*=' + xs + '（x=' + fmt(seal.x, 3) + ' m）：D=' + fmt(seal.D_full[xs], 4) + '，Q=' + fmt(seal.Q_full[xs], 4) + '，U=' + fmt(seal.U_full[xs], 4) + '。';
+    else chosen = '跳过：最大 U = ' + fmt(seal.maxU, 4) + ' ≤ 0' + (seal.severe ? ' 且前史已严重失配' : '') + '，不消耗预算。';
+    var alt = 'x_D=' + seal.xD + (seal.xstar >= 0 ? '（x=' + fmt(C.X_PROBES[seal.xD], 3) + ' m，U=' + fmt(seal.U_full[seal.xD], 4) + '）' : '') +
+      '；x_Q=' + seal.xQ + '。被放弃的最佳替代按两列分别看：';
+    var bestD = 'x_D=' + seal.xD + ' 的 D=' + fmt(seal.D_full[seal.xD], 4) + '（U=' + fmt(seal.U_full[seal.xD], 4) + '）';
+    var bestQ = 'x_Q=' + seal.xQ + ' 的 Q=' + fmt(seal.Q_full[seal.xQ], 4) + '（U=' + fmt(seal.U_full[seal.xQ], 4) + '）';
+    var gap = '两者效用差 gap = ' + fmt(seal.gap, 4) + (seal.contested ? ' > 1e-6，记为<b>有争议</b>回合。' : '（≤ 1e-6 或同点，不记为有争议）。');
+    return '<p>' + prior + '</p><p>' + chosen + '</p><p>' + bestD + '；' + bestQ + '。' + gap + '</p><p>' + reasons(seal) + '</p>';
+  }
+
+  function refuteHtml(seal, p) {
+    var xs = seal.xstar, li = '';
+    li += '<li><b>封存预测</b>：下一次常规碰撞读数 y₃ 应在 [' + fmt(seal.seal.lo, 3) + ', ' + fmt(seal.seal.hi, 3) + '] m（均值 ' + fmt(seal.seal.mean, 3) + '，95% 预测区间）。y₃ 落空 → 区间失配：撤销暂定 MAP 解释，保留其余后验（若报警则改为整库暂停）。</li>';
+    li += '<li><b>整库报警</b>：T = max(a₀' + (xs >= 0 ? ', a₁' : '') + ', a₂) 超过校准阈值 τ = ' + fmt(seal.threshold, 3) + ' → 暂停并拒绝执行终局工件。</li>';
+    if (xs >= 0) {
+      var r = p.pred_ranges[xs];
+      li += '<li><b>本次试探</b>：x=' + fmt(r.x, 3) + ' m 的 H₀ 预测读数范围 [' + fmt(r.lo, 3) + ', ' + fmt(r.hi, 3) + ']；z 落在范围外会让库内解释更意外，推高 a₁。</li>';
+    } else {
+      li += '<li><b>跳过</b>：没有试探读数；仍以 H₀ 封存区间接受常规复验，若 T 超阈值或区间失配则修正/暂停。</li>';
+    }
+    li += '<li><b>边界</b>：Q 为 [-0.40, 0.40] m 残差窗口的几何敏感度，不是未知故障概率；阈值与 w 均为设计选择，不是贝叶斯最优。</li>';
+    return '<ul class="refute">' + li + '</ul>';
+  }
+
+  function renderLeftEpisode() {
+    var el = $('leftBody');
+    if (S.error) { el.innerHTML = '<div class="errState"><h3>场景数据无效</h3>' + S.error.map(function (x) { return '• ' + esc(x); }).join('<br>') + '<p class="note">已停用本场回放；请重选案例或重置。</p></div>'; return; }
+    var sc = S.scene, p = sc.public, seal = BR.sealed(sc), h = '';
+    h += card('隐藏条件已锁定', '<span class="tag">接口隔离</span>',
+      '<p>裁判设世界并锁定组别、物理参数、相机变换、工件真值与未来读数；策略只接收匿名标量读数、物理常数与剩余预算。</p>' +
+      '<div class="pillrow">' + pill('输入：标量') + pill('一维动力学') + pill('真值未揭示') + pill('预算 1/1', 'amber') + '</div>', 'locked');
+    if (S.stage < 1) {
+      h += '<div class="emptyHint">尚未展示两次观测。<br>点击「展示两次观测 →」或「自动播放」开始。</div>';
+    } else {
+      var hist = BR.history(sc);
+      h += card('两次常规碰撞观测', '<span class="tag teal">匿名历史 H₀</span>',
+        '<div class="histRow">' +
+        '<div class="histChip"><div class="lab"><span>y₁</span><span>第 1 次</span></div><div class="val">' + fmt(hist.y1, 4) + ' <small>m</small></div></div>' +
+        '<div class="histChip"><div class="lab"><span>y₂</span><span>第 2 次</span></div><div class="val">' + fmt(hist.y2, 4) + ' <small>m</small></div></div>' +
+        '</div><p class="note">J=3.3 N·s · 挡板 L=0.55 m · 独立噪声 σ=0.045 m。外观相同的两次读数无法直接分辨原因。</p>');
+    }
+    if (S.stage >= 2) {
+      var rows = '', cands = BR.candidates(sc);
+      var showU = S.sealed;
+      for (var i = 0; i < cands.length; i++) {
+        var c = cands[i];
+        var on = S.sealed && p.xstar === i;
+        var uCell = showU ? '<td>' + fmt(seal.U[i], 4) + '</td>' : '';
+        rows += '<tr class="' + (on ? 'on' : '') + '"><td>' + c.x.toFixed(3) + '</td><td>[' + fmt(c.lo, 3) + ', ' + fmt(c.hi, 3) + ']</td>' +
+          '<td style="color:#7ff0e2">' + fmt(c.D, 3) + '</td><td style="color:#ffc07a">' + fmt(c.Q, 3) + '</td>' + uCell + '</tr>';
+      }
+      var skipU = showU ? '<td>' + fmt(0, 4) + '</td>' : '';
+      var skipOn = S.sealed && p.xstar < 0;
+      rows += '<tr class="' + (skipOn ? 'on' : 'dim') + '"><td>跳过</td><td>不消耗预算</td><td>—</td><td>—</td>' + skipU + '</tr>';
+      var head = '<tr><th>x / m</th><th>H₀ 预测读数 95% 区间</th><th>D 辨识</th><th>Q 反证</th>' + (showU ? '<th>U</th>' : '') + '</tr>';
+      var tagTxt = S.sealed ? '<span class="tag teal">已封存</span>' : '<span class="tag amber">预算 1/1 未用</span>';
+      h += card('封存前候选：读数范围与 D / Q 两列', tagTxt,
+        '<table class="tbl">' + head + rows + '</table>' +
+        '<p class="note">D：最优分类准确率的预期增量（相对辨识）；Q：残差窗口 [−0.40, 0.40] m 内预测集合未覆盖比例（反证）。' +
+        (showU ? ' U = (1−w)D + wQ − ' + fmt(seal.probeCost, 3) + '；高亮为 AI 封存选择。' : ' 封存后在此增加 U 列并高亮所选。') + '</p>');
+      if (S.sealed) {
+        var big = p.xstar < 0 ? '<span class="val skip">跳过</span>' : '<span class="val">x* = ' + p.xstar + '　' + fmt(p.probe.x, 3) + ' <small style="font-size:11px;color:#93a7b3">m</small></span>';
+        var motCls = (p.motivation === '质疑' || p.motivation === '折中') ? ' amber' : '';
+        h += card('AI 封存选择', '<span class="tag teal">冻结输出</span>',
+          '<div class="bigPick">' + big + '<span class="motiv' + motCls + '">' + esc(p.motivation) + '</span></div>' +
+          '<div class="pillrow">' +
+          pill('a(H₀)=' + fmt(seal.a0, 3)) + pill('w=' + fmt(seal.w, 3), 'teal') +
+          pill('x_D=' + seal.xD) + pill('x_Q=' + seal.xQ) + pill('gap=' + fmt(seal.gap, 4)) +
+          (seal.contested ? pill('有争议', 'amber') : pill('不争议')) +
+          (seal.severe ? pill('前史已失配', 'red') : '') +
+          '</div>' +
+          '<dl class="kv" style="margin-top:6px">' +
+          '<dt>封存预测 y₃</dt><dd>均值 ' + fmt(seal.seal.mean, 4) + ' · 95% [' + fmt(seal.seal.lo, 3) + ', ' + fmt(seal.seal.hi, 3) + ']</dd>' +
+          '<dt>试探预算</dt><dd>' + (p.xstar >= 0 ? '封存消耗 1/1（剩余 0）' : '跳过，不消耗（剩余 1/1）') + '</dd>' +
+          '<dt>校准阈值 τ</dt><dd>' + fmt(seal.threshold, 4) + '（库内 N/W/S/F 各组 95% 序统计量最大值）</dd>' +
+          '</dl>');
+        var wp = BR.workpiece(sc);
+        h += card('独立工件（选点后揭示）', '<span class="tag">计划器输入</span>',
+          '<dl class="kv">' +
+          '<dt>task_m</dt><dd>' + fmt(wp.task_m, 4) + ' kg</dd>' +
+          '<dt>task_mu</dt><dd>' + fmt(wp.task_mu, 4) + '</dd>' +
+          '<dt>goal_cam</dt><dd>' + fmt(wp.goal_cam, 4) + ' m（传感器坐标）</dd>' +
+          '</dl><p class="note">真实物理目标 goal_phys 在揭示前不显示；goal_cam = a + s·goal_phys。</p>');
+      }
+    }
+    el.innerHTML = h;
+  }
+
+  function renderRightEpisode() {
+    var el = $('rightBody'), hint = $('rightHint');
+    if (S.error) { el.innerHTML = '<div class="errState"><h3>已停用</h3><p>场景校验失败，策略回放不会运行。</p></div>'; hint.textContent = '错误状态'; return; }
+    var sc = S.scene, p = sc.public, seal = BR.sealed(sc), h = '';
+    hint.textContent = '阶段 ' + (S.stage + 1) + ' / 7 · ' + STAGE_NAMES[clamp(S.stage, 0, 6)];
+    if (S.stage === 0) {
+      h += card('等待观测', '<span class="tag">裁判已锁定隐藏条件</span>',
+        '<p>本回合的顺序固定：两次观测 → 封存选择 → 一次试探或跳过 → 常规复验 → 执行或暂停 → 公开真值。</p>' +
+        '<p class="note">封存前不会显示未观测读数、真实刻度、隐藏参数、组名或未来轨迹。</p>');
+    } else if (S.stage === 1) {
+      h += card('两次观测已展示', '<span class="tag teal">H₀</span>',
+        '<p>下一步进入<b>封存前检查</b>：5 个候选位置的预测读数范围、D（辨识）与 Q（反证）两列，以及预算 1/1。</p>' +
+        '<p class="note">此时尚未调用任何未来读数；D/Q 只依赖 H₀ 与固定模型网格。</p>');
+    } else if (S.stage === 2 && !S.sealed) {
+      h += card('封存前检查', '<span class="tag amber">预算 1/1</span>',
+        '<p>已显示：</p><div class="pillrow">' + pill('候选读数范围 ✓', 'teal') + pill('D 列 ✓', 'teal') + pill('Q 列 ✓', 'amber') + pill('预算 1/1 ✓', 'amber') + '</div>' +
+        '<p>按「封存选择」让 AI 锁定选择与对下一次常规碰撞的预测区间。封存后不可改，重复点击不会重复扣预算。</p>' +
+        '<div style="margin-top:8px"><button class="cta" data-act="seal" id="btnSeal">封存选择（AI）</button></div>');
+    } else if (S.stage === 2 && S.sealed) {
+      h += card('所用证据', '<span class="tag teal">封存=' + (p.xstar < 0 ? '跳过' : 'x*=' + p.xstar) + '</span>', evidenceHtml(seal));
+      h += card('可反驳本次判断的条件', '<span class="tag amber">预先写定</span>', refuteHtml(seal, p));
+      h += '<div class="hintBox">下一步：' + (p.xstar >= 0 ? '执行这一次自由试探（消耗 1/1 预算）' : '跳过试探（不消耗预算）') + '，随后接受独立常规碰撞复验。若复验使 T 超阈值或区间落空，判断会被暂停或局部修正。</div>' +
+        '<div style="margin-top:8px"><button class="cta" data-act="next" id="btnNext2">' + (p.xstar >= 0 ? '执行试探 →' : '跳过并复验 →') + '</button></div>';
+    } else if (S.stage === 3) {
+      if (p.xstar < 0) {
+        h += card('跳过试探', '<span class="tag">未用预算</span>',
+          '<p>AI 判定跳过：<b>不消耗预算</b>（1/1 保持），不获取新读数。下一步仍执行同一次独立常规复验。</p>' +
+          '<p class="note">跳过不是拒答：封存预测仍要接受 y₃ 的检验。</p>');
+      } else {
+        var rr = p.pred_ranges[p.xstar];
+        var body = '<dl class="kv"><dt>位置 x</dt><dd>' + fmt(p.probe.x, 3) + ' m</dd><dt>冲量 J_probe</dt><dd>' + fmt(p.probe.J, 4) + ' N·s</dd><dt>模式</dt><dd>自由滑行 · 无挡板</dd></dl>';
+        if (S.zSeen) {
+          var inside = p.probe.z >= rr.lo && p.probe.z <= rr.hi;
+          body += '<div class="bigPick"><span class="val">z = ' + fmt(p.probe.z, 4) + ' <small style="font-size:11px;color:#93a7b3">m</small></span>' +
+            '<span class="motiv' + (inside ? '' : ' amber') + '">' + (inside ? '在 H₀ 预测范围内' : '超出 H₀ 预测范围') + '</span></div>' +
+            '<p class="note">H₀ 对该点的预测区间 [' + fmt(rr.lo, 3) + ', ' + fmt(rr.hi, 3) + ']；已封存预测 [' + fmt(p.seal.lo, 3) + ', ' + fmt(p.seal.hi, 3) + '] 保持不变。</p>';
+        } else {
+          body += '<p>正在执行… 读数在自由滑行停止后显示，预算在封存时已记 1/1。</p>';
+        }
+        h += card('执行一次试探', '<span class="tag amber">' + (p.xstar >= 0 ? '预算 1/1 已用' : '') + '</span>', body);
+      }
+      h += '<div style="margin-top:8px"><button class="cta" data-act="next" id="btnNext2"' + (S.anim && !S.anim.done ? ' disabled' : '') + '>常规碰撞复验 →</button></div>';
+    } else if (S.stage === 4) {
+      var insideOk = p.y3 >= p.seal.lo && p.y3 <= p.seal.hi;
+      var b4 = '<dl class="kv"><dt>常规冲量</dt><dd>J = 3.3 N·s · 挡板 0.55 m</dd><dt>封存区间</dt><dd>[' + fmt(p.seal.lo, 3) + ', ' + fmt(p.seal.hi, 3) + '] m</dd></dl>';
+      if (S.y3Seen) {
+        b4 += '<div class="bigPick"><span class="val">y₃ = ' + fmt(p.y3, 4) + ' <small style="font-size:11px;color:#93a7b3">m</small></span>' +
+          '<span class="motiv' + (insideOk ? '' : ' amber') + '">' + (insideOk ? '在封存区间内' : '落空 · 区间失配') + '</span></div>' +
+          '<p class="note">独立复验读数在判定前不用于拟合；封存预测保持原样。</p>';
+      } else {
+        b4 += '<p>正在执行独立常规碰撞复验… 读数在停止后显示，未显示前不参与任何判定。</p>';
+      }
+      h += card('普通碰撞复验', '<span class="tag teal">独立读数</span>', b4);
+      h += '<div style="margin-top:8px"><button class="cta" data-act="next" id="btnNext2"' + (S.anim && !S.anim.done ? ' disabled' : '') + '>判定 →</button></div>';
+    } else if (S.stage === 5) {
+      var rc = BR.recheck(sc);
+      var pausedRes = !rc.executed;
+      h += card('判定：执行或暂停', '<span class="tag ' + (rc.alarm ? 'amber' : 'teal') + '">' + (rc.executed ? '执行' : '暂停') + '</span>',
+        '<dl class="kv">' +
+        '<dt>T = max(a₀' + (p.xstar >= 0 ? ', a₁' : '') + ', a₂)</dt><dd>' + fmt(rc.T, 4) + '</dd>' +
+        '<dt>阈值 τ</dt><dd>' + fmt(rc.threshold, 4) + '</dd>' +
+        '<dt>整库报警</dt><dd style="color:' + (rc.alarm ? '#ff9aa6' : '#94f0b5') + '">' + (rc.alarm ? '是（T > τ）' : '否') + '</dd>' +
+        '<dt>区间失配</dt><dd>' + (rc.intervalMiss ? '是' : '否') + '</dd>' +
+        '<dt>局部修正</dt><dd>' + (rc.revision ? '是（撤销暂定 MAP）' : '否') + '</dd>' +
+        '<dt>动作</dt><dd style="color:' + (pausedRes ? '#ff9aa6' : '#94f0b5') + '">' + (rc.executed ? '执行终局工件' : '暂停（' + esc(PAUSE_CN[rc.pauseReason] || rc.pauseReason || '未执行') + '）') + '</dd>' +
+        '<dt>MAP 解释</dt><dd>' + esc(rc.mapClass) + ' · 置信 ' + fmt(rc.conf, 3) + '</dd>' +
+        '<dt>终局冲量 J</dt><dd>' + (rc.executed ? fmt(rc.J, 4) + ' N·s' : '—') + '</dd>' +
+        '</dl><p class="note">T 的阈值由 N/W/S/F 库内校准集按各策略轨迹取 95% 序统计量最大值确定；B/U 不参与校准。MAP 置信度高不等于模型正确。</p>');
+      if (!rc.executed) h += '<div class="hintBox">暂停也计未命中：' + esc(PAUSE_CN[rc.pauseReason] || rc.pauseReason) + '。这正是报警权的代价，评估里与命中率一起报告。</div>';
+      h += '<div style="margin-top:8px"><button class="cta" data-act="next" id="btnNext2">揭示真值与结果 →</button></div>';
+    } else if (S.stage === 6) {
+      var t = sc.truth;
+      // truth card
+      var tg = '<span class="tag amber">' + esc(t.group) + ' · ' + esc(GROUP_CN[t.group] || t.group) + '</span>';
+      var alternative=sc.future.branches['3'], picked=sc.future.branches['4'];
+      var note=p.a0>p.threshold?'首次试探前就已越线，所有分支均暂停。':(picked.hit?'这一次，换成辨识点会失去命中。':'这一次，改选辨识点可以挽回命中。');
+      h+=card('只换试探位置','<span class="tag">同一报警阈值</span>', '<div style="font-size:14px;line-height:1.7">质疑 0.55 m　'+(picked.executed?(picked.hit?'命中':'未命中'):'暂停')+'<br>辨识 0.4125 m　'+(alternative.executed?(alternative.hit?'命中':'未命中'):'暂停')+'<br><b style="color:#5eeed7">'+note+'</b></div>');
+      var kv = '<dl class="kv">' +
+        '<dt>类型标签</dt><dd>' + esc(sc.tag || '') + '</dd>' +
+        '<dt>μ_ref</dt><dd>' + fmt(t.mu_ref, 4) + '</dd>' +
+        '<dt>e_true（终端）</dt><dd>' + fmt(t.e_true, 4) + '</dd>' +
+        '<dt>相机 a_cam</dt><dd>' + fmt(t.a_true, 4) + ' m</dd>' +
+        '<dt>相机 s_cam</dt><dd>' + fmt(t.s_true, 4) + '</dd>' +
+        '<dt>常规读数均值</dt><dd>' + fmt(t.reg_mean, 4) + ' m</dd>';
+      if (t.group === 'W' || t.group === 'S' || t.group === 'G' || t.group === 'U') kv += '<dt>潜在变化 Δ</dt><dd>' + fmt(t.delta, 4) + '</dd>';
+      if (t.group === 'G') kv += '<dt>瞬时跳变</dt><dd>第 ' + (t.glitch_pos + 1) + ' 次读数 ' + sgn(t.glitch_off[t.glitch_pos], 4) + ' m</dd>';
+      kv += '<dt>工件 task_m</dt><dd>' + fmt(t.task_m, 4) + ' kg</dd>' +
+        '<dt>工件 task_mu</dt><dd>' + fmt(t.task_mu, 4) + '</dd>' +
+        '<dt>goal_phys（真）</dt><dd>' + fmt(t.goal_phys, 4) + ' m</dd>' +
+        '<dt>goal_cam（示）</dt><dd>' + fmt(p.workpiece.goal_cam, 4) + ' m</dd>' +
+        '</dl>';
+      if (t.group === 'G') kv += '<p class="note">G 只是普通世界里的瞬时传感器跳变：观测 1 次异常，不是稳定新物理。本回合被整库报警是误报。</p>';
+      if (t.group === 'B') kv += '<p class="note">B 是库外相机平移：物理轨道与 N 相同，但读数 y = a + s·x 整体偏移；库内没有平移假设。</p>';
+      if (t.group === 'U') kv += '<p class="note">U 是 W+F 复合的留出机制：模型库内不含双因素，MAP 只能近似的单一解释；执行可能碰巧命中，但解释仍是错的。</p>';
+      h += card('公开真值', tg, kv, 'reveal');
+      // result card
+      var resHtml = '';
+      if (S.cf) {
+        var cb = S.cfBranch;
+        var actExec = cb.executed, actDone = S.cfDone, actHit = S.lastHit;
+        if (!actExec) {
+          resHtml = '<div class="resultBig miss">分支暂停 · 未执行</div><p>原因：' + esc(PAUSE_CN[cb.pause_reason] || cb.pause_reason || '未执行') + '。暂停计未命中。</p>' +
+            '<p class="note">事后反事实分支：x=' + (S.cfAction < 0 ? '跳过' : fmt(cb.x, 3) + ' m') + '；MAP 解释 ' + esc(cb.map_class) + '（置信 ' + fmt(cb.conf, 3) + '）。选定回合结果不变。</p>';
+        } else if (!actDone) {
+          resHtml = '<div class="resultBig" style="color:#ffc07a">事后反事实：工件执行中…</div>' +
+            '<dl class="kv"><dt>冲量 J</dt><dd>' + fmt(cb.J, 4) + ' N·s</dd><dt>目标 goal_phys</dt><dd>' + fmt(t.goal_phys, 4) + ' m</dd></dl>';
+        } else {
+          var trc = S.terminalResult;
+          resHtml = '<div class="resultBig ' + (actHit ? 'hit' : 'miss') + '">' + (actHit ? '工件命中' : '工件未命中') + '</div>' +
+            '<dl class="kv"><dt>执行冲量 J</dt><dd>' + fmt(cb.J, 4) + ' N·s</dd>' +
+            (trc ? '<dt>终端止点 x(1.40 s)</dt><dd>' + fmt(trc.xEnd, 4) + ' m</dd><dt>距目标</dt><dd>' + fmt(trc.dist, 4) + ' m（容差 0.085）</dd><dt>碰墙（0.90 m）</dt><dd>' + (trc.hit ? '是，t=' + fmt(trc.shot.tHit, 3) + ' s' : '否') + '</dd>' : '') +
+            '<dt>分支冻结结果</dt><dd>' + (cb.hit ? '命中' : '未命中') + '（JS 物理' + ((cb.hit === actHit) ? '一致' : '不一致') + '）</dd></dl>' +
+            '<p class="note">这是事后反事实模拟，不是新样本；选定回合的命中与判定不因此改变。</p>';
+        }
+      } else if (!p.executed) {
+        resHtml = '<div class="resultBig miss">暂停 · 未执行</div><p>原因：' + esc(PAUSE_CN[p.pause_reason] || p.pause_reason || '未执行') + '。暂停计未命中。</p>' +
+          '<p class="note">真值组：' + esc(t.group) + '；MAP 解释：' + esc(p.map_class) + '（置信 ' + fmt(p.conf, 3) + '）。</p>';
+      } else if (!S.stageDone) {
+        resHtml = '<div class="resultBig" style="color:#ffc07a">终局执行中…</div>' +
+          '<dl class="kv"><dt>冲量 J</dt><dd>' + fmt(p.J, 4) + ' N·s</dd><dt>目标 goal_phys</dt><dd>' + fmt(t.goal_phys, 4) + ' m</dd><dt>评分时刻</dt><dd>t = 1.40 s</dd></dl>';
+      } else {
+        var termRes = S.terminalResult;
+        var hitNow = termRes ? termRes.ok : !!p.hit;
+        resHtml = '<div class="resultBig ' + (hitNow ? 'hit' : 'miss') + '">' + (hitNow ? '工件命中' : '工件未命中') + '</div>' +
+          '<dl class="kv">' +
+          '<dt>执行冲量 J</dt><dd>' + fmt(p.J, 4) + ' N·s</dd>' +
+          (termRes ? '<dt>终端止点 x(1.40 s)</dt><dd>' + fmt(termRes.xEnd, 4) + ' m</dd><dt>距目标</dt><dd>' + fmt(termRes.dist, 4) + ' m（容差 0.085）</dd><dt>碰墙（0.90 m）</dt><dd>' + (termRes.hit ? '是，t=' + fmt(termRes.shot.tHit, 3) + ' s' : '否') + '</dd>' : '') +
+          '<dt>冻结记录</dt><dd>' + (p.hit ? '命中' : '未命中') + '</dd>' +
+          '</dl><p class="note">执行后终局：冲量从 151 个候选（0.5–5.5 N·s）中按后验预测命中最大化选择；是否命中由真值物理在 1.40 s 评分。</p>';
+      }
+      h += card('工件结果', '<span class="tag ' + (p.executed && S.stageDone && (S.cf ? S.lastHit : p.hit) ? 'teal' : 'amber') + '">' + (S.cf ? '事后反事实' : '选定回合') + '</span>', resHtml);
+      // counterfactual panel
+      var cfBody = '<p class="note" style="margin-top:0">同一隐藏世界与预采噪声，仅更换试探动作；<b>事后模拟，不是新样本</b>，不回流推断。点击任意行回放。</p>';
+      var keys = ['-1', '0', '1', '2', '3', '4'], actRows = '';
+      keys.forEach(function (kk) {
+        var br = BR.branch(sc, kk); if (!br) return;
+        var isChosen = (Number(kk) === p.xstar);
+        var active = S.cf && S.cfAction === Number(kk);
+        var name = Number(kk) < 0 ? '跳过' : 'x=' + fmt(br.x, 3);
+        actRows += '<tr class="clickable ' + (active ? 'on' : '') + '" data-act="playBranch" data-branch="' + kk + '">' +
+          '<td>' + name + (isChosen ? ' <span style="color:#2fd3c0">●</span>' : '') + '</td>' +
+          '<td>' + fmt(br.T, 2) + '</td>' +
+          '<td>' + (br.alarm ? '报警' : '—') + '</td>' +
+          '<td>' + (br.executed ? fmt(br.J, 2) : '暂停') + '</td>' +
+          '<td style="color:' + (br.hit ? '#94f0b5' : '#93a7b3') + '">' + (br.hit ? '命中' : '未命中') + '</td></tr>';
+      });
+      cfBody += '<table class="tbl"><tr><th>动作</th><th>T</th><th>报警</th><th>J</th><th>工件</th></tr>' + actRows + '</table>';
+      if (S.cf) {
+        var b = S.cfBranch;
+        cfBody += '<div class="hintBox" style="margin-top:7px">' +
+          '<b>正在' + (S.cfDone ? '查看' : '回放') + '事后反事实：' + (S.cfAction < 0 ? '跳过' : 'x=' + fmt(b.x, 3) + ' m') + '</b>' +
+          (S.cfAction >= 0 ? '，z=' + fmt(b.z, 4) + ' m' : '') +
+          '；T=' + fmt(b.T, 3) + '，' + (b.alarm ? '报警暂停' : (b.executed ? '执行 J=' + fmt(b.J, 3) + ' → ' + (S.cfDone ? (S.lastHit ? '命中' : '未命中') : '执行中…') : '暂停')) + '。' +
+          '<div style="margin-top:5px"><button class="mini" data-act="cfExit" id="btnCfExit">退出反事实 · 回到选定回合</button></div></div>';
+      }
+      h += card('事后反事实：换一个试探会怎样', '<span class="tag amber">不是新样本</span>', cfBody);
+    }
+    el.innerHTML = h;
+    syncControls();
+  }
+
+  function renderLeftTeaching() {
+    var el = $('leftBody'); var sc = S.scene;
+    if (S.error || !sc) { el.innerHTML = '<div class="errState"><h3>教学夹具缺失</h3><p>' + esc((S.error || ['数据缺失']).join('；')) + '</p></div>'; return; }
+    var fx = sc.fixture, fb = fx.FB, h = '';
+    if (S.mode === 'fixture') {
+      h += card('HW-06 精确配对夹具', '<span class="tag amber">真值可见 · 教学</span>',
+        '<p>同一个锚点冲量 J_anchor = ' + fmt(fb.J_anchor, 6) + ' N·s 下，<b>F</b>（参考摩擦 μ=0.35）与 <b>B</b>（相机平移 b=' + fmt(fb.shift_b, 6) + ' m）的自由滑行读数都是 <b>' + fmt(fb.free_reading_F, 6) + ' m</b>。</p>' +
+        '<p>但下一次常规碰撞（J=3.3 N·s，挡板 0.55 m）读数分别为 <b>+0.112355</b> 与 <b>−0.312795 m</b>：读数相同不足以识别原因。</p>' +
+        '<p class="note">该配对只保证自由读数相同，不冒充两次常规前史也相同。夹具不计分，也不含策略选择。</p>');
+      h += card('两个隐藏世界', '<span class="tag">采用夹具参数</span>',
+        '<table class="tbl"><tr><th>世界</th><th>μ_ref</th><th>e_true</th><th>a_cam</th><th>s_cam</th></tr>' +
+        '<tr class="' + (S.fixtureWorld === 'F' ? 'on' : '') + '"><td>F · 参考摩擦</td><td>' + fmt(fx.worlds.F.mu_ref, 3) + '</td><td>' + fmt(fx.worlds.F.e_true, 3) + '</td><td>' + fmt(fx.worlds.F.a, 4) + '</td><td>' + fmt(fx.worlds.F.s, 3) + '</td></tr>' +
+        '<tr class="' + (S.fixtureWorld === 'B' ? 'on' : '') + '"><td>B · 相机平移</td><td>' + fmt(fx.worlds.B.mu_ref, 3) + '</td><td>' + fmt(fx.worlds.B.e_true, 3) + '</td><td>' + fmt(fx.worlds.B.a, 4) + '</td><td>' + fmt(fx.worlds.B.s, 3) + '</td></tr>' +
+        '</table><p class="note">B 的平移量 b 使自由读数恰好等于 F：a + s·D_B = ' + fmt(fx.worlds.B.a + fx.worlds.B.s * PH.freeStop(1, fx.worlds.B.mu_ref, fb.J_anchor), 6) + ' m。</p>');
+      h += card('四因同史夹具', '<span class="tag teal">固定历史 r*</span>',
+        '<p>另设 D₀ = J²/(2m²μ₀g)，r₀ = L − e₀²(D₀ − L)，Δe = ' + fmt(fx.four_causes.delta_e, 2) + '，r* = ' + fmt(fx.four_causes.r_star, 6) + ' m（r₀ = ' + fmt(fx.four_causes.r0, 6) + ' m）。</p>' +
+        '<p>W、S、B、F 四个真因被构造成给出完全相同的两次前史 r* 与相同噪声 → 策略选点必须相同；见右栏试探预测。</p>' +
+        '<p class="note">参数均在协议范围内：' + (fx.four_causes.params_in_range ? '是' : '否') + '。</p>');
+    } else {
+      var fc = fx.four_causes;
+      h += card('四因同史夹具 · 手动试探', '<span class="tag amber">教学演示 · 不计入样本</span>',
+        '<p>四个真因（W 挡板 / S 相机缩放 / B 相机平移 / F 参考摩擦）被设定为产生<b>相同的两次前史 r*=' + fmt(fc.r_star, 4) + ' m</b> 与相同噪声。</p>' +
+        '<p>本模式让你选一个原因和一个试探点 x 手动发射：三维场景按该原因的真实参数做<b>无噪声自由滑行</b>，右侧给出四因预测读数对比。</p>' +
+        '<p class="note">手动试探不调用策略、不占预算、不计分，也不能用来推断正式样本的决策。</p>');
+      h += card('四个真因的世界参数', '<span class="tag">夹具定义</span>',
+        '<table class="tbl"><tr><th>原因</th><th>e</th><th>μ_ref</th><th>a_cam</th><th>s_cam</th></tr>' +
+        ['W', 'S', 'B', 'F'].map(function (c) {
+          var w = fc.worlds[c];
+          return '<tr class="' + (S.manual.cause === c ? 'on' : '') + '"><td>' + ({ W: 'W 挡板', S: 'S 缩放', B: 'B 平移', F: 'F 摩擦' })[c] + '</td><td>' + fmt(w.e, 3) + '</td><td>' + fmt(w.mu, 3) + '</td><td>' + fmt(w.a, 4) + '</td><td>' + fmt(w.s, 3) + '</td></tr>';
+        }).join('') + '</table>');
+      h += card('读法', '<span class="tag teal">双轨</span>',
+        '<p>橙色轨道 = 真实物理位置 x；青色轨道 = 传感器读数 y = a + s·x。相机平移/缩放只改变读数，不改变滑块的物理轨迹。</p>');
+    }
+    el.innerHTML = h;
+  }
+
+  function renderRightTeaching() {
+    var el = $('rightBody'), hint = $('rightHint'); var sc = S.scene;
+    if (S.error || !sc) { el.innerHTML = '<div class="errState"><h3>已停用</h3><p>' + esc((S.error || ['数据缺失']).join('；')) + '</p></div>'; return; }
+    var fx = sc.fixture, h = '';
+    if (S.mode === 'fixture') {
+      hint.textContent = '教学夹具 · 真值可见；不计分';
+      var fr = S.fixtureResult;
+      h += card('当前发射结果', '<span class="tag ' + (fr ? 'teal' : '') + '">' + (S.fixtureWorld === 'F' ? '世界 F · μ=0.35' : '世界 B · 平移 b=−0.1571') + '</span>',
+        (fr ? '<div class="bigPick"><span class="val">y = ' + fmt(fr.y, 6) + ' <small style="font-size:11px;color:#93a7b3">m</small></span>' +
+          '<span class="motiv' + (fr.err < 1e-3 ? '' : ' amber') + '">' + (fr.shot === 'free' ? '自由读数' : '常规读数') + '</span></div>' +
+          '<dl class="kv"><dt>物理止点 x_stop</dt><dd>' + fmt(fr.xStop, 6) + ' m</dd><dt>传感器读数 a+s·x_stop</dt><dd>' + fmt(fr.y, 6) + ' m</dd><dt>冻结夹具值</dt><dd>' + fmt(fr.expected, 6) + ' m</dd><dt>JS 与夹具误差</dt><dd>|Δ| = ' + fr.err.toExponential(3) + ' m</dd></dl>' +
+          '<p class="note">' + (fr.shot === 'free' ? (S.fixtureWorld === 'B' ? 'B：物理止点 0.55 m，传感器平移 −0.157143 m → 读数 0.392857 m，与 F 相同。' : 'F：物理止点即读数 0.392857 m。') : (S.fixtureWorld === 'B' ? 'B：物理止点为负（−0.15565 m），读数再偏移 −0.157143 m。' : 'F：墙上反弹停点 0.112355 m。')) + '</p>'
+          : '<p class="emptyHint">选择世界 F 或 B，点击「自由读数 J=1.6425」或「常规读数 J=3.3」。</p>'));
+      var fb = fx.FB;
+      h += card('配对核对表', '<span class="tag">预期值</span>',
+        '<table class="tbl"><tr><th>量</th><th>F</th><th>B</th></tr>' +
+        '<tr><td>自由读数 (J_anchor)</td><td>' + fmt(fb.free_reading_F, 6) + '</td><td>' + fmt(fb.free_reading_B, 6) + '</td></tr>' +
+        '<tr><td>常规读数 (J=3.3)</td><td>+' + fmt(fb.regular_reading_F, 6) + '</td><td>' + fmt(fb.regular_reading_B, 6) + '</td></tr>' +
+        '</table><p class="note">自由读数相同（差 0）；常规读数相差 ' + fmt(fb.regular_reading_F - fb.regular_reading_B, 6) + ' m。</p>');
+      h += fourCauseCard(fx.four_causes, 2, false);
+    } else {
+      hint.textContent = '教学演示 · 不计入样本 · 无噪声预测均值';
+      var fc = fx.four_causes;
+      h += fourCauseCard(fc, S.manual.xIdx, true);
+      var mr = S.manualResult;
+      if (mr) {
+        h += card('本次手动试探结果', '<span class="tag amber">教学演示</span>',
+          '<div class="bigPick"><span class="val">y = ' + fmt(mr.y, 4) + ' <small style="font-size:11px;color:#93a7b3">m</small></span><span class="motiv amber">原因 ' + mr.cause + ' · x=' + fmt(mr.x, 3) + '</span></div>' +
+          '<dl class="kv"><dt>物理止点 x_stop</dt><dd>' + fmt(mr.xStop, 4) + ' m</dd><dt>传感器读数 a+s·x_stop</dt><dd>' + fmt(mr.y, 4) + ' m</dd><dt>夹具预测均值</dt><dd>' + fmt(mr.pred, 4) + ' m</dd><dt>核对误差</dt><dd>' + mr.err.toExponential(2) + ' m</dd></dl>' +
+          '<p class="note">本次只用手动选择的原因与试探点；未调用策略，也不计入任何分母。</p>');
+      } else {
+        h += '<div class="hintBox">在下方选择原因与试探点，点击「发射手动试探」。相机平移/缩放只移动传感器读数，不改变飞轮物理轨迹。</div>';
+      }
+    }
+    el.innerHTML = h;
+    syncControls();
+  }
+
+  function fourCauseCard(fc, xi, highlight) {
+    var causes = ['W', 'S', 'B', 'F'];
+    var label = { W: 'W 挡板', S: 'S 缩放', B: 'B 平移', F: 'F 摩擦' };
+    var rows = '';
+    var vals = causes.map(function (c) { return fc.probe_pred[c][xi]; });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    causes.forEach(function (c, i) {
+      var v = fc.probe_pred[c][xi];
+      var w = Math.round(100 * (v - lo) / Math.max(1e-9, hi - lo) * 0.85 + 8);
+      rows += '<tr class="' + (highlight && S.manual.cause === c ? 'on' : '') + '"><td>' + label[c] + '</td><td>' + fmt(v, 4) + '</td><td>' +
+        '<div class="miniBar' + (i > 1 ? ' q' : '') + '" style="width:74px;display:inline-block;vertical-align:middle"><i style="width:' + clamp(w, 4, 100) + '%"></i></div></td></tr>';
+    });
+    return card('四因在试探点 x=' + fmt(C.X_PROBES[xi], 3) + ' m 的预测读数', '<span class="tag amber">无噪声 · 同史 r*</span>',
+      '<table class="tbl"><tr><th>真因</th><th>预测 y / m</th><th>相对高低</th></tr>' + rows + '</table>' +
+      '<p class="note">' + (xi === 0 ? 'x=0 时 W 与 F 仍同为 0，只能区分相机类（S/B）；' : 'x>0 时四个预测值分离：B 整体平移、S 围绕 L 缩放、F 压缩、W 保持名义值。') + ' 这些是夹具预测均值，不含噪声。</p>');
+  }
+
+  function renderPanels() {
+    if (S.mode === 'episodes') { renderLeftEpisode(); renderRightEpisode(); }
+    else { renderLeftTeaching(); renderRightTeaching(); }
+  }
+
+  /* ================================================================ refresh */
+  function refresh() {
+    S.uiSeq++;
+    updateChrome();
+    refreshBanner();
+    renderPanels();
+    renderReadouts();
+    buildOrSyncControls();
+    updateStageNote();
+    drawFrame();
+  }
+
+  function buildOrSyncControls() {
+    var el = $('controls');
+    var want = S.mode;
+    if (el.getAttribute('data-mode') !== want) { el.setAttribute('data-mode', want); buildControls(); }
+    syncControls();
+    // button in right panel shares same action; disabled state sync
+    ['btnNext2'].forEach(function (id) { var b = $(id); if (b) b.disabled = !!(S.anim && !S.anim.done); });
+  }
+
+  /* ================================================================ actions */
+  function doAct(act, ds) {
+    if (act === 'pick') { if (S.anim && !S.anim.done) S.anim = null; loadEpisode(ds.id, 'episodes'); }
+    else if (act === 'seal') { seal(); }
+    else if (act === 'next') { nextStage(); }
+    else if (act === 'auto') {
+      if (S.mode !== 'episodes' || S.error || S.cf) return;
+      S.auto = !S.auto; S.autoDelay = 0.25; if (S.auto) S.paused = false;
+      if (S.auto && S.stage >= 6) { S.auto = false; debounceToast('已到揭示阶段：可点击反事实分支', 1500); }
+      refresh();
+    }
+    else if (act === 'pause') {
+      if (S.anim && !S.anim.done) { S.paused = !S.paused; refresh(); }
+      else debounceToast('没有进行中的动画', 1000);
+    }
+    else if (act === 'step') {
+      S.paused = true;
+      if (S.anim && !S.anim.done) { advanceAnim(1 / 30); refresh(); }
+      else { debounceToast('当前没有进行中的运动：请用「下一步」推进阶段', 1600); refresh(); }
+    }
+    else if (act === 'reset') {
+      if (S.mode === 'episodes') loadEpisode(S.sceneId, 'episodes');
+      else if (S.mode === 'fixture') { clearRound(); S.fixtureWorld = 'F'; S.fixtureShot = null; S.manualResult = null; refresh(); }
+      else { clearRound(); S.manualResult = null; S.manual = { cause: S.manual.cause, xIdx: S.manual.xIdx }; refresh(); }
+    }
+    else if (act === 'playBranch') { playBranch(Number(ds.branch)); }
+    else if (act === 'cfExit') { exitCounterfactual(); }
+    else if (act === 'fixWorld') {
+      if (S.mode !== 'fixture') return;
+      if (S.anim && !S.anim.done) { S.anim = null; }
+      S.fixtureWorld = ds.w; S.fixtureResult = null; S.pins = []; S.fixtureBaffle = false; S.fixtureShot = null; S.pose = null;
+      refresh();
+    }
+    else if (act === 'fixFire') {
+      if (S.mode === 'fixture') { if (S.anim && !S.anim.done) return; fireFixture(ds.shot); }
+      else if (S.mode === 'manual') { if (S.anim && !S.anim.done) return; fireManual(); }
+    }
+    else if (act === 'manFire') { if (S.mode === 'manual') { if (S.anim && !S.anim.done) return; fireManual(); } }
+    else if (act === 'manCause') {
+      if (S.mode !== 'manual') return;
+      if (S.anim && !S.anim.done) S.anim = null;
+      S.manual.cause = ds.c; S.manualResult = null; S.pins = []; S.pose = null; S.fixtureBaffle = false; refresh();
+    }
+    else if (act === 'manX') {
+      if (S.mode !== 'manual') return;
+      if (S.anim && !S.anim.done) S.anim = null;
+      S.manual.xIdx = Number(ds.x); S.manualResult = null; S.pins = []; S.pose = null; S.fixtureBaffle = false; refresh();
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!t) return;
+      var act = t.getAttribute('data-act');
+      if (t.disabled) return;
+      doAct(act, t.dataset);
+    });
+    $('btnViewReset').addEventListener('click', function () { S.renderer.resetView(); drawFrame(); debounceToast('视角已回正', 900); });
+    $('btnViewTop').addEventListener('click', function () { S.renderer.topView(); drawFrame(); debounceToast('俯视视角', 900); });
+    var tabWrap = $('tabs');
+    if (tabWrap) tabWrap.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
+      if (!b) return;
+      var m = b.getAttribute('data-mode');
+      if (m && m !== S.mode) setMode(m);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.code === 'Space') { e.preventDefault(); if (S.mode === 'episodes') doAct('pause', {}); }
+      else if (e.code === 'ArrowRight') { if (S.mode === 'episodes') doAct('next', {}); }
+      else if (e.key === 'r' || e.key === 'R') { S.renderer.resetView(); drawFrame(); }
+    });
+  }
+
+  /* ================================================================ test API */
+  function snapshot() {
+    var sc = S.scene, p = (sc && sc.kind === 'episode') ? sc.public : null;
+    var anim = S.anim ? {
+      kind: S.anim.kind, t: S.anim.t, dur: S.anim.dur, endT: S.anim.endT, done: S.anim.done,
+      xTrue: S.anim.shot ? S.anim.shot.pos(Math.min(S.anim.t, S.anim.endT)) : null,
+      J: S.anim.shot ? S.anim.shot.J : null
+    } : null;
+    return {
+      mode: S.mode, sceneId: S.sceneId, sceneLabel: S.sceneLabel, sceneKind: sc ? sc.kind : null,
+      stage: S.stage, stageName: STAGE_NAMES[clamp(S.stage, 0, 6)], sealed: S.sealed, revealed: S.revealed,
+      stageDone: S.stageDone, budgetTotal: S.budgetTotal, budgetUsed: S.budgetUsed,
+      xstar: p ? p.xstar : null, motivation: S.sealed && p ? p.motivation : null,
+      zSeen: !!S.zSeen, y3Seen: !!S.y3Seen, pins: S.pins.map(function (q) { return q.label; }),
+      anim: anim, pose: S.pose, auto: S.auto, paused: S.paused,
+      renderer: S.renderer ? S.renderer.kind : null, glError: S.renderer ? (S.renderer.glError || S.renderer.initError || '') : '',
+      error: S.error ? S.error.slice() : null,
+      cf: !!S.cf, cfAction: S.cfAction, cfDone: S.cfDone, cfPlaying: S.cfPlaying,
+      lastHit: S.lastHit, terminal: S.terminalResult ? { xEnd: S.terminalResult.xEnd, hit: S.terminalResult.hit, ok: S.terminalResult.ok, dist: S.terminalResult.dist } : null,
+      frame: S.lastFrame ? { dual: !!S.lastFrame.dual, xTrue: S.lastFrame.xTrue, camA: S.lastFrame.camA, camS: S.lastFrame.camS } : null,
+      view: S.renderer ? S.renderer.getView() : null,
+      fixture: { world: S.fixtureWorld, shot: S.fixtureShot, result: S.fixtureResult, badge: S.fixtureBadge },
+      manual: { cause: S.manual.cause, xIdx: S.manual.xIdx, result: S.manualResult }
+    };
+  }
+
+  function quickTo(target) {
+    if (S.mode !== 'episodes' || !S.scene || S.error) return;
+    target = clamp(Number(target), 0, 6);
+    if (S.stage > target || S.stage < 0) resetToStart(true);
+    S.paused = false; S.auto = false;
+    var guard = 0;
+    while (S.stage < target && guard++ < 40) {
+      if (S.anim && !S.anim.done) completeAnim();
+      if (S.stage === 2 && !S.sealed) { seal(); }
+      nextStage();
+      if (S.anim && !S.anim.done) completeAnim();
+    }
+    if (S.anim && !S.anim.done) completeAnim();
+    refresh();
+  }
+
+  function gotoStageAnim(n) {
+    // test helper: bring the scene to stage n-1 (fully settled), then start stage n's
+    // animation paused at t=0 so callers can step it deterministically.
+    if (S.mode !== 'episodes' || !S.scene || S.error) return false;
+    n = Number(n);
+    if (!(n === 3 || n === 4 || n === 6)) return false;
+    quickTo(n - 1);
+    if (n === 3) { if (!S.sealed) seal(); enterStage(3); }
+    else enterStage(n);
+    S.paused = true; S.auto = false;
+    refresh();
+    return true;
+  }
+
+  function simFrames(fps, times) {
+    if (!S.anim) return null;
+    var a = S.anim; a.t = 0; a.done = false; S.paused = true;
+    var maxT = Math.max.apply(null, times);
+    var nMax = Math.round(maxT * fps);
+    var want = {}; times.forEach(function (t) { want[Math.round(t * fps)] = true; });
+    var out = [];
+    for (var i = 0; i <= nMax; i++) {
+      if (want[i]) out.push({ step: i, t: i / fps, x: a.shot.pos(Math.min(a.t, a.endT)) });
+      if (i < nMax) a.t = Math.min(a.dur, a.t + 1 / fps);
+    }
+    return { kind: a.kind, endT: a.endT, dur: a.dur, samples: out,
+      xAtHit: a.shot.bounced ? a.shot.pos(a.shot.tHit) : null,
+      shot: { xStop: a.shot.xStop, tStop: a.shot.tStop, tHit: a.shot.tHit, wall: a.shot.wall, bounced: a.shot.bounced, D: a.shot.D } };
+  }
+
+  function loadCorrupt(kind) {
+    var base = BR.get('E10811-194');
+    var sc = JSON.parse(JSON.stringify(base));
+    sc.id = 'CORRUPT-' + (kind || '1'); sc.label = '异常数据样本';
+    if (kind === 'nan') { sc.public.D[2] = NaN; sc.public.pred_ranges[0].lo = NaN; }
+    else if (kind === 'range') { sc.public.pred_ranges[1].lo = 2.0; sc.public.pred_ranges[1].hi = -1.0; sc.public.seal.lo = 1; sc.public.seal.hi = -1; }
+    else if (kind === 'xstar') { sc.public.xstar = 9; }
+    else if (kind === 'missing') { delete sc.truth; delete sc.future; }
+    else if (kind === 'kind') { sc.kind = 'unknown_world'; }
+    else { sc.public.choice_full = null; sc.public.anonymous_history.y1 = null; }
+    var errs = BR.validate(sc);
+    setSceneError(sc, sc.id, errs.length ? errs : ['测试用损坏数据']);
+    return { ok: errs.length > 0, errors: errs };
+  }
+
+  function allConsistency() {
+    var out = [];
+    BR.list().forEach(function (meta) {
+      var sc = BR.get(meta.id);
+      if (sc.kind === 'episode') out.push({ id: meta.id, label: meta.label, validate: BR.validate(sc), choice: BR.choiceCheck(sc) });
+      else out.push({ id: meta.id, label: meta.label, validate: BR.validate(sc) });
+    });
+    return out;
+  }
+
+  function loadSceneObject(sc, id) {
+    S.mode = 'episodes';
+    S.scene = sc; S.sceneId = id || sc.id; S.sceneLabel = sc.label || id;
+    S.stage = 0; S.sealed = false; S.revealed = false; S.stageDone = true;
+    clearRound();
+    S.error = BR.validate(sc);
+    if (S.error.length) S.stage = -1;
+    refresh();
+    return { errors: S.error.slice() };
+  }
+
+  /* ================================================================ frame loop */
+  function tick(now) {
+    if (!S.lastNow) S.lastNow = now;
+    var dt = Math.min(0.05, Math.max(0, (now - S.lastNow) / 1000));
+    S.lastNow = now;
+    var a = S.anim;
+    if (a && !a.done && !S.paused) {
+      var finished = advanceAnim(dt);
+      if (finished) { refresh(); }
+      else {
+        if (S.mode === 'episodes') syncSimOnly();
+        drawFrame();
+      }
+    }
+    if (S.auto && S.mode === 'episodes' && !S.paused && !S.cf && !S.error) {
+      if (!(S.anim && !S.anim.done)) {
+        S.autoDelay -= dt;
+        if (S.autoDelay <= 0) {
+          if (S.stage === 2 && !S.sealed) { seal(); S.autoDelay = 0.95; }
+          else if (S.stage >= 6) { S.auto = false; refresh(); }
+          else {
+            if (S.anim && !S.anim.done) { /* wait */ }
+            else { nextStage(); if (S.anim && !S.anim.done) { /* wait for anim */ } S.autoDelay = 0.55; }
+          }
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  function syncSimOnly() {
+    var simEl = $('simTime');
+    if (simEl && S.anim && S.anim.shot) simEl.textContent = 't = ' + fmt(Math.min(S.anim.t, S.anim.endT), 3) + ' s' + (S.paused ? ' · 暂停' : '');
+  }
+
+  /* ================================================================ boot */
+  function boot() {
+    initRenderer();
+    bindEvents();
+    setMode('episodes');
+    requestAnimationFrame(tick);
+  }
+
+  window.__hw08 = {
+    version: 'hw08-view-1',
+    snapshot: snapshot,
+    list: function () { return BR.list(); },
+    validate: function (id) { var sc = BR.get(id); return sc ? BR.validate(sc) : ['no scene']; },
+    consistency: allConsistency,
+    physics: PH,
+    bridge: BR,
+    select: function (id) { loadEpisode(id, 'episodes'); },
+    setMode: setMode,
+    next: nextStage, seal: seal, auto: function (on) { S.auto = on === undefined ? !S.auto : !!on; S.autoDelay = 0.2; if (S.auto) S.paused = false; refresh(); },
+    pause: function (on) { S.paused = on === undefined ? !S.paused : !!on; refresh(); },
+    step: function () { doAct('step', {}); },
+    advanceAnim: function (dt) { var f = advanceAnim(Number(dt) || 1 / 60); if (f) refresh(); else drawFrame(); return snapshot(); },
+    finishAnim: finishAnim,
+    reset: function () { doAct('reset', {}); },
+    quickTo: quickTo,
+    gotoStageAnim: gotoStageAnim,
+    simFrames: simFrames,
+    loadCorrupt: loadCorrupt,
+    loadSceneObject: loadSceneObject,
+    playBranch: function (a) { playBranch(a); },
+    exitCounterfactual: exitCounterfactual,
+    fixture: { setWorld: function (w) { doAct('fixWorld', { w: w }); }, fire: function (shot) { fireFixture(shot || 'free'); } },
+    manual: { setCause: function (c) { doAct('manCause', { c: c }); }, setX: function (i) { doAct('manX', { x: i }); }, fire: function () { fireManual(); } },
+    setView: function (v) { S.renderer.setView(v || {}); drawFrame(); },
+    getView: function () { return S.renderer.getView(); },
+    resetView: function () { S.renderer.resetView(); drawFrame(); },
+    topView: function () { S.renderer.topView(); drawFrame(); },
+    projectPoint: function (x, y, z) { return S.renderer.project(x, y, z); },
+    forceCanvasFallback: function () { if (S.renderer.kind === 'webgl2') S.renderer.forceFallback(); setBanner((BR.text && BR.text.no_webgl) || 'WebGL2 不可用：已降级为双轴二维回放。', 'info'); refresh(); },
+    ui: function () { return { renderer: S.renderer.kind, glError: S.renderer.glError, initError: S.renderer.initError, frames: S.renderer.totalFrames, w: S.renderer.w, h: S.renderer.h }; },
+    texts: BR.text
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

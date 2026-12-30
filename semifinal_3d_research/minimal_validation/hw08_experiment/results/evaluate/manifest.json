@@ -1,0 +1,84 @@
+{
+  "created": "2026-12-30T09:57:36+08:00",
+  "seeds": {
+    "10811": {
+      "seed": 10811,
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F",
+        "G",
+        "B",
+        "U"
+      ],
+      "n": 896,
+      "split_digest": "214bdcf6db85cb04cd8e78fefa13a530e40c4907552c14291b6cb8c916c1d624"
+    },
+    "10812": {
+      "seed": 10812,
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F",
+        "G",
+        "B",
+        "U"
+      ],
+      "n": 896,
+      "split_digest": "fd3fdd42e30bdae74fcbd9ae87807e380e0d76bb6c8346a9b91ddda577db409d"
+    },
+    "10813": {
+      "seed": 10813,
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F",
+        "G",
+        "B",
+        "U"
+      ],
+      "n": 896,
+      "split_digest": "b34a90b2e9db33f1bc4a4cda094100a50ddff704ada1bd908d07967147e2732c"
+    }
+  },
+  "n_per_method": 2688,
+  "rows_total": 53760,
+  "methods": [
+    "skip",
+    "fixed_0",
+    "fixed_1",
+    "fixed_2",
+    "fixed_3",
+    "fixed_4",
+    "pure_d",
+    "pure_q",
+    "fixed_w_0",
+    "fixed_w_0.25",
+    "fixed_w_0.5",
+    "fixed_w_0.75",
+    "fixed_w_1",
+    "adaptive",
+    "no_alarm_forced",
+    "all_pause",
+    "d_history_alarm",
+    "extended_bma",
+    "strong_action",
+    "shuffled_w"
+  ],
+  "freeze_sha256": "68ba27e89ed3293c7691b97b823352b2142c5ea8f37ac63263ede01f6f824d10",
+  "elapsed_s": 27.824538,
+  "env": {
+    "python": "3.12.4",
+    "numpy": "2.5.2",
+    "os": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "note": "formal evaluation ran once on seeds [10811, 10812, 10813] after freeze.json"
+}

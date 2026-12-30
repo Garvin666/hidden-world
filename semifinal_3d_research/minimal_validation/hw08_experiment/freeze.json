@@ -1,0 +1,266 @@
+{
+  "created": "2026-12-30T09:57:07+08:00",
+  "stage_rule": "formal evaluation seeds may be opened only after this file exists",
+  "protocol": {
+    "seeds": {
+      "dev": 10801,
+      "calibrate": 10802,
+      "select": 10803,
+      "eval": [
+        10811,
+        10812,
+        10813
+      ]
+    },
+    "counts": {
+      "dev": 32,
+      "calibrate": 512,
+      "select": 128,
+      "eval": 128
+    },
+    "groups": [
+      "N",
+      "W",
+      "S",
+      "F",
+      "G",
+      "B",
+      "U"
+    ],
+    "lib_groups": [
+      "N",
+      "W",
+      "S",
+      "F"
+    ],
+    "x_probes": [
+      0.0,
+      0.1375,
+      0.275,
+      0.4125,
+      0.55
+    ],
+    "probe_cost": 0.015,
+    "sigma": 0.045,
+    "k_tol": 2.5,
+    "q_window": 0.4,
+    "q_windows_sensitivity": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "w_formula": "w = clip((a(H)-0.75)/1.5, 0, 1)",
+    "U_formula": "U(x) = (1-w) D(x) + w Q(x) - 0.015; skip if max U <= 0 or severe mismatch",
+    "grid": {
+      "delta": [
+        0.05,
+        0.16,
+        25
+      ],
+      "mu": [
+        0.3,
+        0.4,
+        25
+      ]
+    },
+    "shifts": {
+      "range": [
+        0.1,
+        0.3
+      ],
+      "per_sign": 12,
+      "signs": 2
+    },
+    "terminal": {
+      "wall": 0.9,
+      "time": 1.4,
+      "tol": 0.085,
+      "actions": [
+        0.5,
+        5.5,
+        151
+      ]
+    },
+    "strong_action": {
+      "M": 16,
+      "n_wp": 8,
+      "lib_seed": 10999
+    },
+    "bootstrap": {
+      "n": 5000,
+      "seed": 1081001,
+      "bonferroni_k": 4,
+      "ci_tail": 0.00625,
+      "lib4_one_sided_tail": 0.05
+    }
+  },
+  "methods": [
+    "skip",
+    "fixed_0",
+    "fixed_1",
+    "fixed_2",
+    "fixed_3",
+    "fixed_4",
+    "pure_d",
+    "pure_q",
+    "fixed_w_0",
+    "fixed_w_0.25",
+    "fixed_w_0.5",
+    "fixed_w_0.75",
+    "fixed_w_1",
+    "adaptive",
+    "no_alarm_forced",
+    "all_pause",
+    "d_history_alarm",
+    "extended_bma",
+    "strong_action",
+    "shuffled_w"
+  ],
+  "comparison_list": {
+    "primary_metric": "equal-weight 7-group all-task hit rate over 3 eval seeds",
+    "controls": [
+      "pure_d",
+      "fixed_w_0",
+      "strong_action",
+      "shuffled_w"
+    ],
+    "in_library_threshold_pp": -1.0
+  },
+  "best_const_w_method": "fixed_w_0",
+  "best_const_w": 0.0,
+  "thresholds": {
+    "skip": {
+      "threshold": 1.724755767650626,
+      "a0_gate": null
+    },
+    "fixed_0": {
+      "threshold": 1.7169388910014352,
+      "a0_gate": null
+    },
+    "fixed_1": {
+      "threshold": 1.811359440420208,
+      "a0_gate": null
+    },
+    "fixed_2": {
+      "threshold": 1.7541170329465094,
+      "a0_gate": null
+    },
+    "fixed_3": {
+      "threshold": 1.767085578980124,
+      "a0_gate": null
+    },
+    "fixed_4": {
+      "threshold": 1.7541170329465094,
+      "a0_gate": null
+    },
+    "pure_d": {
+      "threshold": 1.7169388910014352,
+      "a0_gate": null
+    },
+    "pure_q": {
+      "threshold": 1.7393931187195633,
+      "a0_gate": null
+    },
+    "fixed_w_0": {
+      "threshold": 1.7169388910014352,
+      "a0_gate": null
+    },
+    "fixed_w_0.25": {
+      "threshold": 1.7393931187195633,
+      "a0_gate": null
+    },
+    "fixed_w_0.5": {
+      "threshold": 1.7393931187195633,
+      "a0_gate": null
+    },
+    "fixed_w_0.75": {
+      "threshold": 1.7532449367449954,
+      "a0_gate": null
+    },
+    "fixed_w_1": {
+      "threshold": 1.7393931187195633,
+      "a0_gate": null
+    },
+    "adaptive": {
+      "threshold": 1.7393931187195633,
+      "a0_gate": null
+    },
+    "no_alarm_forced": {
+      "threshold": null,
+      "a0_gate": null
+    },
+    "all_pause": {
+      "threshold": null,
+      "a0_gate": null
+    },
+    "d_history_alarm": {
+      "threshold": 1.7169388910014352,
+      "a0_gate": 1.6155165899374813
+    },
+    "extended_bma": {
+      "threshold": 1.6582006112490697,
+      "a0_gate": null
+    },
+    "strong_action": {
+      "threshold": 1.724755767650626,
+      "a0_gate": null
+    },
+    "shuffled_w": {
+      "threshold": 1.7169388910014352,
+      "a0_gate": null
+    }
+  },
+  "digests": {
+    "code": {
+      "world.py": "9e7ad01955e03d32e074dd67c6b4664939b4554301e2a04ce136fbf571031db0",
+      "policy.py": "b5883188f9ccff43ba8d0463a4d6a76297ee853c8d124147acc4783eec644169",
+      "baselines.py": "691cac2951d5b37fd0b5d19bd0252f61d72c0ca7481905b3984b3845fa65a018",
+      "run.py": "867de1bf6acda11c3935cf98d3ed55ea34fab78851d199077c003da75761450c",
+      "audit.py": "7fde87bf163f8186b4d5998add887c56d44a0cd92c25b869d96850311cd111dc",
+      "protocol.json": "f20b6f22cac3438b5bdb90263d7f5ddc5ad84f4abda0840cdb36f39b456585ca",
+      "tests": {
+        "test_physics.py": "f4f46ec924a45f66b5cbf07e2830748ef30713a2efcb3bc328ad497cada8b8ad",
+        "test_policy.py": "5bb2ca5390c31bde193f9b7f0049f33b61f58c377a6f4aad1cfe6e7711f13786"
+      }
+    },
+    "fixtures": "65f169967ab64cece4fe5ef9844c05a30879b94c2c6c10204f48b095a71ec375",
+    "split_manifest": "12096cb182ec41260d1b06d5fad6cab6d19ad5a3ca793c892dd005a1073b71ab",
+    "dev_scores": "f5a06993831e0b0064cf27825073f4d0182de7bae41faa88b16742528a99f0b0",
+    "dev_summary": "82c0310dce44f0d11cfd3c14e5037b894b74f14fa218fc9725016cd7960226a3",
+    "calibration": "1adc9b05288afa4267faf59c42169e0ec626f13bf7fc944b03650ea2e2cc6fcd",
+    "select": "daeff246a332ab99057a8349d24467129e5d8560811195f1ab569995f770d9f1",
+    "protected": {
+      "hw04/world.py": "5930eade69993fca966eb144f414ad8248c5aa6d6ddd404982ada970f1b8c48e",
+      "hw04/protocol.json": "41c7f3d47df983d41b79b6c8fba199985b332dc692d03ff0ec52eba3990b6cfa",
+      "hw05/kinematics.py": "8f96426390ad195fd38853eff0d6d354d736fd7925bd85aa734c06b57a62dc99",
+      "hw05/config.py": "02867f71f74a3b37ff2d88f45c44ab3f74047358d30438de2912995ceacfc7b5",
+      "hw06/physics.py": "866f4b45ee1574d5351b3d2436b5a2deefb4672abe77df0da1f43b3df5351b79",
+      "hw06/tasks.py": "ca8708dbe58b426ec7e0f587ce39eade4d86de071e4f14bd39104f8306642d50",
+      "hw06/policy.py": "9fa560e75572e02458eed441c6b50460c2b0a8911c3f89ba954b468ff28705c6",
+      "hw06/protocol.json": "2a014c6f283919a8463222038f8cbeee55777366b43fa024515201ca03215049",
+      "hw06/common.py": "502a9b6f4851d501afec0ed760525a9201ecbfb28bf0a4d9cdd30984ff76b193",
+      "tasks/五人冲刺_01/B/pilot.py": "21c37f52d29dfc83db4055c56cb8a878291c5c60753a08e70f49901e4167f862",
+      "tasks/五人冲刺_01/B/pilot.json": "f0f93229e9cbb0e8bc4693bdab324087932a7ff172b9a73a200e651121579617",
+      "tasks/五人冲刺_01/C/twin_scene.py": "618fc0cdc23183d4f4867910ef46f9662760c0fc2f881526081cab312c429b61",
+      "tasks/五人冲刺_01/D/验收摘要.json": "7302eabc767a6848f3836f1a51be8f61e09710efc23c868e0c225678f55040aa",
+      "交付/初赛候选_01/代码/LATENT-HIDDEN-WORLD-v0.2.1-RC1.zip": "2d39e129153b0f86b814b6d94a7abd02091bd89fc5e889c7788d1430a44a6509",
+      "交付/初赛候选_01/代码/index.html": "6024702a22dc9fe060118dd267eeb2a3344f332a8d64621361a425d9f521200e",
+      "交付/初赛候选_01/项目说明.md": "77228c6146de3aca177ed4ef4cb0c0ba42a366bd7c642d1b2fe725d3d4e09405",
+      "交付/初赛候选_01/提交清单.md": "28b4e5829f5e79008dc79509e266e0932be7b369efb3c61fbe605100252f31a0",
+      "项目记忆.md": "fbdd228ca7ef8315c49cbe11e3cf1b26571884e9fb1ac52cd857157262dd732c",
+      "AGENTS.md": "9391452aa84a4d734b630268b6234c7091f598f914be1a87ad4a10bdc5b61f46",
+      "CLAUDE.md": "9391452aa84a4d734b630268b6234c7091f598f914be1a87ad4a10bdc5b61f46",
+      "README.md": "d2c1df5d7b090ff5be96f7a5dcb338468f3c6fa7a5acda00d629852d293dcee5",
+      "requirements.txt": "479c30179f7e62d697ca3c8af0d8943454ebc276052024d61824e0453c54bf16"
+    },
+    "rc1_sha256_expected": "2d39e129153b0f86b814b6d94a7abd02091bd89fc5e889c7788d1430a44a6509"
+  },
+  "env": {
+    "python": "3.12.4",
+    "numpy": "2.5.2",
+    "os": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "note": "Thresholds, policy, baselines, scoring, comparison list and script digests are frozen here before any formal evaluation episode is generated."
+}

@@ -1,0 +1,76 @@
+{
+  "created": "2026-12-30T09:54:13+08:00",
+  "split": "dev",
+  "seed": 10801,
+  "per_group": 32,
+  "groups": [
+    "N",
+    "W",
+    "S",
+    "F"
+  ],
+  "n": 128,
+  "split_digest": "d5e0cf593d4638ec87eac5d7a67429ffc10a683a2cd20bc247a24c6949383ae4",
+  "planned": {
+    "calibrate": {
+      "seed": 10802,
+      "per_group": 512,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F"
+      ],
+      "digest": null
+    },
+    "select": {
+      "seed": 10803,
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F"
+      ],
+      "digest": null
+    },
+    "eval": {
+      "seeds": [
+        10811,
+        10812,
+        10813
+      ],
+      "per_group": 128,
+      "groups": [
+        "N",
+        "W",
+        "S",
+        "F",
+        "G",
+        "B",
+        "U"
+      ],
+      "digest": null
+    }
+  },
+  "streams": "stream0 latent(world params); stream1 regular(3)+probe(5) noise; stream3 workpiece(task_m, task_mu, goal_phys)",
+  "env": {
+    "python": "3.12.4",
+    "numpy": "2.5.2",
+    "os": "Windows",
+    "release": "11",
+    "machine": "AMD64"
+  },
+  "code_sha256": {
+    "world.py": "9e7ad01955e03d32e074dd67c6b4664939b4554301e2a04ce136fbf571031db0",
+    "policy.py": "b5883188f9ccff43ba8d0463a4d6a76297ee853c8d124147acc4783eec644169",
+    "baselines.py": "691cac2951d5b37fd0b5d19bd0252f61d72c0ca7481905b3984b3845fa65a018",
+    "run.py": "db457fbf9515f29fc18beb60ecbcd9c6ba622f59e34c9dc7725f4be4ac57f966",
+    "audit.py": "7fde87bf163f8186b4d5998add887c56d44a0cd92c25b869d96850311cd111dc",
+    "protocol.json": "f20b6f22cac3438b5bdb90263d7f5ddc5ad84f4abda0840cdb36f39b456585ca",
+    "tests": {
+      "test_physics.py": "f4f46ec924a45f66b5cbf07e2830748ef30713a2efcb3bc328ad497cada8b8ad",
+      "test_policy.py": "5bb2ca5390c31bde193f9b7f0049f33b61f58c377a6f4aad1cfe6e7711f13786"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "latent-robot-video-60fps-01",
+  "backend": "OPTIX",
+  "frames": 240,
+  "fps": 60,
+  "duration_s": 4.0,
+  "resolution": "1280x720",
+  "samples": 12,
+  "true_free_m": 0.39285714285714296,
+  "true_reg_m": 0.11235534076015741
+}

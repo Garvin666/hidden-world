@@ -1,0 +1,16 @@
+{
+  "schema": "latent-tilt-asym-video-60fps-01",
+  "backend": "OPTIX",
+  "frames": 180,
+  "fps": 60,
+  "duration_s": 3.0,
+  "resolution": "1280x720",
+  "samples": 12,
+  "tilt_deg": 5.2,
+  "mu_ref": 0.35,
+  "a_plus_mps2": 2.5303,
+  "a_minus_mps2": 4.3085,
+  "fwd_stop_m": 0.5331,
+  "rev_stop_m": -0.1565,
+  "sym_rev_m": -0.275
+}

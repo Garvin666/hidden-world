@@ -1,0 +1,507 @@
+{
+ "task": "HW08-04 offline UI acceptance",
+ "time_utc": "2026-12-30T02:39:50Z",
+ "cwd": ".",
+ "python": "3.12.4",
+ "numpy": "2.5.2",
+ "html": "交付/HW08研究预览_01/index.html",
+ "preview": "交付/HW08研究预览_01/preview.png",
+ "html_sha256": "c7507a1c6a8c4d1df195acfb9d9d069d3f48f9c6fc8b79da1fe569ffe3e33d9b",
+ "html_bytes": 186684,
+ "static": {
+  "html_bytes": 186684,
+  "external_url_hits": 0,
+  "private_path_hits": 0,
+  "scenes": 8,
+  "preview_bytes": 235822
+ },
+ "physics_expect": {
+  "fixture": {
+   "J_anchor": 1.6424828766230717,
+   "mu_f": 0.35,
+   "shift_b": -0.15714285714285708,
+   "free_reading_F": 0.39285714285714296,
+   "free_reading_B": 0.39285714285714296,
+   "regular_reading_F": 0.11235534076015741,
+   "regular_reading_B": -0.3127953800786368,
+   "expected_free": 0.3928571428571429,
+   "expected_reg_F": 0.112355,
+   "expected_reg_B": -0.312795
+  },
+  "dev20": {
+   "n": 20,
+   "seeds": [
+    10801,
+    10802,
+    10803,
+    10804,
+    10805,
+    10806,
+    10807,
+    10808,
+    10809,
+    10810,
+    10811,
+    10812,
+    10813,
+    10814,
+    10815,
+    10816,
+    10817,
+    10818,
+    10819,
+    10820
+   ]
+  }
+ },
+ "playwright": "1.61.0",
+ "video": {
+  "elapsed_s": 31.6,
+  "bytes": 3359541,
+  "file": "tasks/HW08_01/results/ui/demo_frozen_replay_35s.webm",
+  "label": "冻结策略回放（预计算分支）+ 教学夹具 + 手动试探（闭合形式物理）；非实时推断；WebM（容器编码 VP8，未转码）",
+  "resolution": "1366x768",
+  "errors": []
+ },
+ "matrix": [
+  {
+   "tag": "chrome_1366x768",
+   "version": "159.0.8154.113",
+   "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit"
+   },
+   "renderer": "webgl2",
+   "init_retries": 0,
+   "requests_total": 1,
+   "external_requests": 0,
+   "errors": [],
+   "layout": {
+    "wrap": [
+     594,
+     466
+    ],
+    "doc": [
+     1366,
+     768
+    ]
+   }
+  },
+  {
+   "tag": "chrome_1920x1080",
+   "version": "159.0.8154.113",
+   "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit"
+   },
+   "renderer": "webgl2",
+   "init_retries": 0,
+   "requests_total": 1,
+   "external_requests": 0,
+   "errors": [],
+   "layout": {
+    "wrap": [
+     839,
+     738
+    ],
+    "doc": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "tag": "edge_1366x768",
+   "version": "159.0.4402.78",
+   "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit"
+   },
+   "renderer": "webgl2",
+   "init_retries": 0,
+   "requests_total": 1,
+   "external_requests": 0,
+   "errors": [],
+   "layout": {
+    "wrap": [
+     594,
+     466
+    ],
+    "doc": [
+     1366,
+     768
+    ]
+   }
+  },
+  {
+   "tag": "edge_1920x1080",
+   "version": "159.0.4402.78",
+   "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit"
+   },
+   "renderer": "webgl2",
+   "init_retries": 0,
+   "requests_total": 1,
+   "external_requests": 0,
+   "errors": [],
+   "layout": {
+    "wrap": [
+     839,
+     738
+    ],
+    "doc": [
+     1920,
+     1080
+    ]
+   }
+  }
+ ],
+ "checks_total": 561,
+ "checks_passed": 561,
+ "checks_failed": [],
+ "failures": [],
+ "selected_details": {
+  "chrome_1366x768_layout": {
+   "wrap": [
+    594,
+    466
+   ],
+   "doc": [
+    1366,
+    768
+   ]
+  },
+  "chrome_1366x768_view": {
+   "after_drag": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 2.38
+   },
+   "after_zoom": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 1.3731405487055581
+   },
+   "after_reset": {
+    "yaw": 0.42,
+    "pitch": 0.4,
+    "dist": 2.38
+   }
+  },
+  "fixed_pair": {
+   "freeF": 0.39285714285714296,
+   "freeB": 0.39285714285714296,
+   "regF": 0.11235534076015735,
+   "regB": -0.3127953800786368,
+   "max_err": 5.551115123125783e-17,
+   "free_diff": 0.0
+  },
+  "dev20": {
+   "n": 20,
+   "max_pos_err": 5.551115123125783e-17,
+   "max_read_err": 5.551115123125783e-17,
+   "decision_mismatch": [],
+   "terminal_mismatch": [],
+   "seeds": [
+    10801,
+    10802,
+    10803,
+    10804,
+    10805,
+    "..."
+   ],
+   "actions": {
+    "D10801-N": -1,
+    "D10802-W": 2,
+    "D10803-S": 0,
+    "D10804-F": 2,
+    "D10805-N": 2,
+    "D10806-W": 2,
+    "D10807-S": 0,
+    "D10808-F": 3,
+    "D10809-N": -1,
+    "D10810-W": 2,
+    "D10811-S": 2,
+    "D10812-F": 2,
+    "D10813-N": 1,
+    "D10814-W": 0,
+    "D10815-S": 2,
+    "D10816-F": 2,
+    "D10817-N": -1,
+    "D10818-W": 0,
+    "D10819-S": 2,
+    "D10820-F": 2
+   }
+  },
+  "chrome_1366x768_traj_helpers_ok": "['3', '4', '6']",
+  "chrome_1366x768_traj_probe_30_60_120_consistent": "max_cross=1.110e-16",
+  "chrome_1366x768_traj_probe_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1366x768_traj_probe_never_past_stop": "{'maxX': 0.2750001041633027, 'xStop': 0.2750001041633027}",
+  "chrome_1366x768_traj_probe": {
+   "kind": "probe",
+   "endT": 0.47356207951070334,
+   "xStop": 0.2750001041633027,
+   "tHit": Infinity,
+   "maxCross": 1.1102230246251565e-16,
+   "drift": 0,
+   "maxX": 0.2750001041633027,
+   "xAtHit": null
+  },
+  "chrome_1366x768_traj_regular_30_60_120_consistent": "max_cross=4.163e-16",
+  "chrome_1366x768_traj_regular_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1366x768_traj_regular_no_wall_penetration": "maxX=0.519728928 wall=0.550",
+  "chrome_1366x768_traj_regular_bounces_off_wall": "{'xAtHit': 0.55, 'wall': 0.55, 'tHit': 0.17850736633263148}",
+  "chrome_1366x768_traj_regular": {
+   "kind": "regular",
+   "endT": 0.7635408960396144,
+   "xStop": 0.1302984868816695,
+   "tHit": 0.17850736633263148,
+   "maxCross": 4.163336342344337e-16,
+   "drift": 0,
+   "maxX": 0.519728928157242,
+   "xAtHit": 0.55
+  },
+  "chrome_1366x768_traj_terminal_30_60_120_consistent": "max_cross=4.441e-16",
+  "chrome_1366x768_traj_terminal_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1366x768_traj_terminal_no_wall_penetration": "maxX=0.835660192 wall=0.900",
+  "chrome_1366x768_traj_terminal_bounces_off_wall": "{'xAtHit': 0.9, 'wall': 0.9, 'tHit': 0.33941066664527636}",
+  "chrome_1366x768_traj_terminal": {
+   "kind": "terminal",
+   "endT": 1.4,
+   "xStop": 0.6234665824428882,
+   "tHit": 0.33941066664527636,
+   "maxCross": 4.440892098500626e-16,
+   "drift": 0,
+   "maxX": 0.8356601922119408,
+   "xAtHit": 0.9
+  },
+  "chrome_1920x1080_layout": {
+   "wrap": [
+    839,
+    738
+   ],
+   "doc": [
+    1920,
+    1080
+   ]
+  },
+  "chrome_1920x1080_view": {
+   "after_drag": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 2.38
+   },
+   "after_zoom": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 1.3731405487055581
+   },
+   "after_reset": {
+    "yaw": 0.42,
+    "pitch": 0.4,
+    "dist": 2.38
+   }
+  },
+  "chrome_1920x1080_traj_helpers_ok": "['3', '4', '6']",
+  "chrome_1920x1080_traj_probe_30_60_120_consistent": "max_cross=1.110e-16",
+  "chrome_1920x1080_traj_probe_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1920x1080_traj_probe_never_past_stop": "{'maxX': 0.2750001041633027, 'xStop': 0.2750001041633027}",
+  "chrome_1920x1080_traj_probe": {
+   "kind": "probe",
+   "endT": 0.47356207951070334,
+   "xStop": 0.2750001041633027,
+   "tHit": Infinity,
+   "maxCross": 1.1102230246251565e-16,
+   "drift": 0,
+   "maxX": 0.2750001041633027,
+   "xAtHit": null
+  },
+  "chrome_1920x1080_traj_regular_30_60_120_consistent": "max_cross=4.163e-16",
+  "chrome_1920x1080_traj_regular_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1920x1080_traj_regular_no_wall_penetration": "maxX=0.519728928 wall=0.550",
+  "chrome_1920x1080_traj_regular_bounces_off_wall": "{'xAtHit': 0.55, 'wall': 0.55, 'tHit': 0.17850736633263148}",
+  "chrome_1920x1080_traj_regular": {
+   "kind": "regular",
+   "endT": 0.7635408960396144,
+   "xStop": 0.1302984868816695,
+   "tHit": 0.17850736633263148,
+   "maxCross": 4.163336342344337e-16,
+   "drift": 0,
+   "maxX": 0.519728928157242,
+   "xAtHit": 0.55
+  },
+  "chrome_1920x1080_traj_terminal_30_60_120_consistent": "max_cross=4.441e-16",
+  "chrome_1920x1080_traj_terminal_no_drift_after_stop": "drift=0.000e+00",
+  "chrome_1920x1080_traj_terminal_no_wall_penetration": "maxX=0.835660192 wall=0.900",
+  "chrome_1920x1080_traj_terminal_bounces_off_wall": "{'xAtHit': 0.9, 'wall': 0.9, 'tHit': 0.33941066664527636}",
+  "chrome_1920x1080_traj_terminal": {
+   "kind": "terminal",
+   "endT": 1.4,
+   "xStop": 0.6234665824428882,
+   "tHit": 0.33941066664527636,
+   "maxCross": 4.440892098500626e-16,
+   "drift": 0,
+   "maxX": 0.8356601922119408,
+   "xAtHit": 0.9
+  },
+  "edge_1366x768_layout": {
+   "wrap": [
+    594,
+    466
+   ],
+   "doc": [
+    1366,
+    768
+   ]
+  },
+  "edge_1366x768_view": {
+   "after_drag": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 2.38
+   },
+   "after_zoom": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 1.3731405487055581
+   },
+   "after_reset": {
+    "yaw": 0.42,
+    "pitch": 0.4,
+    "dist": 2.38
+   }
+  },
+  "edge_1366x768_traj_helpers_ok": "['3', '4', '6']",
+  "edge_1366x768_traj_probe_30_60_120_consistent": "max_cross=1.110e-16",
+  "edge_1366x768_traj_probe_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1366x768_traj_probe_never_past_stop": "{'maxX': 0.2750001041633027, 'xStop': 0.2750001041633027}",
+  "edge_1366x768_traj_probe": {
+   "kind": "probe",
+   "endT": 0.47356207951070334,
+   "xStop": 0.2750001041633027,
+   "tHit": Infinity,
+   "maxCross": 1.1102230246251565e-16,
+   "drift": 0,
+   "maxX": 0.2750001041633027,
+   "xAtHit": null
+  },
+  "edge_1366x768_traj_regular_30_60_120_consistent": "max_cross=4.163e-16",
+  "edge_1366x768_traj_regular_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1366x768_traj_regular_no_wall_penetration": "maxX=0.519728928 wall=0.550",
+  "edge_1366x768_traj_regular_bounces_off_wall": "{'xAtHit': 0.55, 'wall': 0.55, 'tHit': 0.17850736633263148}",
+  "edge_1366x768_traj_regular": {
+   "kind": "regular",
+   "endT": 0.7635408960396144,
+   "xStop": 0.1302984868816695,
+   "tHit": 0.17850736633263148,
+   "maxCross": 4.163336342344337e-16,
+   "drift": 0,
+   "maxX": 0.519728928157242,
+   "xAtHit": 0.55
+  },
+  "edge_1366x768_traj_terminal_30_60_120_consistent": "max_cross=4.441e-16",
+  "edge_1366x768_traj_terminal_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1366x768_traj_terminal_no_wall_penetration": "maxX=0.835660192 wall=0.900",
+  "edge_1366x768_traj_terminal_bounces_off_wall": "{'xAtHit': 0.9, 'wall': 0.9, 'tHit': 0.33941066664527636}",
+  "edge_1366x768_traj_terminal": {
+   "kind": "terminal",
+   "endT": 1.4,
+   "xStop": 0.6234665824428882,
+   "tHit": 0.33941066664527636,
+   "maxCross": 4.440892098500626e-16,
+   "drift": 0,
+   "maxX": 0.8356601922119408,
+   "xAtHit": 0.9
+  },
+  "edge_1920x1080_layout": {
+   "wrap": [
+    839,
+    738
+   ],
+   "doc": [
+    1920,
+    1080
+   ]
+  },
+  "edge_1920x1080_view": {
+   "after_drag": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 2.38
+   },
+   "after_zoom": {
+    "yaw": -0.405,
+    "pitch": 0.23500000000000018,
+    "dist": 1.3731405487055581
+   },
+   "after_reset": {
+    "yaw": 0.42,
+    "pitch": 0.4,
+    "dist": 2.38
+   }
+  },
+  "edge_1920x1080_traj_helpers_ok": "['3', '4', '6']",
+  "edge_1920x1080_traj_probe_30_60_120_consistent": "max_cross=1.110e-16",
+  "edge_1920x1080_traj_probe_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1920x1080_traj_probe_never_past_stop": "{'maxX': 0.2750001041633027, 'xStop': 0.2750001041633027}",
+  "edge_1920x1080_traj_probe": {
+   "kind": "probe",
+   "endT": 0.47356207951070334,
+   "xStop": 0.2750001041633027,
+   "tHit": Infinity,
+   "maxCross": 1.1102230246251565e-16,
+   "drift": 0,
+   "maxX": 0.2750001041633027,
+   "xAtHit": null
+  },
+  "edge_1920x1080_traj_regular_30_60_120_consistent": "max_cross=4.163e-16",
+  "edge_1920x1080_traj_regular_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1920x1080_traj_regular_no_wall_penetration": "maxX=0.519728928 wall=0.550",
+  "edge_1920x1080_traj_regular_bounces_off_wall": "{'xAtHit': 0.55, 'wall': 0.55, 'tHit': 0.17850736633263148}",
+  "edge_1920x1080_traj_regular": {
+   "kind": "regular",
+   "endT": 0.7635408960396144,
+   "xStop": 0.1302984868816695,
+   "tHit": 0.17850736633263148,
+   "maxCross": 4.163336342344337e-16,
+   "drift": 0,
+   "maxX": 0.519728928157242,
+   "xAtHit": 0.55
+  },
+  "edge_1920x1080_traj_terminal_30_60_120_consistent": "max_cross=4.441e-16",
+  "edge_1920x1080_traj_terminal_no_drift_after_stop": "drift=0.000e+00",
+  "edge_1920x1080_traj_terminal_no_wall_penetration": "maxX=0.835660192 wall=0.900",
+  "edge_1920x1080_traj_terminal_bounces_off_wall": "{'xAtHit': 0.9, 'wall': 0.9, 'tHit': 0.33941066664527636}",
+  "edge_1920x1080_traj_terminal": {
+   "kind": "terminal",
+   "endT": 1.4,
+   "xStop": 0.6234665824428882,
+   "tHit": 0.33941066664527636,
+   "maxCross": 4.440892098500626e-16,
+   "drift": 0,
+   "maxX": 0.8356601922119408,
+   "xAtHit": 0.9
+  },
+  "webgl_off": {
+   "banner": "WebGL2 不可用：三维场景未通过，已降级为双轨二维回放（同一冻结数据与状态机）。",
+   "renderer": "canvas2d",
+   "errors": []
+  },
+  "forced_canvas_fallback_works": "{'renderer': 'canvas2d', 'banner': 'WebGL2 不可用：三维场景未通过，已降级为双轨二维回放（同一冻结数据与状态机）。', 'stage': 3}",
+  "video": {
+   "elapsed_s": 31.6,
+   "bytes": 3359541,
+   "file": "tasks/HW08_01/results/ui/demo_frozen_replay_35s.webm",
+   "label": "冻结策略回放（预计算分支）+ 教学夹具 + 手动试探（闭合形式物理）；非实时推断；WebM（容器编码 VP8，未转码）",
+   "resolution": "1366x768",
+   "errors": []
+  }
+ },
+ "elapsed_s": 208.9,
+ "verdict": "PASS"
+}

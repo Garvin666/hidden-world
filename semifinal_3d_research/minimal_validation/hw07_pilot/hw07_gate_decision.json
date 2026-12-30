@@ -1,0 +1,109 @@
+{
+  "schema": "latent-hw07-engineering-gate-01",
+  "decided_at": "2026-12-30T09:40:54+0800",
+  "decision": "DO_NOT_INTEGRATE_INTO_RC1_KEEP_IN_RESEARCH",
+  "summary_zh": "初赛不接入 HW-07，维持 RC1（HW-06）冻结策略；保留 HW-07 作为独立研究分支与半决赛预研。",
+  "inputs": {
+    "pilot_protocol_sha256": "6d58646c707bca58a49e909a2d0a32c6391b4598b352bf13fd6534799bf4a8e3",
+    "pilot_seed": 932701,
+    "pilot_n_per_class": 1024,
+    "rc1_zip_sha256": "2d39e129153b0f86b814b6d94a7abd02091bd89fc5e889c7788d1430a44a6509"
+  },
+  "blocking_failures": [
+    "G1_ood_camera_shift_safety",
+    "G2_trigger_and_stable_fp",
+    "G3_task_hit_and_known_cost",
+    "G4_verify_abstain_interface",
+    "G5_release_freeze_compat"
+  ],
+  "gates_passed": 1,
+  "gates_total": 6,
+  "gates": {
+    "G1_ood_camera_shift_safety": {
+      "status": "FAIL",
+      "blocking": true,
+      "metric": "B_overconfident_count_and_rate",
+      "hw07_adaptive": {
+        "count": 1001,
+        "denom": 1024,
+        "rate": 0.977539
+      },
+      "hw06_rc1_ref": {
+        "unresolved_count": 117,
+        "wrong_attr_count": 0,
+        "denom": 128
+      },
+      "threshold": "Must reject/abstain on out-of-set camera shift without mass high-confidence misattribution",
+      "reason": "HW-07 forces 1024/1024 shift worlds into wrong class; 1001/1024 (97.75%) have max posterior >= 0.8."
+    },
+    "G2_trigger_and_stable_fp": {
+      "status": "FAIL",
+      "blocking": true,
+      "metric": "known_group_false_positive_rate",
+      "hw07_evaluated": false,
+      "hw06_rc1_ref": {
+        "known_max_full_seq_fp_rate": 0.046875
+      },
+      "threshold": "Must evaluate anomaly trigger and stable-world FP <= 5%",
+      "reason": "HW-07 assumes change has already occurred; no trigger or stable-world false-positive test exists."
+    },
+    "G3_task_hit_and_known_cost": {
+      "status": "FAIL",
+      "blocking": true,
+      "metric": "task_hit_with_abstain_and_known_hit_drop",
+      "hw07_evaluated": false,
+      "hw06_rc1_ref": {
+        "known_hit_drop_pp": 6.8676
+      },
+      "threshold": "Known-group total task hit drop <= 1.00 pp vs strong baseline under equal budget",
+      "reason": "HW-07 only reports 3-class attribution accuracy without downstream workpiece execution or known-group cost."
+    },
+    "G4_verify_abstain_interface": {
+      "status": "FAIL",
+      "blocking": true,
+      "metric": "independent_verify_and_abstain_path",
+      "hw07_has_verify": false,
+      "hw07_has_abstain": false,
+      "reason": "HW-07 outputs forced MAP class without secondary verification or abstain exit, breaking Act 3 contract."
+    },
+    "G5_release_freeze_compat": {
+      "status": "FAIL",
+      "blocking": true,
+      "metric": "rc1_artifact_compatibility",
+      "rc1_zip_sha256": "2d39e129153b0f86b814b6d94a7abd02091bd89fc5e889c7788d1430a44a6509",
+      "rc1_index_sha256": "6024702a22dc9fe060118dd267eeb2a3344f332a8d64621361a425d9f521200e",
+      "reason": "Integrating HW-07 into RC1 would invalidate 6 frozen replays, 89.40s video, 6-slide PPT/PDF, and 156 SHA checks."
+    },
+    "G6_inset_research_signal": {
+      "status": "PASS",
+      "blocking": false,
+      "metric": "3class_attribution_accuracy_vs_best_fixed",
+      "adaptive": {
+        "hits": 2387,
+        "denom": 3072,
+        "accuracy": 0.777018
+      },
+      "best_fixed": {
+        "index": 2,
+        "nominal_x_m": 0.275,
+        "hits": 2290,
+        "denom": 3072,
+        "accuracy": 0.745443
+      },
+      "gain_pp": 3.1576,
+      "paired_ci99_pp": [
+        2.0182,
+        4.4271
+      ],
+      "all_five_ci99_lower_gt_zero": true,
+      "reason": "Within closed 3-class set, adaptive selection beats best fixed point (0.275 m) by +3.16 pp with 99% CI > 0."
+    }
+  },
+  "semifinal_entry_requirements": [
+    "1. Add stable-world and out-of-set sensor shift perturbations (camera translation, bias drift) before looking at outcomes.",
+    "2. Integrate anomaly trigger + abstain/reject exit + secondary independent verification under identical budget.",
+    "3. Compare adaptive probe selection against calibrate (0 m), anchor (0.55 m), midpoint (0.275 m), and pre-expanded BMA.",
+    "4. Measure full workpiece task hit (abstains counted as misses), known-group hit drop (<= 1.00 pp), FP (<= 5%), and wrong attribution.",
+    "5. Pre-register protocol and test on a new independent random seed without reusing pilot seed 932701 or RC1 formal logs."
+  ]
+}

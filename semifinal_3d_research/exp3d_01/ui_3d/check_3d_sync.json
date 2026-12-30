@@ -1,0 +1,24 @@
+{
+  "schema": "latent-3d-sync-check-01",
+  "checked_at": "2026-12-30T10:12:04+0800",
+  "browser_version": "149.0.7827.55",
+  "rc1_compat_passed": true,
+  "rc1_compat_checks": "41/41",
+  "checks_3d_passed": 12,
+  "checks_3d_total": 12,
+  "passed": true,
+  "checks_3d": {
+    "canvas_visible_and_painted": true,
+    "sealed_hides_truth_budget_1": true,
+    "pairF_free_no_truth_exact_sync": true,
+    "pairF_done_truth_and_exact_sync": true,
+    "pairB_free_matches_F_no_leak": true,
+    "pairB_done_truth_and_shift_sync": true,
+    "view_presets_switch": true,
+    "param_change_resets_3d_scene": true,
+    "hud_shows_reason_budget_action_sync": true,
+    "zero_network_and_console_errors": true,
+    "timeline_scrub_updates_animT": true,
+    "snapshot_pair_ready_for_blender": true
+  }
+}

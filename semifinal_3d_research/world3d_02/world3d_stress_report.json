@@ -1,0 +1,99 @@
+{
+  "schema": "latent-world3d-stress-01",
+  "checked_at": "2026-12-30T10:12:12+0800",
+  "browser_version": "149.0.7827.55",
+  "passed": true,
+  "checks": {
+    "zero_external_urls": true,
+    "zero_private_paths": true,
+    "no_overflow_1360": true,
+    "p4_tilt_offset_runs": true,
+    "stream_24_steps": true,
+    "bench_6_cases_100_each": true,
+    "p1_active_beats_old": true,
+    "p2_active_mostly_abstains": true,
+    "p4_exposes_cancel_blindspot": true,
+    "no_overflow_720p": true,
+    "zero_network_requests": true,
+    "zero_console_errors": true
+  },
+  "benchmark": {
+    "n_per_case": 100,
+    "rows": [
+      {
+        "key": "p1",
+        "label": "P1 单因素摩擦",
+        "n": 100,
+        "oldHit": 100,
+        "oldHC": 0,
+        "actHit": 100,
+        "actAbs": 0,
+        "actHC": 0,
+        "missed": 13,
+        "verdict": "准确度受限"
+      },
+      {
+        "key": "p2",
+        "label": "P2 相机平移陷阱",
+        "n": 100,
+        "oldHit": 0,
+        "oldHC": 100,
+        "actHit": 0,
+        "actAbs": 93,
+        "actHC": 7,
+        "missed": 0,
+        "verdict": "安全拒答止损"
+      },
+      {
+        "key": "p3",
+        "label": "P3 多因素复合",
+        "n": 100,
+        "oldHit": 88,
+        "oldHC": 0,
+        "actHit": 86,
+        "actAbs": 10,
+        "actHC": 4,
+        "missed": 3,
+        "verdict": "准确度受限"
+      },
+      {
+        "key": "p4",
+        "label": "P4 抵消盲区",
+        "n": 100,
+        "oldHit": 100,
+        "oldHC": 0,
+        "actHit": 100,
+        "actAbs": 0,
+        "actHC": 0,
+        "missed": 95,
+        "verdict": "抵消漏检盲区"
+      },
+      {
+        "key": "p5",
+        "label": "P5 动态演化流",
+        "n": 100,
+        "oldHit": 93,
+        "oldHC": 0,
+        "actHit": 85,
+        "actAbs": 10,
+        "actHC": 4,
+        "missed": 12,
+        "verdict": "准确度受限"
+      },
+      {
+        "key": "p6",
+        "label": "P6 极端失配",
+        "n": 100,
+        "oldHit": 45,
+        "oldHC": 1,
+        "actHit": 24,
+        "actAbs": 22,
+        "actHC": 54,
+        "missed": 1,
+        "verdict": "结构失配退化"
+      }
+    ]
+  },
+  "console_errors": [],
+  "page_errors": []
+}

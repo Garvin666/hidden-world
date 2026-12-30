@@ -1,0 +1,27 @@
+{
+  "schema": "latent-world3d-r3-verify-01",
+  "checked_at": "2026-12-30T11:10:29+0800",
+  "browser_version": "149.0.7827.55",
+  "passed": true,
+  "checks": {
+    "zero_external_urls": true,
+    "zero_private_paths": true,
+    "embedded_matches_json": true,
+    "no_overflow_1360": true,
+    "canvas_non_blank": true,
+    "preset_switch_p4": true,
+    "preset_switch_p2": true,
+    "no_overflow_720p": true,
+    "zero_network_requests": true,
+    "zero_console_errors": true
+  },
+  "embedded_summary": {
+    "seed": 20270301,
+    "total_worlds": 2048,
+    "gates_1p": 3,
+    "gates_b2": 3,
+    "p7_b2_hit": 0.074219
+  },
+  "console_errors": [],
+  "page_errors": []
+}

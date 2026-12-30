@@ -1,0 +1,779 @@
+{
+  "tag": "corrected",
+  "threshold": 1.7393931187195633,
+  "max_abs_parameter_posterior_error": 1.5543122344752192e-15,
+  "total": {
+    "n": 2688,
+    "hit": 1683,
+    "couldhit": 1807,
+    "different_hit": 403,
+    "different_act": 1142,
+    "locked": 626,
+    "paid_locked": 370,
+    "qwin": 85,
+    "qloss": 107,
+    "alarm_change": 120,
+    "q_alarm": 853,
+    "d_alarm": 751,
+    "qact": 751,
+    "d_action_win": 6,
+    "d_action_loss": 8
+  },
+  "motives": {
+    "原本已失配": {
+      "n": 256,
+      "hit": 0,
+      "couldhit": 0,
+      "different_hit": 0,
+      "different_act": 0,
+      "locked": 256,
+      "paid_locked": 0,
+      "qwin": 0,
+      "qloss": 0,
+      "alarm_change": 0,
+      "q_alarm": 256,
+      "d_alarm": 256,
+      "qact": 0,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "折中": {
+      "n": 88,
+      "hit": 33,
+      "couldhit": 34,
+      "different_hit": 5,
+      "different_act": 19,
+      "locked": 49,
+      "paid_locked": 49,
+      "qwin": 0,
+      "qloss": 1,
+      "alarm_change": 3,
+      "q_alarm": 54,
+      "d_alarm": 51,
+      "qact": 10,
+      "d_action_win": 0,
+      "d_action_loss": 1
+    },
+    "无差异": {
+      "n": 35,
+      "hit": 15,
+      "couldhit": 15,
+      "different_hit": 0,
+      "different_act": 2,
+      "locked": 19,
+      "paid_locked": 19,
+      "qwin": 0,
+      "qloss": 0,
+      "alarm_change": 0,
+      "q_alarm": 20,
+      "d_alarm": 20,
+      "qact": 1,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "目标一致": {
+      "n": 187,
+      "hit": 77,
+      "couldhit": 77,
+      "different_hit": 5,
+      "different_act": 11,
+      "locked": 108,
+      "paid_locked": 108,
+      "qwin": 0,
+      "qloss": 0,
+      "alarm_change": 0,
+      "q_alarm": 110,
+      "d_alarm": 110,
+      "qact": 0,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "质疑": {
+      "n": 352,
+      "hit": 133,
+      "couldhit": 142,
+      "different_hit": 33,
+      "different_act": 58,
+      "locked": 179,
+      "paid_locked": 179,
+      "qwin": 6,
+      "qloss": 7,
+      "alarm_change": 13,
+      "q_alarm": 204,
+      "d_alarm": 201,
+      "qact": 34,
+      "d_action_win": 6,
+      "d_action_loss": 7
+    },
+    "跳过": {
+      "n": 192,
+      "hit": 191,
+      "couldhit": 191,
+      "different_hit": 0,
+      "different_act": 16,
+      "locked": 0,
+      "paid_locked": 0,
+      "qwin": 0,
+      "qloss": 0,
+      "alarm_change": 0,
+      "q_alarm": 1,
+      "d_alarm": 1,
+      "qact": 5,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "辨识": {
+      "n": 1578,
+      "hit": 1234,
+      "couldhit": 1348,
+      "different_hit": 360,
+      "different_act": 1036,
+      "locked": 15,
+      "paid_locked": 15,
+      "qwin": 79,
+      "qloss": 99,
+      "alarm_change": 104,
+      "q_alarm": 208,
+      "d_alarm": 112,
+      "qact": 701,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    }
+  },
+  "groups": {
+    "N": {
+      "n": 384,
+      "hit": 372,
+      "couldhit": 373,
+      "different_hit": 9,
+      "different_act": 41,
+      "locked": 11,
+      "paid_locked": 11,
+      "qwin": 0,
+      "qloss": 1,
+      "alarm_change": 1,
+      "q_alarm": 12,
+      "d_alarm": 11,
+      "qact": 11,
+      "d_action_win": 0,
+      "d_action_loss": 1
+    },
+    "W": {
+      "n": 384,
+      "hit": 316,
+      "couldhit": 370,
+      "different_hit": 156,
+      "different_act": 300,
+      "locked": 3,
+      "paid_locked": 3,
+      "qwin": 32,
+      "qloss": 52,
+      "alarm_change": 4,
+      "q_alarm": 5,
+      "d_alarm": 5,
+      "qact": 237,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "S": {
+      "n": 384,
+      "hit": 355,
+      "couldhit": 380,
+      "different_hit": 53,
+      "different_act": 253,
+      "locked": 4,
+      "paid_locked": 4,
+      "qwin": 23,
+      "qloss": 4,
+      "alarm_change": 2,
+      "q_alarm": 6,
+      "d_alarm": 4,
+      "qact": 144,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "F": {
+      "n": 384,
+      "hit": 353,
+      "couldhit": 371,
+      "different_hit": 74,
+      "different_act": 195,
+      "locked": 8,
+      "paid_locked": 8,
+      "qwin": 17,
+      "qloss": 10,
+      "alarm_change": 1,
+      "q_alarm": 10,
+      "d_alarm": 9,
+      "qact": 139,
+      "d_action_win": 0,
+      "d_action_loss": 1
+    },
+    "G": {
+      "n": 384,
+      "hit": 86,
+      "couldhit": 89,
+      "different_hit": 23,
+      "different_act": 33,
+      "locked": 280,
+      "paid_locked": 188,
+      "qwin": 1,
+      "qloss": 2,
+      "alarm_change": 3,
+      "q_alarm": 300,
+      "d_alarm": 299,
+      "qact": 13,
+      "d_action_win": 1,
+      "d_action_loss": 0
+    },
+    "B": {
+      "n": 384,
+      "hit": 28,
+      "couldhit": 31,
+      "different_hit": 24,
+      "different_act": 184,
+      "locked": 180,
+      "paid_locked": 41,
+      "qwin": 0,
+      "qloss": 16,
+      "alarm_change": 93,
+      "q_alarm": 351,
+      "d_alarm": 262,
+      "qact": 96,
+      "d_action_win": 0,
+      "d_action_loss": 0
+    },
+    "U": {
+      "n": 384,
+      "hit": 173,
+      "couldhit": 193,
+      "different_hit": 64,
+      "different_act": 136,
+      "locked": 140,
+      "paid_locked": 115,
+      "qwin": 12,
+      "qloss": 22,
+      "alarm_change": 16,
+      "q_alarm": 169,
+      "d_alarm": 161,
+      "qact": 111,
+      "d_action_win": 5,
+      "d_action_loss": 6
+    }
+  },
+  "web_branches": [
+    {
+      "id": "E10811-1",
+      "x": -1,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999994
+    },
+    {
+      "id": "E10811-13",
+      "x": -1,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.7,
+      "conf_exec": 0.999917
+    },
+    {
+      "id": "E10811-194",
+      "x": -1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 2.9,
+      "conf_exec": 0.359561
+    },
+    {
+      "id": "E10811-512",
+      "x": -1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.395456
+    },
+    {
+      "id": "E10811-768",
+      "x": -1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.998352
+    },
+    {
+      "id": "E10811-775",
+      "x": -1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.998633
+    },
+    {
+      "id": "E10811-778",
+      "x": -1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.9943
+    },
+    {
+      "id": "E10811-1",
+      "x": 0,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999997
+    },
+    {
+      "id": "E10811-13",
+      "x": 0,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.733333,
+      "conf_exec": 0.999957
+    },
+    {
+      "id": "E10811-194",
+      "x": 0,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 2.9,
+      "conf_exec": 0.528935
+    },
+    {
+      "id": "E10811-512",
+      "x": 0,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.510482
+    },
+    {
+      "id": "E10811-768",
+      "x": 0,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.433333,
+      "conf_exec": 0.999811
+    },
+    {
+      "id": "E10811-775",
+      "x": 0,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.999316
+    },
+    {
+      "id": "E10811-778",
+      "x": 0,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.997142
+    },
+    {
+      "id": "E10811-1",
+      "x": 1,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999992
+    },
+    {
+      "id": "E10811-13",
+      "x": 1,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.733333,
+      "conf_exec": 0.999946
+    },
+    {
+      "id": "E10811-194",
+      "x": 1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 2.9,
+      "conf_exec": 0.668393
+    },
+    {
+      "id": "E10811-512",
+      "x": 1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.454576
+    },
+    {
+      "id": "E10811-768",
+      "x": 1,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 3.233333,
+      "conf_exec": 0.999929
+    },
+    {
+      "id": "E10811-775",
+      "x": 1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.99976
+    },
+    {
+      "id": "E10811-778",
+      "x": 1,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.992193
+    },
+    {
+      "id": "E10811-1",
+      "x": 2,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999996
+    },
+    {
+      "id": "E10811-13",
+      "x": 2,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.7,
+      "conf_exec": 0.999932
+    },
+    {
+      "id": "E10811-194",
+      "x": 2,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.966667,
+      "conf_exec": 0.789744
+    },
+    {
+      "id": "E10811-512",
+      "x": 2,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.45702
+    },
+    {
+      "id": "E10811-768",
+      "x": 2,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.999999
+    },
+    {
+      "id": "E10811-775",
+      "x": 2,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.99987
+    },
+    {
+      "id": "E10811-778",
+      "x": 2,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.999723
+    },
+    {
+      "id": "E10811-1",
+      "x": 3,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999994
+    },
+    {
+      "id": "E10811-13",
+      "x": 3,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.7,
+      "conf_exec": 0.999935
+    },
+    {
+      "id": "E10811-194",
+      "x": 3,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 2.9,
+      "conf_exec": 0.499323
+    },
+    {
+      "id": "E10811-512",
+      "x": 3,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.440913
+    },
+    {
+      "id": "E10811-768",
+      "x": 3,
+      "changed": [],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 3.1,
+      "conf_exec": 1.0
+    },
+    {
+      "id": "E10811-775",
+      "x": 3,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.998258
+    },
+    {
+      "id": "E10811-778",
+      "x": 3,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.999671
+    },
+    {
+      "id": "E10811-1",
+      "x": 4,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 3.733333,
+      "conf_exec": 0.999994
+    },
+    {
+      "id": "E10811-13",
+      "x": 4,
+      "changed": [
+        "J",
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.7,
+      "conf_exec": 0.999917
+    },
+    {
+      "id": "E10811-194",
+      "x": 4,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 2.9,
+      "conf_exec": 0.499968
+    },
+    {
+      "id": "E10811-512",
+      "x": 4,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.395759
+    },
+    {
+      "id": "E10811-768",
+      "x": 4,
+      "changed": [],
+      "hit": false,
+      "executed": true,
+      "alarm": false,
+      "J": 3.1,
+      "conf_exec": 1.0
+    },
+    {
+      "id": "E10811-775",
+      "x": 4,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": false,
+      "executed": false,
+      "alarm": true,
+      "J": null,
+      "conf_exec": 0.999999
+    },
+    {
+      "id": "E10811-778",
+      "x": 4,
+      "changed": [
+        "conf_exec"
+      ],
+      "hit": true,
+      "executed": true,
+      "alarm": false,
+      "J": 2.666667,
+      "conf_exec": 0.999052
+    }
+  ]
+}

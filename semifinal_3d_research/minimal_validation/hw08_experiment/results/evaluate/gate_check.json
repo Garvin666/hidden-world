@@ -1,0 +1,152 @@
+{
+  "created_note": "computed from frozen evaluation logs; thresholds were internal engineering choices",
+  "mechanism": {
+    "no_leakage_and_no_over_budget": true,
+    "identify_ge_20": true,
+    "question_ge_20": true,
+    "identify_across_ge_2_seeds": true,
+    "question_across_ge_2_seeds": true,
+    "counts": {
+      "目标一致": 187,
+      "跳过": 192,
+      "质疑": 352,
+      "辨识": 1578,
+      "折中": 88,
+      "无差异": 35,
+      "原本已失配": 256
+    },
+    "contested_total": 2072,
+    "action_diff_examples_vs_pure_d": 26,
+    "passed": true
+  },
+  "worth_continuing": {
+    "primary_vs_4_controls": {
+      "pure_d": {
+        "diff_pp": -0.15058779761904761,
+        "ci_low_pp": -0.6324404761904762,
+        "ci_high_pp": 0.3348214285714285,
+        "lower_gt_zero": false
+      },
+      "fixed_w_0": {
+        "diff_pp": -0.11293154761904761,
+        "ci_low_pp": -0.5580357142857142,
+        "ci_high_pp": 0.33482142857142855,
+        "lower_gt_zero": false
+      },
+      "strong_action": {
+        "diff_pp": 1.3720684523809523,
+        "ci_low_pp": 0.29761904761904767,
+        "ci_high_pp": 2.4553571428571423,
+        "lower_gt_zero": true
+      },
+      "shuffled_w": {
+        "diff_pp": 0.2985044642857142,
+        "ci_low_pp": -0.4092261904761904,
+        "ci_high_pp": 1.0325985863095373,
+        "lower_gt_zero": false
+      }
+    },
+    "primary_all_lower_gt_zero": false,
+    "in_library_vs_best_const": {
+      "diff_pp": -0.06450520833333331,
+      "one_sided_95_lower_pp": -0.1953125,
+      "two_sided_95": [
+        -0.1953125,
+        0.0
+      ],
+      "threshold_pp": -1.0,
+      "passed": true
+    },
+    "in_library_passed": true,
+    "alarm_rate_NWSF_each_le_5pct": {
+      "N": {
+        "n": 384,
+        "k": 12,
+        "rate": 0.03125,
+        "lo": 0.01796504457058316,
+        "hi": 0.05382062503098904
+      },
+      "W": {
+        "n": 384,
+        "k": 5,
+        "rate": 0.013020833333333334,
+        "lo": 0.005574200268114409,
+        "hi": 0.030114245373518957
+      },
+      "S": {
+        "n": 384,
+        "k": 4,
+        "rate": 0.010416666666666666,
+        "lo": 0.004058086643044981,
+        "hi": 0.02647361271859711
+      },
+      "F": {
+        "n": 384,
+        "k": 9,
+        "rate": 0.0234375,
+        "lo": 0.012378572462114823,
+        "hi": 0.04393685829948359
+      }
+    },
+    "alarm_rate_NWSF_passed": true,
+    "high_conf80_accepted_executed_on_BU": {
+      "adaptive": {
+        "B": {
+          "n": 384,
+          "k": 111,
+          "rate": 0.2890625,
+          "lo": 0.24598722043617005,
+          "hi": 0.3363163308845374
+        },
+        "U": {
+          "n": 384,
+          "k": 186,
+          "rate": 0.484375,
+          "lo": 0.4347926083634446,
+          "hi": 0.5342669139566077
+        }
+      },
+      "pure_d": {
+        "B": {
+          "n": 384,
+          "k": 109,
+          "rate": 0.2838541666666667,
+          "lo": 0.24107261517237377,
+          "hi": 0.3309174435883512
+        },
+        "U": {
+          "n": 384,
+          "k": 184,
+          "rate": 0.4791666666666667,
+          "lo": 0.42965458551131314,
+          "hi": 0.5290914442487568
+        }
+      },
+      "adaptive_total_k": 297,
+      "pure_d_total_k": 293,
+      "denominator": 768,
+      "adaptive_lt_pure_d": false
+    },
+    "coverage_loss_disclosure": {
+      "adaptive_7group_hit_pp": 62.12797619047619,
+      "pure_d_7group_hit_pp": 62.27678571428571,
+      "adaptive_pause_rate": 0.28162202380952384,
+      "pure_d_pause_rate": 0.2849702380952381,
+      "no_alarm_forced_7group_hit_pp": 78.23660714285714,
+      "extended_bma_7group_hit_pp": 72.35863095238095,
+      "extended_bma_B_hit_pp": 85.41666666666666
+    },
+    "side_by_side_strong_methods": {
+      "fixed_1_7group_hit_pp": 62.46279761904761,
+      "fixed_3_7group_hit_pp": 62.46279761904761,
+      "adaptive_7group_hit_pp": 62.12797619047619,
+      "extended_bma_note": "knows B translation in advance; not comparable as an unknown-mechanism method; on U (still out of its library) hit stays ~42-43%"
+    },
+    "passed": false
+  },
+  "overall": {
+    "mechanism_passed": true,
+    "worth_continuing_passed": false,
+    "research_hypothesis": "not supported (negative result retained)"
+  }
+}
