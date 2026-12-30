@@ -6,6 +6,8 @@
 
 | 路径 | 内容 |
 |---|---|
+| [contracts/INTERFACE_V1.md](contracts/INTERFACE_V1.md) · `contracts/` | **开发 2 / 开发 3 并行对接入口**：`latent-interface-v1.0` 零依赖插件契约、三端 Mock 桩与 9 项单测 |
+| [团队项目总览与分工.md](团队项目总览与分工.md) | 独立可分享版项目总览、满配档 `3` 开发 + `2` 路演分工手册与 `1/3` 晚硬闸门 |
 | [三维联动试验报告.md](三维联动试验报告.md) · `exp3d_01/` | 离线 3D 双轨联动副本（`index_3d.html`）、Blender 同步误差校验与双轨 60fps 视频（`twin_verify_60fps.mp4`） |
 | [三维机械臂工位与多因素压力报告.md](三维机械臂工位与多因素压力报告.md) · `world3d_02/robot_workstation_3d.html` | 5 关节机械臂推件工位、`Δt = 1/240 s` 六类实时环境扰动压力台与静态渲染图 |
 | [半决赛多因素基准与机械臂视频报告.md](半决赛多因素基准与机械臂视频报告.md) · `world3d_02/semifinal_bench/` | **R1**（种子 `20270107`，`1792` 局）预登记协议、基准脚本、结果 JSON 与 24fps 机械臂演示视频 |
