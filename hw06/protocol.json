@@ -1,0 +1,116 @@
+{
+  "protocol_version": "hw06-1",
+  "created": "2026-12-29",
+  "title": "HW-06 Out-of-Assumption Questioning via Shared Anchor Prediction",
+  "stage": "Synthetic 1D simulation only. Thresholds are internal engineering choices, not competition rules. Formal blind test runs once after calib freeze.",
+  "physics": {
+    "g": 9.81,
+    "m0": 1.0,
+    "mu0": 0.25,
+    "e0": 0.65,
+    "L0": 0.55,
+    "J0": 3.3,
+    "sigma": 0.045,
+    "read_time": 20.0,
+    "term_wall": 0.90,
+    "term_time": 1.40,
+    "tol": 0.085,
+    "steps": 80,
+    "warmup": 12
+  },
+  "actions": {
+    "n": 151,
+    "j0": 0.5,
+    "j1": 5.5
+  },
+  "probes": {
+    "names": ["retest", "light", "heavy", "move_low", "move_high", "calibrate", "free_anchor", "skip"],
+    "free_anchor": {
+      "type": "free_slide",
+      "wall": null,
+      "impulse_formula": "m0 * sqrt(2 * mu0 * g * L0)",
+      "impulse_nominal": 1.6424828766230715,
+      "nominal_stop": 0.55,
+      "cost": 0.015,
+      "note": "New continuous-impulse free-slide action shared equally by all compared methods. Grid impulse alternative is not claimed equal."
+    },
+    "costs": {
+      "collision_base": 0.01,
+      "move_per_m": 0.03,
+      "cal": 0.015,
+      "free_anchor": 0.015
+    }
+  },
+  "seeds": {
+    "dev": 87101,
+    "dev_oracle_pair": 87100,
+    "calib": 87102,
+    "formal": 87103,
+    "bootstrap": 87108
+  },
+  "counts": {
+    "dev_per_group": 32,
+    "dev_oracle_pair": 64,
+    "calib_per_group": 48,
+    "formal_per_group": 128,
+    "steps": 80,
+    "warmup": 12
+  },
+  "groups": ["normal", "wall_change", "camera_scale", "glitch", "ref_friction", "camera_shift"],
+  "known_groups": ["normal", "wall_change", "camera_scale", "glitch"],
+  "change_window": {
+    "tau_min": 20,
+    "tau_max": 44,
+    "pseudo_tau_for_no_change": true,
+    "eval_first_k": 5
+  },
+  "ranges": {
+    "delta_e": [0.05, 0.16],
+    "delta_grid": 12,
+    "ref_friction_mu": [0.30, 0.40],
+    "camera_shift_bias": [0.10, 0.30],
+    "expanded_mu_grid": [0.28, 0.42, 12],
+    "mu_hat_clip": [0.26, 0.55],
+    "y_free_min_valid": 0.10,
+    "verify_goals": [0.25, 0.76],
+    "verify_slider_m": [0.9, 1.2],
+    "verify_slider_mu": [0.21, 0.30]
+  },
+  "budgets": {
+    "main": 1,
+    "secondary_sensitivity": 2,
+    "note": "Primary test strictly caps each sequence at 1 extra probe (including calibrate or free_anchor). budget=2 is reported separately as secondary sensitivity only."
+  },
+  "methods": ["old_bma", "alarm_abstain", "fixed_probe", "pre_expanded_bma", "active_question_revise"],
+  "high_conf_def": {
+    "confidence_field": "act_score",
+    "description": "Planner predicted hit probability for the chosen terminal action immediately before hidden truth is revealed (only over executed, non-abstained steps).",
+    "threshold": 0.80
+  },
+  "calib_grid": {
+    "trig_z": [2.0, 2.5, 3.0, 3.5],
+    "trig_consec": [2, 3],
+    "c_ood": [1.8, 2.0, 2.2, 2.5, 2.8],
+    "c_ver": [2.5, 3.0, 3.5],
+    "t_fixed": [22, 28, 34, 40, 46]
+  },
+  "thresholds": {
+    "dev_oracle_recovery_min_pp": 0.05,
+    "questioning": {
+      "known_group_ood_fp_max": 0.05,
+      "ref_friction_ood_recall5_min": 0.70
+    },
+    "recovery": {
+      "min_delta_failure_reduction": 0.05,
+      "bootstrap_resamples": 5000,
+      "bootstrap_ci_lower_gt": 0.0,
+      "known_group_hit_drop_max": 0.01
+    },
+    "innovation_order": [
+      "1_questioning_gate",
+      "2_recovery_vs_old_bma",
+      "3a_vs_fixed_probe",
+      "3b_vs_pre_expanded_bma"
+    ]
+  }
+}

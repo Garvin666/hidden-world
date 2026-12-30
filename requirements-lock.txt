@@ -1,0 +1,6 @@
+# HIDDEN-WORLD v0.2.1 runtime lock (recorded at package build; no secrets)
+python==3.12.4
+numpy==2.5.2        # required for tools_v021/build.py
+playwright==1.61.0   # optional, only tools_v021/check_ui.py
+chromium==149.0.7827.55  # optional, bundled with the Playwright install
+os=Windows 11

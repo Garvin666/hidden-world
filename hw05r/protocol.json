@@ -1,0 +1,110 @@
+{
+  "protocol_version": "hw05r-1",
+  "created": "2026-12-29",
+  "source": {
+    "read_only_source_run": "results/hw05_02",
+    "reused_hw05": {
+      "main_detector": "bocpd_mix",
+      "detector_params": {"bocpd_mix": {"theta": 0.3}},
+      "lam_star": 0.0,
+      "shallow": {"c": 0.1, "low": "calibrate", "high_low": "move_low", "high_high": "move_low"},
+      "lowconf_threshold": 0.7,
+      "probe_method_common": "multi_task",
+      "budget_main": 8,
+      "note": "bocpd_mix 与 multi_task 在 HW-05 正式集上逐条恒等；本协议固定同一检测器与同一试探策略，不再按归因 F1 选控制惩罚。"
+    }
+  },
+  "seeds": {
+    "dev": 86101,
+    "tune": 86102,
+    "formal": 86103,
+    "stress": 86104,
+    "bootstrap": 86108
+  },
+  "counts": {
+    "dev": 24,
+    "tune": 64,
+    "formal_per_group": 64,
+    "formal_total": 256,
+    "stress_per_mechanism": 64,
+    "stress_total": 256,
+    "steps": 80,
+    "warmup": 12
+  },
+  "task_generator": {
+    "groups": ["stable", "glitch", "physics_recover", "camera_recover"],
+    "stress_mechanisms": ["unknown_friction", "smooth_wall", "camera_bias", "natural_glitch"],
+    "change_windows": {"tau1": [20, 26], "tau2": [46, 52], "duration": [10, 15]},
+    "change_windows_nonoverlap": true,
+    "min_delta_separation_recover": 0.04,
+    "baseline": {
+      "stable": {"N": 0.4, "W": 0.3, "S": 0.3},
+      "glitch": {"N": 0.5, "W": 0.5},
+      "physics_recover": {"N": 0.5, "W": 0.5},
+      "camera_recover": {"N": 0.5, "S": 0.5}
+    },
+    "episode": {
+      "physics_recover": {"N": "W", "W": "W2"},
+      "camera_recover": {"N": "S", "S": "S1"}
+    },
+    "recovery_to": "initial_baseline_state (may be non-default W or S)",
+    "camera_marker": "goal_cam = a_true(state) + s_true(state) * goal_phys; policy estimates goal_phys from its action model; independent scorer checks the physical goal under the true state",
+    "negative_control": "true_goal: the physical goal is revealed directly instead of the camera-coordinate marker",
+    "events_hidden_from_policy": true,
+    "regular_reading_cost": "unchanged from hw05; probe costs B.probe_cost(probe, L0) with collision 0.01, move 0.03, cal 0.015",
+    "budget": 8
+  },
+  "policy": {
+    "methods": ["gated", "two_step", "fixed_conf", "no_conservative", "no_rollback", "never_commit", "targeted_rb", "mix_rb", "bma", "true_goal"],
+    "default_params": {
+      "H": 4,
+      "write_cost": 0.5,
+      "rollback_margin": 0.002,
+      "rollback_min_obs": 3,
+      "rollback_window": 6,
+      "fixed_conf_threshold": 0.7,
+      "fixed_conf_margin": 0.005,
+      "two_step_required": 2,
+      "sens_hazard": [0.5, 1.0, 2.0],
+      "sens_temp": [0.75, 1.0, 1.25],
+      "sens_cal_a": [-0.02, 0.0, 0.02],
+      "sens_cal_s": [-0.03, 0.0, 0.03]
+    },
+    "tune_grid": {
+      "write_cost": [0.05, 0.2, 0.5, 1.0, 2.0],
+      "rollback_margin": [0.001, 0.002, 0.004, 0.008],
+      "fixed_conf_threshold": [0.6, 0.7, 0.8]
+    },
+    "temporary_action_rule": "probe != skip OR detector alarm OR detector suspicion OR |y - committed_model_prediction| > 2*sigma; BMA uses the mixed posterior every step; targeted_rb/mix_rb act on the committed repaired model every step; never_commit shares the candidate temporary-action rule but never writes.",
+    "write_gate": "separate physics and camera candidates; evidence condition p_out < 0.3 and (alarm or probe_signal); expected future 4-step loss difference under the public development distribution; conservative lower bound over hazard multiplier {0.5,1,2}, posterior temperature {0.75,1,1.25}, camera calibration perturbations da {-0.02,0,0.02}, ds {-0.03,0,0.03}; subtract positive harm of changing the unchanged component under non-target causes; commit if net conservative benefit > write_cost.",
+    "rollback_rule": "each active version seals its regular prediction before the reading; accumulate squared-error loss over a 6-step window; if current version has at least 3 observations and its mean loss exceeds the best older active version by rollback_margin, roll back to that older version and record the public pairs as evidence."
+  },
+  "primary_metric": {
+    "name": "mean true task failure rate over the first 5 steps after each change onset and recovery in physics_recover and camera_recover",
+    "events_per_sequence": 4,
+    "window_steps": 5,
+    "sequence_aggregation": "mean failure over the 20 event-window steps within each sequence",
+    "group_aggregation": "equal weight between physics_recover and camera_recover",
+    "also_report": "all 68 post-warmup steps hit/failure for every method (old metric and anti-cherry-picking check)"
+  },
+  "formal_thresholds": {
+    "min_delta_failure_reduction": 0.02,
+    "bootstrap_resamples": 5000,
+    "bootstrap_ci_lower_gt": 0.0,
+    "stable_group_hit_drop_limit": 0.01,
+    "stable_false_write_per100_limit": 2.0,
+    "budget_must_not_increase": true,
+    "budget_main": 8
+  },
+  "selection_rules": {
+    "dev_dedup": "deduplicate dev and tune signatures before any tuning; fail if duplicates exist",
+    "dev_room_check": "require strongest fair control primary failure > 0.02 on dev (non-ceiling); record whether candidate improves",
+    "candidate_selection": "feasible = stable_group_hit >= 0.98 and stable_false_write_per100 <= 2.0 and probe_count <= 8; maximise primary_hit (minimise primary_failure); tie-break higher overall 68-step hit, fewer writes_per_seq, smaller rollback_margin, then smaller write_cost",
+    "simple_method_rule": "if two_step primary_hit >= gated primary_hit - 0.005 and feasible, keep two_step as final candidate method",
+    "strongest_control_rule": "among fair controls excluding final candidate and true_goal, feasible ones, maximise primary_hit; tie-break fewer writes_per_seq; then priority bma > never_commit > targeted_rb > mix_rb > fixed_conf > no_conservative > no_rollback",
+    "identity_check": "compare per-step actions and write decisions of final candidate with every control on tune; record identical_to list; if identical to a baseline, terminate incremental claim",
+    "overly_conservative_stop": "stop before formal if best candidate writes_per_seq < 0.2 or primary_failure > strongest control primary_failure + 0.02 or physics/camera correction delay mean > 8 steps",
+    "freeze": "write frozen.json once with protocol sha256, hw05r code digests, hw05 read-only digests, seeds, counts, methods, costs, selected params, selection basis, tune metrics and file digests; refuse overwrite",
+    "formal": "require frozen.json, unchanged protocol and hw05r code digests; refuse if formal outputs exist; compare final candidate with frozen strongest fair control on primary metric with stratified whole-sequence paired bootstrap 5000 resamples"
+  }
+}

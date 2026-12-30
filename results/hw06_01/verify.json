@@ -1,0 +1,32 @@
+{
+  "run_rel": "results/hw06_01",
+  "passed": true,
+  "checks": {
+    "protocol_sha_matches_frozen": true,
+    "hw06_code_matches_frozen": true,
+    "protected_matches_frozen": true,
+    "protected_matches_env": true,
+    "metrics_frozen_sha_matches": true,
+    "calib_sha_matches_frozen": true,
+    "dev_sha_matches_frozen": true,
+    "actions_row_count_exact": true,
+    "budget_violations_zero": true,
+    "abstain_violations_zero": true,
+    "high_conf_violations_zero": true,
+    "recomputed_metrics_match": true,
+    "bootstrap_recompute_exact": true,
+    "replay_matches_actions": true,
+    "selftest_passed": true
+  },
+  "max_metric_diff": 0.0,
+  "max_probe_diff": 0.0,
+  "max_boot_diff": 0.0,
+  "budget_violations": 0,
+  "seq_probe_violations": 0,
+  "abstain_violations": 0,
+  "replay_mismatch": 0,
+  "selftest_run": 8,
+  "selftest_failures": 0,
+  "selftest_errors": 0,
+  "actions_row_count": 261120
+}

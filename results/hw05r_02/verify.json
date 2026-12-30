@@ -1,0 +1,396 @@
+{
+  "protocol_version": "hw05r-1",
+  "run": "results/hw05r_02",
+  "verified_at_utc": "2026-12-29T04:37:15Z",
+  "elapsed_sec": 10.297,
+  "command": "python -B -X utf8 -m hw05r.verify --run results/hw05r_02",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "2.5.2",
+  "overall_passed": true,
+  "error": null,
+  "checks_total": 31,
+  "checks_passed": 31,
+  "checks": {
+    "stage01_02_readiness": {
+      "ok": true,
+      "detail": "audit blocked=False acceptance=True"
+    },
+    "source_hw05_readonly": {
+      "ok": true,
+      "detail": "hw05 code digests equal env snapshot"
+    },
+    "source_hw05_02_readonly": {
+      "ok": true,
+      "detail": "files=4 bad=[]"
+    },
+    "required_outputs_present": {
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    "env_run_matches": {
+      "ok": true,
+      "detail": "run_rel=results/hw05r_02"
+    },
+    "env_numpy_matches": {
+      "ok": true,
+      "detail": "env=2.5.2 current=2.5.2"
+    },
+    "frozen_protocol_sha": {
+      "ok": true,
+      "detail": "protocol_sha256=e5078972bfe6d62a"
+    },
+    "frozen_hw05r_code_digests": {
+      "ok": true,
+      "detail": "files=10 diff=[]"
+    },
+    "frozen_hw05_code_digests": {
+      "ok": true,
+      "detail": "files=15 diff=[]"
+    },
+    "frozen_dev_report_digest": {
+      "ok": true,
+      "detail": "dev_report.json"
+    },
+    "frozen_tune_report_digest": {
+      "ok": true,
+      "detail": "tune_report.json"
+    },
+    "frozen_protocol_file_digest": {
+      "ok": true,
+      "detail": "protocol.json"
+    },
+    "frozen_seeds_counts_match_protocol": {
+      "ok": true,
+      "detail": "seeds/counts identical to protocol"
+    },
+    "frozen_methods_match_protocol": {
+      "ok": true,
+      "detail": "methods=10"
+    },
+    "frozen_candidate_and_control": {
+      "ok": true,
+      "detail": "candidate=two_step control=bma"
+    },
+    "frozen_selected_params": {
+      "ok": true,
+      "detail": "write_cost=2.0 rollback_margin=0.004 fixed_conf=0.8"
+    },
+    "metrics_identity_links": {
+      "ok": true,
+      "detail": "candidate=two_step control=bma"
+    },
+    "method_matrix_complete": {
+      "ok": true,
+      "detail": "methods=['bma', 'fixed_conf', 'gated', 'mix_rb', 'never_commit', 'no_conservative', 'no_rollback', 'targeted_rb', 'true_goal', 'two_step']"
+    },
+    "formal_dedup_and_composition": {
+      "ok": true,
+      "detail": "unique=344 total=344"
+    },
+    "actions_methods_and_counts": {
+      "ok": true,
+      "detail": "methods=['bma', 'two_step'] counts={'two_step': 20480, 'bma': 20480}"
+    },
+    "actions_rows_invariants": {
+      "ok": true,
+      "detail": "violations=0 first=[]"
+    },
+    "counterfactual_structure": {
+      "ok": true,
+      "detail": "rows=20480 violations=0 first=[]"
+    },
+    "independent_true_scoring": {
+      "ok": true,
+      "detail": "checked=122880 mismatches=0 first=[]"
+    },
+    "metrics_recomputed_from_actions": {
+      "ok": true,
+      "detail": "mismatches=0 first=[]"
+    },
+    "primary_and_formal_checks_recomputed": {
+      "ok": true,
+      "detail": "diff=-0.000391 ci=[-0.001172, 0.000000] passed=False checks={'delta_ge_min': False, 'ci_lower_gt_zero': False, 'stable_hit_drop_le_limit': True, 'stable_false_write_le_limit': True, 'budget_not_increased': True, 'cost_not_increased': True}"
+    },
+    "version_chains_consistent": {
+      "ok": true,
+      "detail": "events=886 violations=0 first=[]"
+    },
+    "counterfactual_keep_matches_committed_action": {
+      "ok": true,
+      "detail": "mismatches=0 summary={'keep': 0.9548, 'physics': 0.6377, 'camera': 0.7586, 'mix': 0.9686, 'actual_candidate': 0.9686}"
+    },
+    "negative_control_true_goal": {
+      "ok": true,
+      "detail": "true_goal primary_failure=0.077734375"
+    },
+    "stress_groups_consistent": {
+      "ok": true,
+      "detail": "mechanisms=4 violations=[]"
+    },
+    "replay_cases_and_html": {
+      "ok": true,
+      "detail": "violations=0 html_ok=True html_bytes=64287"
+    },
+    "selection_records_consistent": {
+      "ok": true,
+      "detail": "dev_room=True tune_ties=True tune_identical=[]"
+    }
+  },
+  "selftest": {
+    "n_tests": 12,
+    "passed": 12,
+    "ok": true,
+    "results": [
+      {
+        "name": "protocol_consistency",
+        "ok": true,
+        "sec": 0.001,
+        "detail": "protocol hw05r-1 consistent; counts 24/64/256/256; methods=10"
+      },
+      {
+        "name": "generator_properties",
+        "ok": true,
+        "sec": 0.241,
+        "detail": "dev/tune 88 unique signatures; windows non-overlap; recovery to baseline; stress substreams ok"
+      },
+      {
+        "name": "future_shuffle_invariance",
+        "ok": true,
+        "sec": 1.476,
+        "detail": "shuffling readings after t=45 left 184 historical rows identical (detector/filter/policy)"
+      },
+      {
+        "name": "outlier_single_point_robustness",
+        "ok": true,
+        "sec": 0.321,
+        "detail": "single outlier (+/-8..12 sigma at 4 steps) isolated to temp action; 0 writes/rollbacks; model stays default"
+      },
+      {
+        "name": "rollback_evidence_and_window_stats",
+        "ok": true,
+        "sec": 3.589,
+        "detail": "dev rollbacks=18; all evidence windows >=3 public pairs, diff>margin, loss=(pred-y)^2; pairs checked=211"
+      },
+      {
+        "name": "mixed_update_harm_accounting",
+        "ok": true,
+        "sec": 0.002,
+        "detail": "harm_unchanged matches manual formula for physics/camera/joint; conservative<=point; temper/propagate normalized"
+      },
+      {
+        "name": "same_public_history_same_decision",
+        "ok": true,
+        "sec": 0.283,
+        "detail": "identical public history -> identical decisions (hidden-cause hit diffs=59); goal_cam shift changes 80 actions but 0 submission decisions; hidden goal shift changes 2 hits, 0 decisions"
+      },
+      {
+        "name": "summarize_metric_windows",
+        "ok": true,
+        "sec": 0.0,
+        "detail": "primary windows 20 steps/seq; primary_hit 0.25; post-recovery 0.125; equal-weight group mean 0.3 (not 0.3333)"
+      },
+      {
+        "name": "stratified_bootstrap",
+        "ok": true,
+        "sec": 0.04,
+        "detail": "paired stratified bootstrap: hand case diff=0.5 CI=[0.5,0.5]; deterministic; stable ignored; noisy CI ordered"
+      },
+      {
+        "name": "policy_methods_smoke",
+        "ok": true,
+        "sec": 0.993,
+        "detail": "10 methods x 2 sequences: scoring matches independent true_ok; budget<=8; write/rollback constraints hold"
+      },
+      {
+        "name": "json_and_replay_helpers",
+        "ok": true,
+        "sec": 0.342,
+        "detail": "rows/versions/cf/replay json-serialisable; cf hits match true_ok; html builder ok (61599 chars)"
+      },
+      {
+        "name": "readonly_integrity",
+        "ok": true,
+        "sec": 0.026,
+        "detail": "hw05/ and results/hw05_02/ hashes match env snapshot; frozen code/protocol digests match (results/hw05r_02)"
+      }
+    ]
+  },
+  "recomputed": {
+    "primary": {
+      "candidate": "two_step",
+      "control": "bma",
+      "candidate_primary_failure": 0.08671875000000001,
+      "control_primary_failure": 0.08632812500000002,
+      "diff_failure_reduction": -0.0003906249999999995,
+      "ci95": [
+        -0.0011718749999999984,
+        0.0
+      ],
+      "group_diffs": {
+        "physics_recover": 0.0,
+        "camera_recover": -0.000781249999999999
+      },
+      "checks": {
+        "delta_ge_min": false,
+        "ci_lower_gt_zero": false,
+        "stable_hit_drop_le_limit": true,
+        "stable_false_write_le_limit": true,
+        "budget_not_increased": true,
+        "cost_not_increased": true
+      },
+      "passed": false,
+      "stable_hit_drop": 0.0,
+      "candidate_stable_false_write_per100": 0.0,
+      "candidate_probe_count_mean": 5.1640625,
+      "control_probe_count_mean": 5.1640625,
+      "candidate_cost_mean": 0.0745700165719697,
+      "control_cost_mean": 0.0745700165719697,
+      "candidate_hit_68": 0.9685776654411764,
+      "control_hit_68": 0.9685776654411764,
+      "candidate_writes_per_seq": 0.921875,
+      "candidate_rollbacks_per_seq": 0.5390625
+    },
+    "counterfactual_summary": {
+      "keep": 0.9548483455882353,
+      "physics": 0.6376953125,
+      "camera": 0.7585592830882353,
+      "mix": 0.9685776654411765,
+      "actual_candidate": 0.9685776654411765
+    },
+    "stress": {
+      "candidate_pooled_primary_failure": 0.26328125,
+      "control_pooled_primary_failure": 0.262890625,
+      "candidate_by_mechanism": {
+        "unknown_friction": 0.46875,
+        "smooth_wall": 0.07187500000000002,
+        "camera_bias": 0.3984375,
+        "natural_glitch": 0.11406250000000001
+      },
+      "control_by_mechanism": {
+        "unknown_friction": 0.46875,
+        "smooth_wall": 0.07187500000000002,
+        "camera_bias": 0.396875,
+        "natural_glitch": 0.11406250000000001
+      }
+    },
+    "replay_cases": {
+      "fixed_correct": {
+        "seq": 192,
+        "group": "camera_recover",
+        "baseline": "N"
+      },
+      "wrong_write": {
+        "seq": 74,
+        "group": "glitch",
+        "baseline": "W"
+      },
+      "deferred": {
+        "seq": 192,
+        "group": "camera_recover",
+        "baseline": "N"
+      },
+      "recovered": {
+        "seq": 192,
+        "group": "camera_recover",
+        "baseline": "N"
+      }
+    },
+    "selection": {
+      "dev_room_check": true,
+      "dev_strongest_control": "bma",
+      "tune_candidate": "two_step",
+      "tune_strongest_control": "bma",
+      "tune_ties_strongest_control": true,
+      "tune_identical_actions_to": [],
+      "tune_incremental_claim_terminated": false,
+      "tune_overly_conservative_stop": false
+    },
+    "counts": {
+      "formal_sequences": 256,
+      "actions_rows": 40960,
+      "versions_rows": 886,
+      "counterfactual_rows": 20480,
+      "scored_hits_checked": 122880
+    }
+  },
+  "files_checked": {
+    "ablation.json": {
+      "sha256": "7ce7863992ee4c3fcc69fe23e5f5946a899b6b8f458be886f8dc3d60dd760486",
+      "bytes": 983925
+    },
+    "actions.jsonl": {
+      "sha256": "5f0c23dd2360eb40d3eafa3cbf0d04f3d9d8fd314af0648d210b8b50b707032c",
+      "bytes": 51530439
+    },
+    "audit.json": {
+      "sha256": "703e0bb830149dbd445e615ac2e4c562a71adf7851a64dd3ecf0f8915bed5416",
+      "bytes": 373870
+    },
+    "counterfactual.jsonl": {
+      "sha256": "ed8a19f432738fc6de46bd9eb4342bfd92bee00521a2d0d23074e21c6b2b73a2",
+      "bytes": 10198026
+    },
+    "dev_report.json": {
+      "sha256": "c4e3d43ea176098e255d6d0d58373e6a924d6206c6b44a8ac07c9749d4a8e9a5",
+      "bytes": 48957
+    },
+    "env.json": {
+      "sha256": "41cbe3782e5dd4e7c40dc44ab2c2007e42587d49c2e94fa4707d0a185b4fae19",
+      "bytes": 3113
+    },
+    "errors.md": {
+      "sha256": "efad3a0c604a2cbae4bbc865625c00e2d5104747c83999383f173a568ca7f626",
+      "bytes": 6576
+    },
+    "events.csv": {
+      "sha256": "f9d7a51f5420a374cbdc35bb5f06843d1643b39369fbc47d237e8e7b3d553ee6",
+      "bytes": 1589712
+    },
+    "frozen.json": {
+      "sha256": "37cbbac0029cea0e16e90b73aef6bfe6f1d19fb9467aabc9042729bfad33bab1",
+      "bytes": 7980
+    },
+    "metrics.json": {
+      "sha256": "a66eaa4bc1959a2d0edf0db5bb42eeb319efa1a520d7b80c0e44f77c172e34b3",
+      "bytes": 248823
+    },
+    "opportunities.csv": {
+      "sha256": "578e20abb7185e4e0a8e5103d459c22cb2e6dff6c2958d4b3aeada780061d647",
+      "bytes": 4045515
+    },
+    "per_event.csv": {
+      "sha256": "1236fc9d3a5eaf43bd3673de2e7d75f35d4843cad6025e3be6118595079eb7b0",
+      "bytes": 31978
+    },
+    "replay.html": {
+      "sha256": "e8bbabf43ce0a2366856913f9c0a5140d35ad1afa0fc5c33a9fc935325ff04ae",
+      "bytes": 64573
+    },
+    "replay.json": {
+      "sha256": "6e4f232ab8ca91a94845061657c3e871ac3d656095dfca744285bf6cf950986a",
+      "bytes": 823674
+    },
+    "test_log.txt": {
+      "sha256": "b672bc367cb2d19c5c63bc6818a75dcdc9490dda9d73636a15b139e38f9c76ce",
+      "bytes": 2248
+    },
+    "tune_report.json": {
+      "sha256": "24241a08b69dd59f88338755728daac65df444b3832fbb4d3a3956214e675a11",
+      "bytes": 107724
+    },
+    "versions.jsonl": {
+      "sha256": "8e5a04034d8955a62c9e74c781bfdf9d3cebc784d0168b79cbef324cfd5e0951",
+      "bytes": 519206
+    }
+  },
+  "outputs_written": [
+    "verify.json",
+    "test_log.txt",
+    "SHA256SUMS.txt"
+  ],
+  "notes": [
+    "verify.py only reads hw05/, results/hw05_02/ and earlier HW-05R outputs.",
+    "It writes only test_log.txt, verify.json and SHA256SUMS.txt in exclusive mode.",
+    "Primary metric recomputed from raw per-step actions rows and independent true-state scoring."
+  ]
+}

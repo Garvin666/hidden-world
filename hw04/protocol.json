@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "pilot": [
+    64101,
+    256
+  ],
+  "bank": 64102,
+  "calibration": [
+    64103,
+    512
+  ],
+  "formal": [
+    64104,
+    1024
+  ],
+  "stress": [
+    64105,
+    256
+  ],
+  "bootstrap": [
+    64106,
+    5000
+  ],
+  "m": [
+    0.85,
+    1.45
+  ],
+  "mu": [
+    0.19,
+    0.34
+  ],
+  "goal": [
+    0.25,
+    0.76
+  ],
+  "walls": [
+    0.4,
+    0.55,
+    0.7
+  ],
+  "impulses": [
+    2.6,
+    3.3,
+    4.8
+  ],
+  "sigma": [
+    0.025,
+    0.045
+  ],
+  "curve": [
+    [
+      4.25,
+      0.3
+    ],
+    [
+      2.2,
+      0.2
+    ]
+  ],
+  "plateaus": [
+    0.65,
+    0.45
+  ],
+  "time": 1.4,
+  "wall": 0.9,
+  "tol": 0.085,
+  "pilot_min_gap": 0.03,
+  "cv": "4 folds, d cuts at .25 .35 .45 .55 .65, fixed vs matched-bin mean U1; positive mean required",
+  "primary": "paired hit rate, exact one probe, task value minus best calibration baseline (fixed, random, conditional, separation, info), same analytic decoder",
+  "gate": "delta >= .05, lower 95% > 0, mean probe impulse <= baseline",
+  "skip": "probe if estimated improvement > 0.05. Compare with forced value. Noninferiority if CI lower > -.02, and fewer probes.",
+  "stress_groups": [
+    "unknown",
+    "smooth",
+    "constant",
+    "independent",
+    "wide"
+  ],
+  "stage": "pilot screens signal, no training or formal before audit and gate; old HW-02 weights excluded. Synthetic only, no censoring in primary."
+}

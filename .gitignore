@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv*/
+.env*
+scratch/
+private/
+*.log
+*.key
+*.blend1
+*.lock.tmp

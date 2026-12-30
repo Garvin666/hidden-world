@@ -1,0 +1,125 @@
+{
+  "protocol_version": "hw06-1",
+  "protocol_sha256": "2a014c6f283919a8463222038f8cbeee55777366b43fa024515201ca03215049",
+  "hw06_code_sha256": {
+    "__init__.py": "7f4503036ffff850abf75d6bfcc249463b28b831597f74d0b8d6adf6f0142fdc",
+    "audit_prev.py": "7338aab7dab2b7a01e3fb7c95374d7d0bdbaf776ab72957762ed49aebf059b12",
+    "common.py": "502a9b6f4851d501afec0ed760525a9201ecbfb28bf0a4d9cdd30984ff76b193",
+    "dev_study.py": "1aaf0989baa7632359247cdfe7726fee79631bdd5d55afd1da3c9642c8c92a8f",
+    "evaluate.py": "5d53c81ee88eb30eb0dc8154130e091b76c873537cfa5719f451f7df199cd924",
+    "physics.py": "866f4b45ee1574d5351b3d2436b5a2deefb4672abe77df0da1f43b3df5351b79",
+    "policy.py": "9fa560e75572e02458eed441c6b50460c2b0a8911c3f89ba954b468ff28705c6",
+    "protocol.json": "2a014c6f283919a8463222038f8cbeee55777366b43fa024515201ca03215049",
+    "selftest.py": "ba540b55e00cb49b5f4c2d1c91b5b575a6e70fe1cd6ef96addd950296b81852d",
+    "tasks.py": "ca8708dbe58b426ec7e0f587ce39eade4d86de071e4f14bd39104f8306642d50",
+    "verify.py": "c2a712ea4c972f0e6c15c324b898d4eec823d8c6ec67fb920c0429a87112fcd6"
+  },
+  "protected_sha256": {
+    "hw05": {
+      "__init__.py": "714cb9eff37dfcf8a117716882fb7a306cf132417be7835c5f32df5ad7de6dc4",
+      "audit.py": "2559f35fd6151dc47a1c6fa46f8ed9f74bc7258a29fa72d7a8ac017a5eb43aa0",
+      "belief.py": "1b156e3f62ed30a2d52aec04c4440c5a8a9deb0f374fcf67c6cff0345b699d43",
+      "config.py": "02867f71f74a3b37ff2d88f45c44ab3f74047358d30438de2912995ceacfc7b5",
+      "design.py": "cba01e83878d1b6248cecfcde8815841fb3410a2d27f91588cc99a7d0472d3a4",
+      "detect.py": "66d881d6e0015996e803249da9640227fc27961c2a029a760b7c206f6cb8b7f7",
+      "evaluate.py": "0689e951d238665a2e968073a465d82f8e2e1cd82a316b48ae6cf08c974ba062",
+      "jsonio.py": "ce469126b7d6223682ffbc46b885b787af65236c4e3aebf41739463ecbb9f0cb",
+      "kinematics.py": "8f96426390ad195fd38853eff0d6d354d736fd7925bd85aa734c06b57a62dc99",
+      "protocol.json": "d66ecbc45b79981ba110de34869e917c68426bebe500d560ef7a6c6f7f2fc0a0",
+      "repair.py": "a735de2949afb194789346e01fd1616f2ea01c1d09e7b74bf5355a3a1f56d046",
+      "stream.py": "6ffbea2b96a2d02248dfb307a51a4931a103bb5323bc04fe4da5a8f3662ed48a",
+      "test_hw05.py": "e9bded13f3977ae3c7d3238c3bd4e8de030c612ed21499317d406be916a080ec",
+      "verify.py": "4857df05b402c586ee9969dcceebe42a673705b381b431f3a591ca028e3306b2",
+      "world.py": "2c379dfa510445902e09a1e4cf6b17033163019c3ef775396bd48f03eb70a1e9"
+    },
+    "hw05r": {
+      "__init__.py": "badea59c2ab1c8502ebae3763aa6b2cfa445fd1aabc85e2da8956786dc655eda",
+      "audit.py": "ee6a3a9a9b685023fddf87a7f8a7b9d2466be5edc9855208d59b3318dba87163",
+      "common.py": "15ab62b62104b61868537ef7cf84264ceefd621439b86cf171aef799b943f468",
+      "evaluate.py": "5042d95081a521cb308d84082ab215790fb32151e37fc729a3307119cb2eafd2",
+      "factorial.py": "1da2248f21c58805660ea308ac48d7fa2d813bad244293a45509a7d96fb365a8",
+      "policy.py": "36eef1fd48f8ebb654ba21c2c85ed1512fb59705dcd45392a3c3a90df5dcf6e4",
+      "protocol.json": "e5078972bfe6d62ab43ed748048fd56b870b98408f4bffced2f69a54adf00b10",
+      "selftest.py": "dd486aa026338da94316610fe2b1ea9646f49cef45f9c980d63fba6aec6a3452",
+      "tasks.py": "fad833665bb9f45d5c7428266a06dde39295a91d310b30247123c42ad8f7b8d9",
+      "verify.py": "b0083e89b5759847e0114891d4a59bcfcc9e5fb68c446822d071e0989ff154a8"
+    },
+    "hw04_world": "5930eade69993fca966eb144f414ad8248c5aa6d6ddd404982ada970f1b8c48e",
+    "hw05r_02_metrics": "a66eaa4bc1959a2d0edf0db5bb42eeb319efa1a520d7b80c0e44f77c172e34b3",
+    "hw05r_02_sums": "939cce82fad77e315d142793ff8a93ac3d2a5444306f6f2b69751c368d8a994f",
+    "v01_html": "63a7eb78f5dc4f65cdc3d0657da984205ea78759eddc9ff91f843a0f6be48077",
+    "v01_zip": "2db5a499b371794d15cc2e0aaa00ad0c92370f587668156ae56c31429fc73cf5",
+    "readme": "d2c1df5d7b090ff5be96f7a5dcb338468f3c6fa7a5acda00d629852d293dcee5",
+    "memory": "fbdd228ca7ef8315c49cbe11e3cf1b26571884e9fb1ac52cd857157262dd732c",
+    "agents": "9391452aa84a4d734b630268b6234c7091f598f914be1a87ad4a10bdc5b61f46",
+    "claude": "9391452aa84a4d734b630268b6234c7091f598f914be1a87ad4a10bdc5b61f46"
+  },
+  "seeds": {
+    "dev": 87101,
+    "dev_oracle_pair": 87100,
+    "calib": 87102,
+    "formal": 87103,
+    "bootstrap": 87108
+  },
+  "counts": {
+    "dev_per_group": 32,
+    "dev_oracle_pair": 64,
+    "calib_per_group": 48,
+    "formal_per_group": 128,
+    "steps": 80,
+    "warmup": 12
+  },
+  "methods": [
+    "old_bma",
+    "alarm_abstain",
+    "fixed_probe",
+    "pre_expanded_bma",
+    "active_question_revise"
+  ],
+  "budgets": {
+    "main": 1,
+    "secondary_sensitivity": 2,
+    "note": "Primary test strictly caps each sequence at 1 extra probe (including calibrate or free_anchor). budget=2 is reported separately as secondary sensitivity only."
+  },
+  "selected_params": {
+    "trig_z": 2.5,
+    "trig_consec": 2,
+    "c_ood": 2.2,
+    "c_ver": 2.5,
+    "t_fixed": 22,
+    "budget": 1,
+    "allow_second_cal": false,
+    "mu_hat_clip": [
+      0.26,
+      0.55
+    ],
+    "high_conf_threshold": 0.8
+  },
+  "high_conf_def": {
+    "confidence_field": "act_score",
+    "description": "Planner predicted hit probability for the chosen terminal action immediately before hidden truth is revealed (only over executed, non-abstained steps).",
+    "threshold": 0.8
+  },
+  "thresholds": {
+    "dev_oracle_recovery_min_pp": 0.05,
+    "questioning": {
+      "known_group_ood_fp_max": 0.05,
+      "ref_friction_ood_recall5_min": 0.7
+    },
+    "recovery": {
+      "min_delta_failure_reduction": 0.05,
+      "bootstrap_resamples": 5000,
+      "bootstrap_ci_lower_gt": 0.0,
+      "known_group_hit_drop_max": 0.01
+    },
+    "innovation_order": [
+      "1_questioning_gate",
+      "2_recovery_vs_old_bma",
+      "3a_vs_fixed_probe",
+      "3b_vs_pre_expanded_bma"
+    ]
+  },
+  "calib_json_sha256": "8280b754efc3978ceef7e0a1d2e4924fad72d8aaa4b371b79c1b37b52c6d0541",
+  "dev_json_sha256": "6b392436c12eb8fb87feeed2b84c85f07e92084b5e83424ff07e1147afa66220",
+  "selection_basis": "Stage 1: grid search (trig_z, trig_consec, c_ood) subject to max known-group OOD FP <= 5% on calib, maximizing ref_friction OOD recall in first 5 steps. Stage 2: choose c_ver minimizing camera_shift false friction attribution then ref_friction fail_win5. Stage 3: choose t_fixed for fixed_probe minimizing ref_friction fail_win5 under same c_ood and c_ver."
+}

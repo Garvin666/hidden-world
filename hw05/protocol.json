@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "title": "HW-05 认知失效诊断与主动修正",
+  "seeds": {
+    "controlled": {"dev": 85101, "tune": 85102, "formal": 85103},
+    "online": {"dev": 85104, "tune": 85105, "formal": 85106},
+    "stress": 85107,
+    "bootstrap": 85108,
+    "virtual": [85101, 7]
+  },
+  "counts": {
+    "controlled": {"dev": 64, "tune": 256, "formal": 512},
+    "online": {"dev": 16, "tune": 48, "formal": 128},
+    "stress": 32,
+    "virtual_tasks": 32
+  },
+  "physics": {
+    "g": 9.81,
+    "m0": 1.0,
+    "mu0": 0.25,
+    "e0": 0.65,
+    "e1": 0.55,
+    "L0": 0.55,
+    "J0": 3.3,
+    "light": 2.6,
+    "heavy": 4.8,
+    "move_low": 0.20,
+    "move_high": 0.80,
+    "sigma": 0.045,
+    "read_time": 20.0,
+    "term_wall": 0.90,
+    "term_time": 1.40,
+    "tol": 0.085
+  },
+  "actions": {"n": 151, "j0": 0.5, "j1": 5.5},
+  "controlled": {
+    "m": [0.9, 1.2],
+    "mu": [0.21, 0.30],
+    "e0": [0.60, 0.75],
+    "delta": [0.05, 0.16],
+    "delta_grid": 23,
+    "L0_choices": [0.45, 0.55, 0.65],
+    "causes": ["W", "S", "O"]
+  },
+  "online": {
+    "steps": 80,
+    "warmup": 12,
+    "groups": ["stable", "glitch", "change", "recover"],
+    "change_start": [20, 44],
+    "recover_duration": [12, 24],
+    "glitch_steps": [15, 74],
+    "glitch_min_gap": 8,
+    "n_glitch": 3,
+    "delta_grid": 12,
+    "hazard": 0.01,
+    "revert": 0.01
+  },
+  "detect": {
+    "h_mix": [0.002, 0.01, 0.04, 0.12],
+    "eps": 0.02,
+    "kappa": 5.0,
+    "tau_sigma": 2.0,
+    "alarm_window": 3,
+    "far_limit": 0.02,
+    "recall_target": 0.80,
+    "suspicion_z": 2.0,
+    "write_p": 0.5,
+    "thresholds": {
+      "z": [2.0, 2.5, 3.0, 3.5, 4.0, 4.6],
+      "two": [1.8, 2.2, 2.6, 3.0],
+      "cusum_k": [0.5, 1.0],
+      "cusum_h": [3.0, 4.0, 5.0, 6.0, 8.0],
+      "bocpd_h": [0.005, 0.01, 0.02, 0.04],
+      "theta": [0.3, 0.5, 0.7, 0.9]
+    }
+  },
+  "design": {
+    "probe_spec": {
+      "retest": {"type": "impact", "wall": "L0", "J": 3.3},
+      "light": {"type": "impact", "wall": "L0", "J": 2.6},
+      "heavy": {"type": "impact", "wall": "L0", "J": 4.8},
+      "move_low": {"type": "impact", "wall": 0.20, "J": 3.3},
+      "move_high": {"type": "impact", "wall": 0.80, "J": 3.3},
+      "calibrate": {"type": "static"},
+      "skip": {"type": "none"}
+    },
+    "cost": {"collision": 0.01, "move": 0.03, "cal": 0.015},
+    "cost_sensitivity": [0.5, 1.0, 2.0],
+    "penalties": [0.0, 0.02, 0.05, 0.10],
+    "z_grid": 41,
+    "undecided": 0.6,
+    "ruler_points": 9,
+    "cam_loss_scale": 0.2,
+    "stop_loss_scale": 0.2,
+    "e_grid": [0.40, 0.80, 161],
+    "stop_grid": {"walls": [0.30, 0.45, 0.60, 0.75], "impulses": [2.8, 3.4, 4.0, 4.6]}
+  },
+  "evaluate": {
+    "budgets": [0, 4, 8, 16],
+    "budget_main": 8,
+    "verify": {
+      "goals": [0.25, 0.76],
+      "slider_m": [0.9, 1.2],
+      "slider_mu": [0.21, 0.30],
+      "ruler": [-0.3, 0.9],
+      "stop_wall": [0.30, 0.75],
+      "stop_impulse": [2.8, 4.6]
+    },
+    "commit_margin": 0.005,
+    "primary": {
+      "min_delta": 0.02,
+      "ci_lower": 0.0,
+      "far_limit_per100": 2.0,
+      "stable_drop_limit": 0.01,
+      "bootstrap": 5000
+    }
+  },
+  "stress": {
+    "groups": ["natural_glitch", "camera_bias", "unknown_friction", "smooth_wall"],
+    "natural_glitch": {"offset": [0.06, 0.32]},
+    "camera_bias": {"bias": [0.10, 0.30]},
+    "unknown_friction": {"mu": [0.21, 0.29]},
+    "smooth_wall": {"c": 3.2, "w": 0.8, "hi": [0.65, 0.55], "lo": 0.45}
+  },
+  "stage": "HW-05 synthetic only. Planned thresholds are internal engineering choices, not competition requirements. Formal is one-shot after tune freeze."
+}
