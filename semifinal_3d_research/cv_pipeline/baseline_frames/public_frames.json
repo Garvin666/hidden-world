@@ -1,0 +1,743 @@
+{
+  "summary": {
+    "schema_version": "latent-interface-v1.0",
+    "seed": 20261231,
+    "total_frames": 80,
+    "counts": {
+      "clean": 24,
+      "noisy": 24,
+      "occluded": 8,
+      "no_contact_twins": 24
+    },
+    "calibration": {
+      "width_px": 1280,
+      "height_px": 720,
+      "x_min_m": -0.45,
+      "x_max_m": 1.05,
+      "u_left_px": 140.0,
+      "u_right_px": 1140.0
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "clean_000",
+      "phase": "regular",
+      "timestamp_s": 0.4,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_000.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_001",
+      "phase": "execute",
+      "timestamp_s": 0.45,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_001.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_002",
+      "phase": "probe",
+      "timestamp_s": 0.5,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_002.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_003",
+      "phase": "regular",
+      "timestamp_s": 0.55,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_003.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_004",
+      "phase": "execute",
+      "timestamp_s": 0.6,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_004.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_005",
+      "phase": "probe",
+      "timestamp_s": 0.65,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_005.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_006",
+      "phase": "regular",
+      "timestamp_s": 0.7,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_006.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_007",
+      "phase": "execute",
+      "timestamp_s": 0.75,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_007.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_008",
+      "phase": "probe",
+      "timestamp_s": 0.8,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_008.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_009",
+      "phase": "regular",
+      "timestamp_s": 0.85,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_009.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_010",
+      "phase": "execute",
+      "timestamp_s": 0.9,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_010.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_011",
+      "phase": "probe",
+      "timestamp_s": 0.95,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_011.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_012",
+      "phase": "regular",
+      "timestamp_s": 1.0,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_012.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_013",
+      "phase": "execute",
+      "timestamp_s": 1.05,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_013.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_014",
+      "phase": "probe",
+      "timestamp_s": 1.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_014.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_015",
+      "phase": "regular",
+      "timestamp_s": 1.15,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_015.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_016",
+      "phase": "execute",
+      "timestamp_s": 1.2,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_016.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_017",
+      "phase": "probe",
+      "timestamp_s": 1.25,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_017.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_018",
+      "phase": "probe",
+      "timestamp_s": 1.3,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_018.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_019",
+      "phase": "execute",
+      "timestamp_s": 1.35,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_019.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_020",
+      "phase": "probe",
+      "timestamp_s": 1.4,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_020.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_021",
+      "phase": "probe",
+      "timestamp_s": 1.45,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_021.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_022",
+      "phase": "execute",
+      "timestamp_s": 1.5,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_022.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "clean_023",
+      "phase": "probe",
+      "timestamp_s": 1.55,
+      "camera_id": "overhead_0",
+      "image_path": "images/clean_023.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_000",
+      "phase": "regular",
+      "timestamp_s": 1.0,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_000.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_001",
+      "phase": "probe",
+      "timestamp_s": 1.05,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_001.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_002",
+      "phase": "regular",
+      "timestamp_s": 1.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_002.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_003",
+      "phase": "probe",
+      "timestamp_s": 1.15,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_003.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_004",
+      "phase": "regular",
+      "timestamp_s": 1.2,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_004.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_005",
+      "phase": "probe",
+      "timestamp_s": 1.25,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_005.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_006",
+      "phase": "regular",
+      "timestamp_s": 1.3,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_006.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_007",
+      "phase": "probe",
+      "timestamp_s": 1.35,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_007.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_008",
+      "phase": "probe",
+      "timestamp_s": 1.4,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_008.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_009",
+      "phase": "probe",
+      "timestamp_s": 1.45,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_009.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_010",
+      "phase": "regular",
+      "timestamp_s": 1.5,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_010.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_011",
+      "phase": "probe",
+      "timestamp_s": 1.55,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_011.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_012",
+      "phase": "regular",
+      "timestamp_s": 1.6,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_012.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_013",
+      "phase": "probe",
+      "timestamp_s": 1.65,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_013.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_014",
+      "phase": "regular",
+      "timestamp_s": 1.7,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_014.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_015",
+      "phase": "probe",
+      "timestamp_s": 1.75,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_015.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_016",
+      "phase": "regular",
+      "timestamp_s": 1.8,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_016.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_017",
+      "phase": "probe",
+      "timestamp_s": 1.85,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_017.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_018",
+      "phase": "regular",
+      "timestamp_s": 1.9,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_018.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_019",
+      "phase": "probe",
+      "timestamp_s": 1.95,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_019.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_020",
+      "phase": "regular",
+      "timestamp_s": 2.0,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_020.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_021",
+      "phase": "probe",
+      "timestamp_s": 2.05,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_021.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_022",
+      "phase": "regular",
+      "timestamp_s": 2.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_022.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "noisy_023",
+      "phase": "probe",
+      "timestamp_s": 2.15,
+      "camera_id": "overhead_0",
+      "image_path": "images/noisy_023.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_000",
+      "phase": "probe",
+      "timestamp_s": 2.0,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_000.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_001",
+      "phase": "probe",
+      "timestamp_s": 2.05,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_001.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_002",
+      "phase": "probe",
+      "timestamp_s": 2.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_002.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_003",
+      "phase": "probe",
+      "timestamp_s": 2.15,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_003.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_004",
+      "phase": "probe",
+      "timestamp_s": 2.2,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_004.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_005",
+      "phase": "probe",
+      "timestamp_s": 2.25,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_005.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_006",
+      "phase": "probe",
+      "timestamp_s": 2.3,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_006.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "occ_007",
+      "phase": "probe",
+      "timestamp_s": 2.35,
+      "camera_id": "overhead_0",
+      "image_path": "images/occ_007.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_00_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_00_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_00_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_00_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_01_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_01_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_01_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_01_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_02_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_02_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_02_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_02_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_03_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_03_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_03_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_03_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_04_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_04_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_04_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_04_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_05_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_05_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_05_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_05_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_06_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_06_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_06_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_06_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_07_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_07_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_07_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_07_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_08_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_08_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_08_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_08_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_09_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_09_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_09_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_09_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_10_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_10_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_10_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_10_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_11_a",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_11_a.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "twin_11_b",
+      "phase": "probe",
+      "timestamp_s": 0.1,
+      "camera_id": "overhead_0",
+      "image_path": "images/twin_11_b.png",
+      "width_px": 1280,
+      "height_px": 720
+    }
+  ]
+}

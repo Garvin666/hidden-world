@@ -1,0 +1,5 @@
+# Reproducible raw PNG frame caches (regenerate via export_frames.py)
+baseline_frames/images/
+baseline_frames/smoke_frames/
+blender_frames/
+bench_tmp_frames/

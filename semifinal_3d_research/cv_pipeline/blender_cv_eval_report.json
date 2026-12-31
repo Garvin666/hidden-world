@@ -1,0 +1,66 @@
+{
+  "schema_version": "latent-interface-v1.0",
+  "render_backend": "OPTIX",
+  "blender_version": "5.3.1",
+  "n_frames": 6,
+  "mae_mm": 0.745,
+  "max_abs_err_mm": 0.757,
+  "wall_detection_accuracy": 1.0,
+  "twin_max_abs_pixel_diff": 1,
+  "frames": [
+    {
+      "frame_id": "bl_p2_ood",
+      "x_true_m": -0.26,
+      "y_hat_m": -0.260738,
+      "abs_err_mm": 0.738,
+      "sigma_cv_mm": 4.087,
+      "wall_detected": true,
+      "wall_present": true
+    },
+    {
+      "frame_id": "bl_p0_reg",
+      "x_true_m": 0.112,
+      "y_hat_m": 0.111272,
+      "abs_err_mm": 0.728,
+      "sigma_cv_mm": 4.103,
+      "wall_detected": true,
+      "wall_present": true
+    },
+    {
+      "frame_id": "bl_free",
+      "x_true_m": 0.393,
+      "y_hat_m": 0.392248,
+      "abs_err_mm": 0.752,
+      "sigma_cv_mm": 4.103,
+      "wall_detected": false,
+      "wall_present": false
+    },
+    {
+      "frame_id": "bl_p7_exec",
+      "x_true_m": 0.604,
+      "y_hat_m": 0.603264,
+      "abs_err_mm": 0.736,
+      "sigma_cv_mm": 4.107,
+      "wall_detected": false,
+      "wall_present": false
+    },
+    {
+      "frame_id": "bl_twin_00_a",
+      "x_true_m": 0.22,
+      "y_hat_m": 0.219243,
+      "abs_err_mm": 0.757,
+      "sigma_cv_mm": 4.114,
+      "wall_detected": true,
+      "wall_present": true
+    },
+    {
+      "frame_id": "bl_twin_00_b",
+      "x_true_m": 0.22,
+      "y_hat_m": 0.219243,
+      "abs_err_mm": 0.757,
+      "sigma_cv_mm": 4.114,
+      "wall_detected": true,
+      "wall_present": true
+    }
+  ]
+}

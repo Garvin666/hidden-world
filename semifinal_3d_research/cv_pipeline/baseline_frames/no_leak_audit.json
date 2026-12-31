@@ -1,0 +1,18 @@
+{
+  "schema_version": "latent-interface-v1.0",
+  "audit_status": "PASS",
+  "n_twin_pairs": 12,
+  "max_abs_pixel_diff": 0,
+  "max_y_hat_diff_m": 0.0,
+  "max_sigma_diff_m": 0.0,
+  "max_feature_l2_diff": 0.0,
+  "no_contact_classifier_acc": 0.5,
+  "checks": {
+    "zero_forbidden_tokens_or_paths": true,
+    "twin_pairs_count_gte_10": true,
+    "twin_pixel_diff_zero": true,
+    "twin_y_hat_diff_zero": true,
+    "twin_sigma_diff_zero": true,
+    "classifier_chance_level": true
+  }
+}

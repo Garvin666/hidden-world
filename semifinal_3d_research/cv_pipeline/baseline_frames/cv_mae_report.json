@@ -1,0 +1,65 @@
+{
+  "schema_version": "latent-interface-v1.0",
+  "subsets": {
+    "clean": {
+      "n": 24,
+      "mae_m": 8e-06,
+      "mae_mm": 0.008,
+      "rmse_mm": 0.009,
+      "p95_abs_err_mm": 0.013,
+      "max_abs_err_mm": 0.013,
+      "mean_sigma_cv_mm": 4.03
+    },
+    "noisy": {
+      "n": 24,
+      "mae_m": 4.4e-05,
+      "mae_mm": 0.044,
+      "rmse_mm": 0.057,
+      "p95_abs_err_mm": 0.11,
+      "max_abs_err_mm": 0.169,
+      "mean_sigma_cv_mm": 4.386
+    },
+    "no_contact_twins": {
+      "n": 24,
+      "mae_m": 3.2e-05,
+      "mae_mm": 0.032,
+      "rmse_mm": 0.038,
+      "p95_abs_err_mm": 0.076,
+      "max_abs_err_mm": 0.076,
+      "mean_sigma_cv_mm": 4.514
+    }
+  },
+  "valid_detection_rate": 1.0,
+  "occlusion_rejection_rate": 1.0,
+  "wall_detection_accuracy_valid": 1.0,
+  "wall_detection_accuracy_all": 0.9875,
+  "closed_loop_smoke": [
+    {
+      "episode_id": "ep_cv_p0",
+      "x_true_m": 0.112,
+      "y_hat_m": 0.111972,
+      "abs_err_mm": 0.028,
+      "sigma_cv_mm": 4.439,
+      "decision_type": "execute",
+      "stop_reason": "exit_a_overlap_zero_probe"
+    },
+    {
+      "episode_id": "ep_cv_p7",
+      "x_true_m": 0.22,
+      "y_hat_m": 0.219965,
+      "abs_err_mm": 0.035,
+      "sigma_cv_mm": 4.311,
+      "decision_type": "probe",
+      "stop_reason": "continue_probe_to_resolve_conflict"
+    },
+    {
+      "episode_id": "ep_cv_ood",
+      "x_true_m": -0.26,
+      "y_hat_m": -0.260016,
+      "abs_err_mm": 0.016,
+      "sigma_cv_mm": 4.326,
+      "decision_type": "abstain",
+      "stop_reason": "exit_b_alarm_locked_no_probe"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks_passed": 11,
+  "checks_total": 11,
+  "checks": {
+    "zero_external_urls": true,
+    "zero_private_paths": true,
+    "no_overflow_1360": true,
+    "all_three_decision_states_rendered": true,
+    "ws3_canvas_non_blank": true,
+    "act_canvas_non_blank": true,
+    "no_overflow_720p": true,
+    "zoom_in_out_reset_works": true,
+    "anaglyph_stereo_toggle_works": true,
+    "zero_network_requests": true,
+    "zero_console_errors": true
+  },
+  "console_errors": [],
+  "page_errors": []
+}
