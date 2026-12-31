@@ -138,7 +138,7 @@ def main(argv=None):
                                      'eval_clean_ood_misflag': clean_ood,
                                      'n_clean_eval': len(clean_truth)}
     # clean_n formal union false alarm using frozen threshold
-    tau_union = float(fz['params_protocols'][next(k for k in fz['params_protocols'] if k.startswith('union_threshold_dev'))])
+    tau_union = float(fz['params_protocols']['union_threshold_cal_clean'])
     cn = [t for t in dtruth if t['split'] == 'clean_n']
     cn_fa = _rate_flag(cn, lambda t: dp[t['rec_id']]['union_score'] > tau_union)
     summary['formal_observation']['clean_n_union_false_alarm'] = cn_fa

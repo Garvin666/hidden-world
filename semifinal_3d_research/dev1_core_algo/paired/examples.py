@@ -66,7 +66,7 @@ def build_withdrawal():
     from decision import withdrawal as WD
     chosen = None
     for idx in range(40):
-        f = W.make_withdrawal_family(WITHHELD_SEED, idx)
+        f = W.make_withdrawal_family(WITHHELD, idx)
         goals = f['goals']
         task = {'goal_m': goals['far'], 'tol_m': PH.TOL_B, 'mass_kg': PH.MASS_B,
                 'deadline_s': PH.TERM, 'same_track_as_slide': True}
@@ -87,7 +87,7 @@ def build_withdrawal():
     if chosen is None:
         raise SystemExit('no withdrawal example family found')
     idx, f, goals, d0, d1, d2, r0, r2 = chosen
-    doc = {'schema': 'q4-withdrawal-example-v1', 'family_index': idx, 'seed': None,
+    doc = {'schema': 'q4-withdrawal-example-v1', 'family_index': idx, 'seed': WITHHELD,
            'goals': goals, 'truth_kind': f['true_kind'],
            's0_leading': WD._leading(d0), 's1_leading': WD._leading(d1),
            's1_equals_s0': bool(WD._diag_sig(d0) == WD._diag_sig(d1)),
@@ -97,7 +97,7 @@ def build_withdrawal():
                                              'hit_true_world': WD._true_hit_family(f, r2['impulse'], goals['far'])},
            'action_grid': _grid_doc(), 'tol_m': PH.TOL_B}
     doc['description'] = (
-        f"family seed withheld idx={idx}, true_kind={f['true_kind']}, far_goal={goals['far']:.2f} m; "
+        f"family seed=WITHHELD idx={idx}, true_kind={f['true_kind']}, far_goal={goals['far']:.2f} m; "
         f"S0 leading={doc['s0_leading']}, S1 same-source leading={doc['s1_leading']} "
         f"(identical={doc['s1_equals_s0']}); S2 correct leading={doc['s2_correct_leading']}; "
         f"worst_minimax far: S0 {r0['action']} -> S2 {r2['action']} impulse={r2.get('impulse')} "

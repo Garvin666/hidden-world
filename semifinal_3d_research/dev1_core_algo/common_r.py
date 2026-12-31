@@ -1,4 +1,4 @@
-"""Shared utilities for the public dev1_core_algo snapshot (IO, hashing, binomial bounds, bootstrap)."""
+"""Shared utilities for Q3 (dev1_recheck_03). Dev-only run; no formal sealed evaluation."""
 import datetime as dt
 import hashlib
 import json
@@ -8,6 +8,10 @@ from pathlib import Path
 import numpy as np
 
 R_DIR = Path(__file__).resolve().parent
+P_DIR = R_DIR.parents[1]          # .../HIDDEN-WORLD
+Q_DIR = R_DIR.parent / 'dev1_recheck_01'
+Q2_DIR = R_DIR.parent / 'dev1_recheck_02'
+Q3_DIR = R_DIR.parent / 'dev1_recheck_03'
 
 
 def utc_now():
@@ -27,7 +31,7 @@ def sha256_file(path):
 
 
 def sha256_text(text):
-    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+    return hashlib.sha256(str(text).encode('utf-8')).hexdigest()
 
 
 def read_jsonl(path):
@@ -39,26 +43,28 @@ def read_jsonl(path):
     return out
 
 
-def write_jsonl(path, rows):
+def write_jsonl(path, rows, overwrite=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, 'x', encoding='utf-8') as f:
+    mode = 'w' if overwrite else 'x'
+    with open(path, mode, encoding='utf-8') as f:
         for r in rows:
             f.write(canonical_json(r) + '\n')
 
 
-def write_json(path, obj):
+def write_json(path, obj, overwrite=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, 'x', encoding='utf-8') as f:
+    mode = 'w' if overwrite else 'x'
+    with open(path, mode, encoding='utf-8') as f:
         json.dump(obj, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write('\n')
 
 
-def write_text(path, text):
+def write_text(path, text, overwrite=True):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as f:
+    with open(path, 'w' if overwrite else 'x', encoding='utf-8') as f:
         f.write(text)
 
 
@@ -67,7 +73,7 @@ def refuse_exists(path):
         raise SystemExit(f'refusing to overwrite existing output: {path}')
 
 
-# ---------------------------------------------------------------- exact binomial
+# ---------------- exact binomial bounds
 def binom_cdf(k, n, p):
     if p <= 0.0:
         return 1.0
@@ -80,7 +86,6 @@ def binom_cdf(k, n, p):
 
 
 def binom_upper(k, n, conf=0.95):
-    """One-sided Clopper-Pearson upper bound; 1.0 for n=0 or k>=n."""
     if n <= 0 or k >= n:
         return 1.0
     alpha = 1.0 - conf
@@ -94,32 +99,26 @@ def binom_upper(k, n, conf=0.95):
     return hi
 
 
-def binom_lower(k, n, conf=0.95):
-    if n <= 0 or k <= 0:
-        return 0.0
-    if k >= n:
-        return float((1.0 - conf) ** (1.0 / n))
-    alpha = 1.0 - conf
-    lo, hi = 0.0, 1.0
-    for _ in range(70):
-        mid = 0.5 * (lo + hi)
-        if 1.0 - binom_cdf(k - 1, n, mid) > alpha:
-            hi = mid
-        else:
-            lo = mid
-    return lo
+def zero_event_n(conf=0.95, upper=0.01):
+    """Minimum n s.t. one-sided Clopper-Pearson upper bound with 0 events <= upper."""
+    n = 1
+    while binom_upper(0, n, conf) > upper:
+        n += 1
+    return n
 
 
+# ---------------- family-cluster bootstrap
 def cluster_bootstrap_ci(rows, stat_fn, n_boot=5000, alpha=0.05, seed=20261231, two_sided=True):
-    """Resample whole families within each seed stratum."""
     if not rows:
         return {'point': float('nan'), 'lo': float('nan'), 'hi': float('nan'), 'n_boot': int(n_boot)}
     seeds = sorted({int(r['seed']) for r in rows})
     fams = {}
     for s in seeds:
-        ids = sorted({r['family_id'] for r in rows if int(r['seed']) == s})
-        by = {fid: [r for r in rows if int(r['seed']) == s and r['family_id'] == fid] for fid in ids}
-        fams[s] = (ids, by)
+        by = {}
+        for r in rows:
+            if int(r['seed']) == s:
+                by.setdefault(r['family_id'], []).append(r)
+        fams[s] = (sorted(by), by)
     point = float(stat_fn(rows))
     rng = np.random.default_rng(int(seed))
     vals = np.empty(n_boot, dtype=np.float64)
@@ -141,24 +140,6 @@ def cluster_bootstrap_ci(rows, stat_fn, n_boot=5000, alpha=0.05, seed=20261231, 
     return {'point': point, 'lo': lo, 'hi': hi, 'n_boot': int(n_boot)}
 
 
-def paired_bootstrap_ci(rows, contrast_fn, n_boot=5000, alpha=0.05, seed=20261231, two_sided=True):
-    """rows carry seed/family_id; contrast_fn(row)->float; family-cluster paired bootstrap."""
-    agg = {}
-    for r in rows:
-        k = (int(r['seed']), r['family_id'])
-        a = agg.setdefault(k, [0.0, 0])
-        a[0] += float(contrast_fn(r))
-        a[1] += 1
-    out = [{'seed': s, 'family_id': fid, 'sum': v[0], 'n': v[1]} for (s, fid), v in sorted(agg.items())]
-    return cluster_bootstrap_ci(out, lambda rs: sum(x['sum'] for x in rs) / max(1, sum(x['n'] for x in rs)),
-                               n_boot=n_boot, alpha=alpha, seed=seed, two_sided=two_sided)
-
-
 def mean(vals):
     vals = list(vals)
     return float(sum(vals) / len(vals)) if vals else float('nan')
-
-
-def parse_args_common(ap):
-    ap.add_argument('--out', default=None)
-    return ap

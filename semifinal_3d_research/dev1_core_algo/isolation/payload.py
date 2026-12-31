@@ -6,6 +6,7 @@ sys.path.insert(0, '/app/code')
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from paired import physics as PH
 from decision import inference as INF
+from decision import knowledge_rule as KR
 
 APP = Path('/app')
 
@@ -27,9 +28,15 @@ def predict_matrix(diag, task):
     return P
 
 
-def method_decisions(diag, task, params):
-    taus = params['params_protocols']['tau_crc_alpha_0.02']
-    tau_no = float(params['params_protocols']['mean_hit_no_ood_gate_tau'])
+PROTOCOL_TAU_KEYS = {'crc_alpha_0.05': 'tau_crc_alpha_0.05',
+                     'cov_0.50': 'tau_cov_0.50',
+                     'crc_alpha_0.02': 'tau_crc_alpha_0.02'}
+METHODS_ALL = ('worst_minimax', 'mean_hit', 'mean_propose_worst_reject',
+               'worst_propose_mean_reject', 'confidence_reject', 'mean_hit_no_ood_gate',
+               'always_pause')
+
+
+def _decide_for_taus(diag, task, taus):
     out = {}
     if not diag.get('ok') or not diag.get('hypotheses'):
         return {m: {'action': 'pause', 'impulse': None, 'score': 0.0} for m in
@@ -58,7 +65,8 @@ def method_decisions(diag, task, params):
     out['mean_propose_worst_reject'] = simple('mean_propose_worst_reject', a_m, float(worst_s[a_m]), float(taus.get('mean_propose_worst_reject', 0.5)))
     out['worst_propose_mean_reject'] = simple('worst_propose_mean_reject', a_w, float(mean_s[a_w]), float(taus.get('worst_propose_mean_reject', 0.5)))
     out['confidence_reject'] = simple('confidence_reject', a_top, float(P[top, a_top]), float(taus.get('confidence_reject', 0.5)))
-    # mean_hit_no_ood_gate intentionally ignores OOD gate
+    # mean_hit_no_ood_gate intentionally ignores the OOD gate (uses its own protocol tau)
+    tau_no = float(taus.get('mean_hit_no_ood_gate', taus.get('mean_hit', 0.5)))
     if float(mean_s[a_m]) < tau_no:
         out['mean_hit_no_ood_gate'] = d('pause', None, float(mean_s[a_m]), 'below_tau_no_gate')
     else:
@@ -103,47 +111,27 @@ def decision_record(rec, params):
         zmax = max([abs(z) for z in best.get('z_slide', [])] or [0.0])
     pmin = min(float(oc.get('p_joint', 1.0)), float(oc.get('curv_p', 1.0)), float(oc.get('trend_p', 1.0)))
     score = max(float(lab.get('w_law', 0.0)) / 0.5, zmax / 4.5, -math.log10(max(pmin, 1e-12)) / 10.0)
+    rec['protocols'] = method_decisions(d, task, params)
+    rec['methods'] = rec['protocols'][PROTOCOL_PRIMARY]   # flat primary-protocol view
     return {'kind': 'decision', 'rec_id': rec['rec_id'], 'split': rec['split'],
             'ood': bool(d.get('out_of_model')), 'suspect_law': bool(lab.get('suspect_law')),
             'suspect_observation': bool(lab.get('suspect_observation')),
             'union_score': float(score), 'top_weight': float(max(d['weights'])) if d.get('weights') else 0.0,
-            'methods': method_decisions(d, task, params), 'forecast': forecast(d, ev, params)}
-
-
-def _estimate_scale(rows):
-    vals = []
-    for r in rows:
-        pos = float(r['position']); y = float(r['value']); sig = float(r.get('sigma', 0.02))
-        dx = pos - PH.L_CAM
-        if abs(dx) < 1e-6: continue
-        vals.append([(y - PH.L_CAM) / dx, (sig / dx) ** 2, sig, y, pos])
-    if not vals: return None, None
-    def fit(vs):
-        ws = np.array([1 / v[1] for v in vs]); ss = np.array([v[0] for v in vs])
-        return float(np.sum(ws * ss) / np.sum(ws)), float(1 / math.sqrt(np.sum(ws)))
-    est, se = fit(vals)
-    if len(vals) >= 4:
-        res = [abs(v[3] - float(PH.camera(v[4], est, 0.0))) / max(v[2], 1e-6) for v in vals]
-        wi = int(np.argmax(res))
-        if res[wi] > 3.5: est, se = fit(vals[:wi] + vals[wi + 1:])
-    return est, se
-
-
-def _rule(obs, archive, zthr=4.0):
-    indep = [r for r in (archive or []) if str(r.get('origin_id', 'obs_main')) != str(obs['origin_id'])]
-    if not indep: return 'unresolved', None
-    est, se = _estimate_scale([obs] + indep)
-    if est is None or se is None or se <= 1e-9: return 'unresolved', None
-    z = (est - 1.0) / se
-    return ('revised' if abs(z) >= zthr else 'retained'), float(z)
+            'methods': rec['methods'], 'protocols': rec['protocols'],
+            'forecast': forecast(d, ev, params)}
 
 
 def knowledge_record(rec, params):
-    zthr = float(params['params_protocols']['knowledge_z_threshold'])
+    """Q6: same rule as s1/knowledge.py (decision.knowledge_rule.rule):
+    per-origin estimates; cross-origin conflict (|ds| > conflict_tol) forces 'unresolved'
+    (never blind revision) — required by the preregistered Q6-K-TWO-ORIGIN gate."""
+    pp = params['params_protocols']
+    zthr = float(pp.get('knowledge_z_threshold', 4.0))
+    ctol = float(pp.get('knowledge_conflict_tol', 0.05))
     out = {}
     for view, arch in rec['archives'].items():
-        o, z = _rule(rec['obs_calibration'], arch, zthr)
-        out[view] = {'outcome': o, 'z': z, 'revised': o == 'revised'}
+        o, z, reason = KR.rule(rec['obs_calibration'], arch, zthr=zthr, conflict_tol=ctol)
+        out[view] = {'outcome': o, 'z': z, 'revised': o == 'revised', 'reason': reason}
     return {'kind': 'knowledge', 'rec_id': rec['rec_id'], 'views': out}
 
 
@@ -168,11 +156,25 @@ def _sig(d):
     return [[h['name'], round(h['weight'], 9), round(h['s'], 6), round(h['k'], 6)] for h in d['hypotheses']]
 
 
+def method_decisions(diag, task, params):
+    """All three frozen protocols in ONE pass (Q6: single main phase consumes the
+    formal inputs once). Returns {proto: {method: decision}}."""
+    pp = params['params_protocols']
+    out = {}
+    for proto, tau_key in PROTOCOL_TAU_KEYS.items():
+        taus = pp.get(tau_key) or {}
+        out[proto] = _decide_for_taus(diag, task, taus)
+    return out
+
+
+PROTOCOL_PRIMARY = 'crc_alpha_0.05'
+
+
 def _plans(d, goals, params):
     res = {}
     for gname, g in goals.items():
         task = {'goal_m': g, 'tol_m': 0.05, 'mass_kg': 1.0, 'deadline_s': 1.4, 'same_track_as_slide': True}
-        md = method_decisions(d, task, params)
+        md = method_decisions(d, task, params)[PROTOCOL_PRIMARY]
         res[gname] = {m: md[m] for m in ('worst_minimax', 'mean_hit')}
     return res
 

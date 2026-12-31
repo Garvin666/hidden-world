@@ -33,14 +33,15 @@ def _draw_trial_design(rng):
     sigma_slide = float(rng.choice([0.020, 0.030, 0.045]))
     sigma_calib = float(rng.choice([0.015, 0.020, 0.030]))
     same_track = bool(rng.random() < 0.5)
-    # external goal distribution: mostly reachable mid-range, plus unreachable tails
+    # external goal distribution adapted to the 121-point axis [0.6, 5.5]:
+    # main body [0.12, 3.2] m plus explicit unreachable tails <0.05 m and [4.0, 6.0] m
     u = float(rng.random())
     if u < 0.08:
-        goal = float(rng.uniform(4.0, 6.0))     # too far for all actions
+        goal = float(rng.uniform(4.0, 6.0))
     elif u < 0.13:
-        goal = float(rng.uniform(0.002, 0.008))  # too close for min action
+        goal = float(rng.uniform(0.005, 0.04))
     else:
-        goal = float(rng.uniform(0.08, 3.2))
+        goal = float(rng.uniform(0.12, 3.2))
     return {'speeds': speeds, 'n_rep': n_rep, 'sigma_slide': sigma_slide,
             'sigma_calib': sigma_calib, 'same_track': same_track,
             'goal_m': round(goal, 6), 'tol_m': PH.TOL_B}

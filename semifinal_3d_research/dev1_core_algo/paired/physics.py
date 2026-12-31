@@ -1,5 +1,5 @@
-"""Q3 physics primitives: common action axis, walled/nowall tasks, linear/quadratic/piecewise drag,
-and affine/nonlinear camera measurement models.  Independent of Q2 at runtime."""
+"""Q6 physics primitives: team-unified 121-point action axis, walled/nowall tasks,
+linear/quadratic/piecewise drag, and affine/nonlinear camera measurement models."""
 import math
 import numpy as np
 
@@ -13,8 +13,10 @@ TOL_A = 0.085
 WALL_A = 0.90
 SIGMA_SLIDE = 0.030
 SIGMA_CALIB = 0.020
-# common action axis (N*s); same grid for task A/B and all hypotheses
-ACTION_IMPULSES = np.round(np.arange(0.20, 5.001, 0.05), 4)
+# Team-unified action axis (N*s): 121 points linspace(0.6, 5.5, 121); identical to
+# dev2_model.simulation.AXIS and dev3 benchmark_multifactor.py.
+ACTION_IMPULSES = np.linspace(0.6, 5.5, 121)
+ACTION_GRID = 'linspace(0.6, 5.5, 121)'
 
 
 def d_const(v, mu=MU_NOM):

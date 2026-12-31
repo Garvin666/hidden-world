@@ -1,4 +1,4 @@
-"""Q4/02 randomized near/far S0->S1->S2 time-ordered withdrawal experiment (dev seed withheld, n=120)."""
+"""Q4/02 randomized near/far S0->S1->S2 time-ordered withdrawal experiment (dev seed WITHHELD, n=120)."""
 import argparse
 import csv
 import json
@@ -13,7 +13,7 @@ from paired import physics as PH
 from decision import inference as INF
 from decision import source_effect as SE
 
-WD_SEED = None  # dev seed consumed and withheld from the public copy
+WD_SEED = WITHHELD
 WD_N = 120
 WD_METHODS = ('mean_hit', 'worst_minimax', 'candidate_source')
 

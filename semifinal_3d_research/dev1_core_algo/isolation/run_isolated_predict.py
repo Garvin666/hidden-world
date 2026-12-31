@@ -4,11 +4,17 @@ For each phase (main/w1/w2): build image with inputs baked, run 8 refusal probes
 copy /out via docker cp, verify inspect has no mounts/binds, write sealed/isolation_proof.json."""
 import argparse, json, shutil, subprocess, sys
 from pathlib import Path
+import sys as _sys
+from pathlib import Path as _Path
+_R6 = _Path(__file__).resolve().parents[1]
+if str(_R6) not in _sys.path:
+    _sys.path.insert(0, str(_R6))
 from common_r import R_DIR, sha256_file, utc_now, write_json
 
 DOCKER = r"C:/Program Files/Docker/Docker/resources/bin/docker.exe"
 BASE_IMAGE = 'hw-q4-run:latest'
-CODE_FILES = ['paired/__init__.py', 'paired/physics.py', 'decision/__init__.py', 'decision/inference.py']
+CODE_FILES = ['paired/__init__.py', 'paired/physics.py', 'decision/__init__.py', 'decision/inference.py',
+              'decision/knowledge_rule.py']  # Q6: payload imports knowledge_rule (KR cross-origin rule)
 
 
 def run(cmd, check=True, capture=True):
@@ -48,7 +54,7 @@ def stage_phase(phase):
 
 def build_and_run(phase):
     ctx = stage_phase(phase)
-    tag = f'hw-q5-{phase}'
+    tag = f'hw-q6-{phase}'
     run([DOCKER, 'build', '-q', '-t', tag, str(ctx)])
     img_id = run([DOCKER, 'image', 'inspect', '--format', '{{.Id}}', tag]).stdout.strip()
     # probe run (zero bind mounts)
@@ -60,7 +66,7 @@ def build_and_run(phase):
     probes = json.loads(pr.stdout.strip().splitlines()[-1])
     probes_ok = all(bool(v) for v in probes.values())
     # payload run (keep container for docker cp)
-    name = f'q5run_{phase}'
+    name = f'q6run_{phase}'
     subprocess.run([DOCKER, 'rm', '-f', name], capture_output=True)
     cmd = [DOCKER, 'run', '-d', '--name', name, '--network', 'none', '--read-only', '--tmpfs', '/tmp',
            '--tmpfs', '/out:rw,uid=65534,gid=65534,mode=1777', '--cap-drop', 'ALL',

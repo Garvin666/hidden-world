@@ -25,7 +25,7 @@ import numpy as np
 
 from common_r import R_DIR
 
-# Public snapshot layout: Dev3 contracts/cv_pipeline live as siblings of dev1_core_algo
+# Public snapshot layout: Dev3 contracts/cv_pipeline are siblings of dev1_core_algo
 # under semifinal_3d_research/.
 VENDOR = Path(__file__).resolve().parents[2]
 for _p in (str(VENDOR), str(VENDOR / 'cv_pipeline')):

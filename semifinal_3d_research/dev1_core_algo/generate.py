@@ -67,20 +67,30 @@ def _k_family(seed, idx):
     return obs
 
 
-def _k_arch(seed, idx, version, true_s):
-    rng = np.random.default_rng(np.random.SeedSequence(int(seed), spawn_key=(int(idx), 177 if version == 'W' else 277)))
+def _k_origin(seed, idx, version, true_s, origin_index):
+    """Independent archive origin; spawn keys match s1/knowledge.py (177+500*oi, +100 for M)."""
+    rng = np.random.default_rng(np.random.SeedSequence(
+        int(seed), spawn_key=(int(idx), 177 + 500 * int(origin_index) + (100 if version == 'M' else 0))))
     arch = []
     for p in (0.20, 0.30, 0.80, 0.90):
         y = round(float(PH.camera(p, true_s, 0.0)) + float(rng.normal(0.0, 0.015)), 6)
-        arch.append({'position': p, 'value': y, 'sigma': 0.015, 'origin_id': 'archive_origin_0'})
+        arch.append({'position': p, 'value': y, 'sigma': 0.015, 'origin_id': f'archive_origin_{origin_index}'})
+    return arch
+
+
+def _k_arch(seed, idx, version, true_s):
     rng2 = np.random.default_rng(np.random.SeedSequence(int(seed), spawn_key=(int(idx), 178 if version == 'W' else 278)))
     contam = bool(rng2.random() < 0.05)
+    arch = _k_origin(seed, idx, version, true_s, 0)
     single = [dict(r) for r in arch]
     if contam:
         k = int(rng2.integers(0, len(single)))
         single[k]['value'] = round(float(PH.camera(single[k]['position'], 1.0 if true_s > 1.0 else 1.12, 0.0)), 6)
     whole = [dict(r, value=round(float(PH.camera(r['position'], 1.0 if true_s > 1.0 else 1.12, 0.0)), 6)) for r in arch]
-    return arch, single, whole, contam
+    other = 1.0 if true_s > 1.0 else 1.12
+    arch1_clean = _k_origin(seed, idx, version, true_s, 1)     # second clean independent origin
+    arch1_flip = _k_origin(seed, idx, version, other, 1)       # second whole-origin-flipped origin
+    return arch, single, whole, contam, arch1_clean, arch1_flip
 
 
 def build_knowledge(cfg):
@@ -90,9 +100,11 @@ def build_knowledge(cfg):
         obs = _k_family(seed, idx)
         for version in ('W', 'M'):
             true_s = 1.12 if version == 'W' else 1.0
-            arch, single, whole, contam = _k_arch(seed, idx, version, true_s)
+            arch, single, whole, contam, arch1_clean, arch1_flip = _k_arch(seed, idx, version, true_s)
             variants = {'no_archive': [], 'same_source_copy': [dict(obs)], 'independent_archive': arch,
                         'single_point_contam': single, 'whole_origin_contam': whole,
+                        'two_origin_clean': arch + arch1_clean,       # Q6: two clean origins, K recall preserved
+                        'two_origin_contam': arch + arch1_flip,       # Q6: 1 clean + 1 whole-flipped; conflict -> unresolved
                         'naive_k8': [dict(obs, origin_id=f'fake_{j}') for j in range(8)]}
             # anonymize public view keys with deterministic permutation
             keys = sorted(variants.keys())
@@ -148,7 +160,7 @@ def main(argv=None):
     for p in (R_DIR / 'private' / 'truth' / 'decision.jsonl', R_DIR / 'private' / 'truth' / 'knowledge.jsonl',
               R_DIR / 'private' / 'truth' / 'withdrawal.jsonl', R_DIR / '_stage' / 'main' / 'in' / 'decision.jsonl'):
         if p.exists(): raise SystemExit(f'refusing overwrite existing formal artifact: {p}')
-    cfg = proto['formal_splits']
+    cfg = proto['seeds']
     d_pub, d_tru = build_decision(cfg)
     k_pub, k_tru = build_knowledge(cfg)
     w1_pub, w2_pub, w_tru = build_withdrawal(cfg)
@@ -179,7 +191,12 @@ def main(argv=None):
               'truth_withdrawal': sha256_file(td / 'withdrawal.jsonl')}
     _public_hashes = {'decision_public': hashes['decision_public'], 'knowledge_public': hashes['knowledge_public'],
                       'withdrawal_p1_public': hashes['withdrawal_p1_public'], 'withdrawal_p2_public': hashes['withdrawal_p2_public']}
-    man = {'schema': 'q5-sealed-manifest-v1', 'protocol_id': proto['protocol_id'], 'created_at_utc': utc_now(),
+    # Q6 zero-patch ordering: frozen.json must reach its FINAL content BEFORE the manifest
+    # freezes its sha256, so manifest.frozen_sha256 == sha256(current protocol/frozen.json) forever.
+    proto['formal_data_generated'] = True
+    proto['formal_data_generated_at_utc'] = utc_now()
+    fz.write_text(json.dumps(proto, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    man = {'schema': 'q6-sealed-manifest-v1', 'protocol_id': proto['protocol_id'], 'created_at_utc': utc_now(),
            'frozen_sha256': sha256_file(fz), 'isolation_level': 'zero_bind_mount_docker_container',
            'formal_eval_allowed': True, 'formal_eval_status': 'FORMAL_ONESHOT_DATA_GENERATED',
            'public_inputs': _public_hashes,
@@ -189,10 +206,6 @@ def main(argv=None):
                                     'withdrawal': hashes['truth_withdrawal']},
            'predictions': {}, 'scores': {}}
     write_json(manp, man)
-    # update frozen with formal_data_generated
-    proto['formal_data_generated'] = True
-    proto['formal_data_generated_at_utc'] = utc_now()
-    fz.write_text(json.dumps(proto, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     print('generated formal blind data: decision', len(d_pub), 'knowledge', len(k_pub), 'withdrawal', len(w1_pub))
 
 

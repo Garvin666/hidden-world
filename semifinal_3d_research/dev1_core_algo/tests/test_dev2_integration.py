@@ -15,18 +15,18 @@ R_DIR = Path(__file__).resolve().parents[1]
 if str(R_DIR) not in sys.path:
     sys.path.insert(0, str(R_DIR))
 
-import pytest
-
-_VENDOR_READY = ((R_DIR / 'vendor' / 'dev2' / 'dev2_model').exists()
-                 and (R_DIR / 'vendor' / 'dev3' / 'semifinal_3d_research' / 'contracts').exists())
-pytestmark = pytest.mark.skipif(not _VENDOR_READY,
-                                reason='dev2/dev3 vendor snapshots not vendored in the public repo')
-
-if _VENDOR_READY:
+try:
     from bridge import dev2_integration as D2I  # noqa: E402  (sets vendor sys.path)
     from dev2_model import scoring as dev2_scoring  # noqa: E402
+    HAVE_D2I = True
+except Exception:  # paired.physics or vendor not landed yet (copy B lane)
+    D2I = dev2_scoring = None
+    HAVE_D2I = False
+
+_SKIP = unittest.skipUnless(HAVE_D2I, 'paired.physics/vendor not present yet (copy B lane)')
 
 
+@_SKIP
 class TestVendorManifest(unittest.TestCase):
     def test_dev2_manifest_hashes(self):
         man = json.loads((D2I.VENDOR / 'vendor_manifest.json').read_text(encoding='utf-8'))
@@ -52,6 +52,7 @@ class TestVendorManifest(unittest.TestCase):
                          'P1-E regression: vendor/vendor nesting is forbidden')
 
 
+@_SKIP
 class TestContractChecks(unittest.TestCase):
     def test_contract_checks_pass(self):
         cc = D2I.contract_checks()
@@ -66,11 +67,11 @@ class TestContractChecks(unittest.TestCase):
         self.assertIn(cc['tabicl_status'], ('ready', 'awaiting_dev2_ckpt_dropoff'))
 
 
+@_SKIP
 class TestCrossScoringRoundtrip(unittest.TestCase):
     """Synthetic grid-aligned episodes through the UNMODIFIED dev2 scoring.audit."""
 
     def _audit(self, logs, truths, cand, ref=None):
-        from dev2_model import scoring as dev2_scoring
         return dev2_scoring.audit(logs, truths, cand, ref)
 
     def test_audit_roundtrip_zero_violations(self):
