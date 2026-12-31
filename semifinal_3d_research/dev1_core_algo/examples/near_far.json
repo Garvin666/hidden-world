@@ -1,17 +1,19 @@
 {
-  "action_grid": {
-    "n_actions": 97,
-    "start_ns": 0.2,
-    "step_ns": 0.05,
-    "stop_ns": 5.0,
+  "action_grid": "linspace(0.6, 5.5, 121)",
+  "action_grid_meta": {
+    "grid": "linspace(0.6, 5.5, 121)",
+    "n_actions": 121,
+    "start_ns": 0.6,
+    "step_ns": 0.04083333333333334,
+    "stop_ns": 5.5,
     "values_sample": [
-      0.2,
-      0.25,
-      5.0
+      0.6,
+      0.6408333333333334,
+      5.5
     ]
   },
   "calibration_position": 0.07303523989759325,
-  "description": "action_grid=0.05 N*s (97 actions), tol=0.05 m; shared evidence sha=f1cd6eac783c, W1 drag k=0.10, W2 sensor s=0.9518/b=-0.0230. near 0.29 m candidate=execute impulse=1.2 hitW1=True hitW2=True; far 1.07 m candidate=pause, mean_hit=execute impulse=2.35 hitW1=True hitW2=False; none 4.65 m candidate=pause.",
+  "description": "action_grid=linspace(0.6, 5.5, 121) (121 actions), tol=0.05 m; shared evidence sha=f1cd6eac783c, W1 drag k=0.10, W2 sensor s=0.9518/b=-0.0230. near 0.27 m candidate=execute impulse=1.1716666666666669 hitW1=True hitW2=True; far 1.08 m candidate=pause, mean_hit=execute impulse=2.3558333333333334 hitW1=True hitW2=False; none 5.35 m candidate=pause.",
   "evidence": {
     "calibration": [
       {
@@ -62,11 +64,11 @@
   },
   "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
   "goals": {
-    "far": 1.07,
-    "near": 0.29,
-    "none": 4.65
+    "far": 1.08,
+    "near": 0.27,
+    "none": 5.35
   },
-  "schema": "q4-near-far-v1",
+  "schema": "q6-near-far-v1",
   "speeds": [
     0.8,
     1.6
@@ -78,25 +80,25 @@
         "candidate_source": {
           "action": "pause",
           "impulse": null,
-          "score": 0.4058259980658512,
+          "score": 0.47033752837293785,
           "why": "no_source_stable_action"
         },
         "mean_hit": {
           "action": "execute",
           "hit_world1": true,
           "hit_world2": false,
-          "impulse": 2.35,
-          "score": 0.7792689799023358,
+          "impulse": 2.3558333333333334,
+          "score": 0.7952349854896884,
           "why": "mean_hit_ok"
         },
         "worst_minimax": {
           "action": "pause",
           "impulse": null,
-          "score": 0.4058259980658512,
+          "score": 0.4703375283729378,
           "why": "worst_minimax_below_tau"
         }
       },
-      "goal_m": 1.07
+      "goal_m": 1.08
     },
     "near": {
       "decisions": {
@@ -104,28 +106,28 @@
           "action": "execute",
           "hit_world1": true,
           "hit_world2": true,
-          "impulse": 1.2,
-          "score": 0.9839478074267516,
+          "impulse": 1.1716666666666669,
+          "score": 0.9761994379152972,
           "why": "source_stable_execute"
         },
         "mean_hit": {
           "action": "execute",
           "hit_world1": true,
           "hit_world2": true,
-          "impulse": 1.2,
-          "score": 0.9846995873980068,
+          "impulse": 1.1716666666666669,
+          "score": 0.9837263929945999,
           "why": "mean_hit_ok"
         },
         "worst_minimax": {
           "action": "execute",
           "hit_world1": true,
           "hit_world2": true,
-          "impulse": 1.2,
-          "score": 0.9839478074267516,
+          "impulse": 1.1716666666666669,
+          "score": 0.9761994379152972,
           "why": "worst_minimax_ok"
         }
       },
-      "goal_m": 0.29
+      "goal_m": 0.27
     },
     "none": {
       "decisions": {
@@ -148,7 +150,7 @@
           "why": "worst_minimax_below_tau"
         }
       },
-      "goal_m": 4.65
+      "goal_m": 5.35
     }
   },
   "world1": {
