@@ -1,0 +1,19 @@
+# Q4 isolation image: python:3.12-slim + pinned light deps for the restricted prediction stage.
+# Build (host):  docker build -t hw-q4-predict -f Dockerfile.predict .
+# Runtime flags are enforced by run_isolated_predict.ps1 (never relax them here):
+#   --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUTF8=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Prediction-stage runtime deps only (mirrors requirements_predict.txt, pinned).
+# Build host needs network for this step; runtime container has --network none.
+COPY requirements_predict.txt /app/requirements_predict.txt
+RUN pip install --no-cache-dir -r /app/requirements_predict.txt
+
+# Sanitized inference sources are mounted :ro at runtime; nothing else is baked in.
+WORKDIR /app
+CMD ["python", "-B", "-X", "utf8", "predict_payload.py", "--help"]

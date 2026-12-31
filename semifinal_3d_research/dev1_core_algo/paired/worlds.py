@@ -62,16 +62,16 @@ def _hidden_params(mech, rng):
         p['mu'] = float(rng.uniform(0.30, 0.42))
     elif mech == 'quad':
         p['law'] = 'quad'
-        p['q'] = float(rng.uniform(0.45, 1.10))
+        p['q'] = float(rng.uniform(2.50, 4.50))
     elif mech == 'piecewise':
         p['law'] = 'piecewise'
-        p['mu'] = float(rng.uniform(0.28, 0.36))
-        p['mu2'] = float(rng.uniform(0.05, 0.12))
-        p['v_sw'] = float(rng.uniform(0.7, 1.3))
+        p['mu'] = float(rng.uniform(0.32, 0.40))
+        p['mu2'] = float(rng.uniform(0.03, 0.08))
+        p['v_sw'] = float(rng.uniform(0.6, 1.2))
     elif mech == 'sensor_nl':
         p['s'] = float(rng.uniform(0.92, 1.08))
         p['b'] = float(rng.uniform(-0.04, 0.04))
-        p['c'] = float(rng.uniform(0.18, 0.36))
+        p['c'] = float(rng.uniform(0.30, 0.55))
     return p
 
 
@@ -89,12 +89,12 @@ def _true_distance(v, p):
     raise ValueError(p['law'])
 
 
-def make_world(seed, idx):
+def make_world(seed, idx, force_mechanism=None):
     rng = _rng(seed, idx, 100)
     rnoise = _rng(seed, idx, 101)
     design = _draw_trial_design(rng)
     weights = np.array([0.14, 0.14, 0.12, 0.10, 0.08, 0.10, 0.10, 0.12, 0.10])
-    mech = str(rng.choice(MECHS, p=weights))
+    mech = str(force_mechanism) if force_mechanism is not None else str(rng.choice(MECHS, p=weights))
     p = _hidden_params(mech, rng)
     if mech == 'outlier':
         n_slots = len(design['speeds']) * design['n_rep']
@@ -145,6 +145,10 @@ def make_world(seed, idx):
 
 def make_split(seed, n):
     return [make_world(seed, k) for k in range(int(n))]
+
+
+def make_clean_split(seed, n):
+    return [make_world(seed, k, force_mechanism='clean') for k in range(int(n))]
 
 
 # ---------------------------------------------------------------- near/far paired worlds
@@ -208,44 +212,90 @@ def build_near_far_design():
 
 # ---------------------------------------------------------------- S0/S1/S2 withdrawal families
 def make_withdrawal_family(seed, idx):
-    """Same-source copy (S1) must equal S0 in diagnosis; independent S2 is pre-given.
-    Hidden truth is whether the sensor or the drag explanation generated S0."""
+    """Randomized shared-evidence family with near/far/none goals and S0/S1/S2 variants.
+    S0 uses varying speeds/k/s and small measurement noise (not one reused noiseless record)."""
     rng = _rng(seed, idx, 200)
     rnoise = _rng(seed, idx, 201)
+    best = None
+    for attempt in range(40):
+        rr = _rng(seed, idx, 220 + attempt)
+        mu = PH.MU_NOM
+        speeds = tuple(sorted(float(x) for x in rr.choice(SPEED_POOL, size=2, replace=False)))
+        k1 = float(rr.uniform(0.05, 0.22))
+        d1 = [float(PH.d_linear(v, k1, mu)) for v in speeds]
+        d2 = [float(PH.d_const(v, mu)) for v in speeds]
+        if abs(d2[1] - d2[0]) < 1e-9:
+            continue
+        s = (d1[1] - d1[0]) / (d2[1] - d2[0])
+        b = d1[0] - PH.L_CAM - s * (d2[0] - PH.L_CAM)
+        if not (0.80 <= s <= 1.20) or abs(s - 1.0) < 0.02:
+            continue
+        pstar = PH.L_CAM - b / (s - 1.0)
+        if not (0.05 <= pstar <= 0.95):
+            continue
+        # find near/far goals on the fine 0.05 grid
+        near = far = None
+        for g in np.round(np.arange(0.15, 4.001, 0.01), 3):
+            h1 = _hit_actions(mu, k1, float(g))
+            h2 = _hit_actions(mu, 0.0, float(g))
+            common = h1 & h2
+            if near is None and common.any() and (h1 & ~h2).any() and (h2 & ~h1).any():
+                near = float(g)
+            if far is None and h1.any() and h2.any() and not common.any():
+                far = float(g)
+            if near is not None and far is not None:
+                break
+        if near is not None and far is not None:
+            best = (speeds, k1, s, b, pstar, near, far)
+            break
+    if best is None:
+        raise RuntimeError('could not construct near/far withdrawal family')
+    speeds, k1, s, b, pstar, near, far = best
+    sig_slide = float(rnoise.choice([0.002, 0.004]))
+    sig_calib = float(rnoise.choice([0.001, 0.003]))
+    slide = []
+    d1 = [float(PH.d_linear(v, k1, PH.MU_NOM)) for v in speeds]
+    for v, y0 in zip(speeds, d1):
+        for _ in range(2):
+            y = y0 + float(rnoise.normal(0.0, sig_slide))
+            slide.append({'speed': float(v), 'value': round(y, 6)})
+    order = rnoise.permutation(len(slide))
+    slide = [slide[int(i)] for i in order]
+    calib = []
+    for _ in range(2):
+        y = pstar + float(rnoise.normal(0.0, sig_calib))
+        calib.append({'position': round(pstar, 6), 'value': round(y, 6), 'origin_id': 'calib_main'})
+    evidence = {'slide': slide, 'calibration': calib,
+                'prior': {'mu_nom': PH.MU_NOM, 'sigma_slide_m': sig_slide,
+                          'sigma_calib_m': sig_calib, 'camera_L_m': PH.L_CAM},
+                'units': {'distance': 'm', 'speed': 'm/s', 'impulse': 'N*s'},
+                'device': {'same_track_as_slide': True, 'device_id': 'dev_wd'}}
+    evidence['evidence_sha256'] = sha256_text(canonical_json(evidence))
     true_kind = 'drag' if rng.random() < 0.5 else 'sensor'
-    # base near/far ambiguous evidence style: use fixed speeds 0.8,1.6 and construct
-    # a plausible ambiguous pair; truth is one of the two explanations.
-    design = build_near_far_design()
-    ev = design['evidence']
-    # independent S2 archive readings at a fixed position (0.80 and 1.20), generated from
-    # either the drag-world sensor params (s=1,b=0) or the sensor-world affine params.
-    s_sensor = design['world2']['s']
-    b_sensor = design['world2']['b']
-    s_true = 1.0 if true_kind == 'drag' else s_sensor
-    b_true = 0.0 if true_kind == 'drag' else b_sensor
-    # S0 evidence's original/leading explanation is the drag world (identity camera);
-    # 'support_original' therefore matches drag, 'correct' matches the hidden true kind.
-    s_orig, b_orig = 1.0, 0.0
+    s_sensor, b_sensor = float(s), float(b)
+    s_true, b_true = (1.0, 0.0) if true_kind == 'drag' else (s_sensor, b_sensor)
+    s1_extra = [dict(r) for r in calib]
     pos = (0.80, 1.20)
     s2_types = {}
     for name, (ss, bb, sig) in {
         'correct': (s_true, b_true, 0.02),
-        'support_original': (s_orig, b_orig, 0.02),
+        'support_original': (1.0, 0.0, 0.02),
         'uninformative': (1.0, 0.0, 0.60),
     }.items():
         rows = []
-        for j, p0 in enumerate(pos):
+        for p0 in pos:
             y = float(PH.camera(p0, ss, bb)) + float(rnoise.normal(0.0, sig))
             rows.append({'position': float(p0), 'value': round(y, 6),
                          'origin_id': 'archive_ind', 'sigma': float(sig)})
         s2_types[name] = rows
-    # S1 same-source duplicate: duplicate calibration readings with same origin_id
-    s1_extra = [dict(r, value=r['value']) for r in ev['calibration']]
     return {'family_id': f'{seed}:wdf:{idx:04d}', 'seed': int(seed), 'index': int(idx),
-            'true_kind': true_kind, 's0_evidence': ev, 's1_extra': s1_extra,
-            's2_archive': s2_types,
+            'true_kind': true_kind, 's0_evidence': evidence, 's1_extra': s1_extra,
+            's2_archive': s2_types, 'goals': {'near': near, 'far': far},
+            'world1': {'law': 'linear', 'mu': PH.MU_NOM, 'k': k1, 's': 1.0, 'b': 0.0},
+            'world2': {'law': 'linear', 'mu': PH.MU_NOM, 'k': 0.0, 's': s_sensor, 'b': b_sensor},
             'sensor_world': {'s': s_sensor, 'b': b_sensor},
-            'truth_origin': {'origin_id': 'archive_ind', 'correct_s': s_true, 'correct_b': b_true}}
+            'truth_origin': {'origin_id': 'archive_ind', 'correct_s': s_true, 'correct_b': b_true},
+            'calibration_position': pstar}
 
 
 def shortcut_features(public_task, truth):

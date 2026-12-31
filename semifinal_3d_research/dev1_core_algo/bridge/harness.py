@@ -23,9 +23,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-# Public snapshot layout: this file lives at
-#   <repo>/semifinal_3d_research/dev1_core_algo/bridge/harness.py
-# and reuses Dev3 contracts/cv_pipeline from sibling directories of semifinal_3d_research/.
+# Public snapshot layout: reuses Dev3 contracts/cv_pipeline from sibling directories
+# of semifinal_3d_research/ (no private vendor tree is bundled).
 VENDOR = Path(__file__).resolve().parents[2]
 for _p in (str(VENDOR), str(VENDOR / 'cv_pipeline')):
     if _p not in sys.path:
@@ -94,6 +93,18 @@ def _payload_hash(obj: Dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+
+def _validate_reading_pre_float(obs):
+    """Validate sigma and (if valid) y before any float conversion; raise InvalidReadingError."""
+    sig = getattr(obs, 'sigma_cv_m', None)
+    if sig is None or isinstance(sig, bool) or not isinstance(sig, (int, float)) or not math.isfinite(float(sig)) or float(sig) <= 0.0:
+        raise InvalidReadingError(f'sigma_cv_m is missing/non-finite/non-positive: {sig!r}')
+    if obs.valid:
+        y = getattr(obs, 'y_hat_m', None)
+        if y is None or isinstance(y, bool) or not isinstance(y, (int, float)) or not math.isfinite(float(y)):
+            raise InvalidReadingError(f'valid observation has missing/non-finite y_hat_m: {y!r}')
+    return True
+
 def _finite(x: Any) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(float(x))
 
@@ -154,6 +165,8 @@ class SessionLedger:
         ts = [float(f.timestamp_s) for f, _ in frames]
         if len(set(ts)) != len(ts):
             raise ReceiptError('ambiguous multi-frame video: duplicate timestamps')
+        for _f, _o in frames:
+            _validate_reading_pre_float(_o)
         order = sorted(range(len(frames)), key=lambda i: ts[i])
         frame, obs = frames[order[-1]]
         if not obs.valid:

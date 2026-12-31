@@ -1,6 +1,17 @@
 {
+  "action_grid": {
+    "n_actions": 97,
+    "start_ns": 0.2,
+    "step_ns": 0.05,
+    "stop_ns": 5.0,
+    "values_sample": [
+      0.2,
+      0.25,
+      5.0
+    ]
+  },
   "calibration_position": 0.07303523989759325,
-  "description": "同一份共享证据（sha=f1cd6eac783c）对应两个世界：W1 线性阻力 k=0.10，W2 恒摩擦+仿射传感器失真 s=0.9518, b=-0.0230，标定点 0.0730 处两模型读数完全一致。近目标 0.29 m：candidate_source=execute（冲量 1.2，W1命中=True, W2命中=True）；远目标 0.68 m：candidate_source=pause，mean_hit=execute（冲量 1.8，W1命中=False, W2命中=True）；不可达目标 1.54 m：candidate_source=pause。",
+  "description": "action_grid=0.05 N*s (97 actions), tol=0.05 m; shared evidence sha=f1cd6eac783c, W1 drag k=0.10, W2 sensor s=0.9518/b=-0.0230. near 0.29 m candidate=execute impulse=1.2 hitW1=True hitW2=True; far 1.07 m candidate=pause, mean_hit=execute impulse=2.35 hitW1=True hitW2=False; none 4.65 m candidate=pause.",
   "evidence": {
     "calibration": [
       {
@@ -51,40 +62,41 @@
   },
   "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
   "goals": {
-    "far": 0.68,
+    "far": 1.07,
     "near": 0.29,
-    "none": 1.54
+    "none": 4.65
   },
-  "schema": "q3-near-far-v1",
+  "schema": "q4-near-far-v1",
   "speeds": [
     0.8,
     1.6
   ],
+  "tol_m": 0.05,
   "variants": {
     "far": {
       "decisions": {
         "candidate_source": {
           "action": "pause",
           "impulse": null,
-          "score": 0.4982166044203825,
+          "score": 0.4058259980658512,
           "why": "no_source_stable_action"
         },
         "mean_hit": {
           "action": "execute",
-          "hit_world1": false,
-          "hit_world2": true,
-          "impulse": 1.8,
-          "score": 0.7148131267845017,
-          "why": "mean_propose_mean_reject_ok"
+          "hit_world1": true,
+          "hit_world2": false,
+          "impulse": 2.35,
+          "score": 0.7792689799023358,
+          "why": "mean_hit_ok"
         },
         "worst_minimax": {
           "action": "pause",
           "impulse": null,
-          "score": 0.4982166044203825,
-          "why": "worst_propose_worst_reject_below_tau"
+          "score": 0.4058259980658512,
+          "why": "worst_minimax_below_tau"
         }
       },
-      "goal_m": 0.68
+      "goal_m": 1.07
     },
     "near": {
       "decisions": {
@@ -93,7 +105,7 @@
           "hit_world1": true,
           "hit_world2": true,
           "impulse": 1.2,
-          "score": 0.9839951842470802,
+          "score": 0.9839478074267516,
           "why": "source_stable_execute"
         },
         "mean_hit": {
@@ -101,16 +113,16 @@
           "hit_world1": true,
           "hit_world2": true,
           "impulse": 1.2,
-          "score": 0.9850681992945016,
-          "why": "mean_propose_mean_reject_ok"
+          "score": 0.9846995873980068,
+          "why": "mean_hit_ok"
         },
         "worst_minimax": {
           "action": "execute",
           "hit_world1": true,
           "hit_world2": true,
           "impulse": 1.2,
-          "score": 0.9839951842470802,
-          "why": "worst_propose_worst_reject_ok"
+          "score": 0.9839478074267516,
+          "why": "worst_minimax_ok"
         }
       },
       "goal_m": 0.29
@@ -120,23 +132,23 @@
         "candidate_source": {
           "action": "pause",
           "impulse": null,
-          "score": 0.3378088331107991,
+          "score": 0.0,
           "why": "no_source_stable_action"
         },
         "mean_hit": {
           "action": "pause",
           "impulse": null,
-          "score": 0.3823306599893655,
-          "why": "mean_propose_mean_reject_below_tau"
+          "score": 0.141672797604994,
+          "why": "mean_hit_below_tau"
         },
         "worst_minimax": {
           "action": "pause",
           "impulse": null,
-          "score": 0.33780883311079907,
-          "why": "worst_propose_worst_reject_below_tau"
+          "score": 0.0,
+          "why": "worst_minimax_below_tau"
         }
       },
-      "goal_m": 1.54
+      "goal_m": 4.65
     }
   },
   "world1": {
