@@ -111,5 +111,41 @@ def task_b_hit(impulses, goal, mu, k, mass=MASS_B, t=TERM, tol=TOL_B):
     return (np.abs(x - goal) <= tol), x
 
 
-def camera(x, s, b):
-    return L_CAM + s * (np.asarray(x, dtype=float) - L_CAM) + b
+def camera(x, s, b, c=0.0):
+    dx = np.asarray(x, dtype=float) - L_CAM
+    return L_CAM + s * dx + b + c * dx * dx
+
+
+# ---- Q3 additions (backward compatible with Q2 names used by policies/generator) ----
+def x_nowall_linear(v0, mu, k, t=TERM):
+    return x_nowall(v0, mu, k, t)
+
+
+def x_nowall_quad(v0, mu, q, t=TERM):
+    v0 = np.asarray(v0, dtype=float)
+    a = mu * G
+    if q <= 1e-10:
+        return np.where(v0 <= a * t, v0 * v0 / (2.0 * a), v0 * t - 0.5 * a * t * t)
+    sq = math.sqrt(a * q)
+    v0c = np.maximum(v0, 0.0)
+    theta = np.arctan(v0c * math.sqrt(q / a))
+    t_stop = theta / sq
+    stopped = t >= t_stop
+    th_t = np.maximum(theta - sq * t, 0.0)
+    v_t = math.sqrt(a / q) * np.tan(th_t)
+    denom = a + q * v_t * v_t
+    x = np.log((a + q * v0c * v0c) / np.maximum(denom, 1e-12)) / (2.0 * q)
+    d_stop = np.log1p(q * v0c * v0c / a) / (2.0 * q)
+    return np.where(stopped, d_stop, x)
+
+
+def x_nowall_piecewise(v0, mu1, mu2, v_sw=1.0, t=TERM):
+    v0 = np.asarray(v0, dtype=float)
+    a1, a2 = mu1 * G, mu2 * G
+    t1 = np.where(v0 > v_sw, (v0 - v_sw) / a1, 0.0)
+    d1 = np.where(v0 > v_sw, (v0 * v0 - v_sw * v_sw) / (2.0 * a1), 0.0)
+    t2 = v_sw / a2
+    x1 = v0 * t - 0.5 * a1 * t * t
+    tau = np.maximum(t - t1, 0.0)
+    x2 = d1 + v_sw * tau - 0.5 * a2 * tau * tau
+    return np.where(t <= t1, x1, np.where(t <= t1 + t2, x2, d1 + v_sw * v_sw / (2.0 * a2)))

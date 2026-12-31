@@ -25,8 +25,7 @@ import numpy as np
 
 # Public snapshot layout: this file lives at
 #   <repo>/semifinal_3d_research/dev1_core_algo/bridge/harness.py
-# and reuses Dev3 contracts/cv_pipeline from the sibling directories of
-# semifinal_3d_research/ (relative paths, no private working copy).
+# and reuses Dev3 contracts/cv_pipeline from sibling directories of semifinal_3d_research/.
 VENDOR = Path(__file__).resolve().parents[2]
 for _p in (str(VENDOR), str(VENDOR / 'cv_pipeline')):
     if _p not in sys.path:
@@ -87,6 +86,10 @@ class ActionOrderError(BridgeError):
     code = 'candidate_order_mismatch'
 
 
+class InvalidReadingError(ReceiptError):
+    code = 'invalid_reading'
+
+
 def _payload_hash(obj: Dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -126,6 +129,7 @@ class SessionLedger:
     frame_ids_used: set = field(default_factory=set)
     last_timestamp_s: Optional[float] = None
     decisions_out: List[Dict[str, Any]] = field(default_factory=list)      # isolated scoring end
+    execute_outputs: List[Dict[str, Any]] = field(default_factory=list)    # terminal execute results (never history)
     pending_receipts: List[Dict[str, Any]] = field(default_factory=list)   # raw actions awaiting merge
 
     # ---------------- helpers
@@ -139,12 +143,14 @@ class SessionLedger:
         if self.closed:
             raise SessionExpiredError(f'session {self.session_id} is closed')
 
-    def merge_video_frames(self, frames: Sequence[Tuple[FrameMeta, CVObservation]]) -> Tuple[FrameMeta, CVObservation]:
-        """Contract: one action -> one terminal frame. Multi-frame video is merged BEFORE delivery."""
+    def resolve_terminal_frames(self, frames: Sequence[Tuple[FrameMeta, CVObservation]],
+                                 motion_tol_m: float = 0.02) -> Tuple[FrameMeta, CVObservation]:
+        """One action -> one terminal frame.  If the terminal frame is invalid, it stays invalid
+        (earlier valid frames are NEVER substituted).  Multi-frame fusion is allowed only after
+        a stationary-window check, and sigma is conservatively kept at max individual sigma
+        (correlated/duplicate frames cannot create fake precision)."""
         if not frames:
-            raise ReceiptError('empty frame list cannot be merged')
-        # deterministic rule: terminal frame is the last frame with strictly max timestamp;
-        # duplicate timestamps are rejected as an ambiguous video.
+            raise ReceiptError('empty frame list cannot be resolved')
         ts = [float(f.timestamp_s) for f, _ in frames]
         if len(set(ts)) != len(ts):
             raise ReceiptError('ambiguous multi-frame video: duplicate timestamps')
@@ -152,15 +158,25 @@ class SessionLedger:
         frame, obs = frames[order[-1]]
         if not obs.valid:
             return frame, obs
-        # if multiple valid frames, average estimate and combine sigma in quadrature
         valids = [o for _, o in frames if o.valid]
-        if len(valids) > 1:
-            y = float(np.mean([o.y_hat_m for o in valids]))
-            sig = float(math.sqrt(sum(o.sigma_cv_m ** 2 for o in valids)) / len(valids))
-            obs = CVObservation(frame_id=frame.frame_id, y_hat_m=round(y, 6), sigma_cv_m=round(sig, 6),
-                                valid=True, wall_detected=obs.wall_detected,
-                                confidence=float(np.mean([o.confidence for o in valids])), reason='merged_video')
+        if len(valids) <= 1:
+            return frame, obs
+        ys = [float(o.y_hat_m) for o in valids]
+        if max(ys) - min(ys) <= float(motion_tol_m):
+            # stationary window: fusion allowed but no sigma shrinkage
+            y = float(np.mean(ys))
+            sig = float(max(float(o.sigma_cv_m) for o in valids))
+            return frame, CVObservation(frame_id=frame.frame_id, y_hat_m=round(y, 6),
+                                        sigma_cv_m=round(sig, 6), valid=True,
+                                        wall_detected=obs.wall_detected,
+                                        confidence=float(np.mean([o.confidence for o in valids])),
+                                        reason='stationary_window_fusion_no_sigma_gain')
+        # moving trajectory: terminal frame only (do not average motion history)
         return frame, obs
+
+    # backward-compatible name
+    def merge_video_frames(self, frames, motion_tol_m: float = 0.02):
+        return self.resolve_terminal_frames(frames, motion_tol_m=motion_tol_m)
 
     # ---------------- probe / execute issue
     def issue_probe(self, *, action_event_id: str, frame_id: str, impulse_ns: float,
@@ -246,7 +262,11 @@ class SessionLedger:
     # ---------------- receipt / observation consumption
     def consume(self, *, action_event_id: str, step_idx: int, frame: FrameMeta,
                 obs: CVObservation, session_id: Optional[str] = None) -> Tuple[Optional[HistoryStep], Dict[str, Any]]:
-        """Deliver one terminal frame for an issued action. Never charges budget again."""
+        """Deliver one terminal frame for an issued action.
+        * regular/probe valid observation -> one HistoryStep (except duplicate receipts);
+        * execute valid observation -> isolated execute_outputs ONLY (never HistoryStep);
+        * malformed/invalid sigma or non-finite readings rejected BEFORE any float conversion;
+        * never charges budget; never falls back to an older valid frame."""
         self._check_open()
         if session_id is not None and session_id != self.session_id:
             raise SessionExpiredError(f'receipt session {session_id} != {self.session_id}')
@@ -256,11 +276,17 @@ class SessionLedger:
             raise ReceiptError(f'observation for unknown action_event_id={aid}')
         if str(frame.frame_id) != rc.frame_id or str(obs.frame_id) != rc.frame_id:
             raise FrameMismatchError(f'frame_id mismatch: obs={obs.frame_id} frame={frame.frame_id} receipt={rc.frame_id}')
-        if frame.phase not in ('regular', 'probe', 'execute'):
-            raise ReceiptError(f'invalid frame phase {frame.phase!r}')
         expected_phase = 'regular' if rc.phase == 'regular' else rc.phase
         if frame.phase != expected_phase:
             raise ReceiptError(f'phase mismatch: frame {frame.phase} vs action {rc.phase}')
+        # strict validation BEFORE mutating state / float conversion
+        sig = getattr(obs, 'sigma_cv_m', None)
+        if sig is None or isinstance(sig, bool) or not isinstance(sig, (int, float)) or not math.isfinite(float(sig)) or float(sig) <= 0.0:
+            raise InvalidReadingError(f'sigma_cv_m is missing/non-finite/non-positive: {sig!r}')
+        if obs.valid:
+            yv = getattr(obs, 'y_hat_m', None)
+            if yv is None or isinstance(yv, bool) or not isinstance(yv, (int, float)) or not math.isfinite(float(yv)):
+                raise InvalidReadingError(f'valid observation has missing/non-finite y_hat_m: {yv!r}')
         if aid in self.consumed:
             ev = self._log('duplicate_receipt', action_event_id=aid, frame_id=rc.frame_id,
                            produces_history_step=False, budget_charged=False, charged=False,
@@ -276,14 +302,28 @@ class SessionLedger:
         self.last_timestamp_s = float(frame.timestamp_s)
         self.frame_ids_used.add(str(frame.frame_id))
         self.consumed[aid] = str(frame.frame_id)
-        sigma_obs = float(obs.sigma_cv_m) if self.cv_includes_sensor_noise else \
-            float(math.sqrt(obs.sigma_cv_m ** 2 + self.sigma_phys_m ** 2))
+        # execute path: terminal result goes ONLY to the isolated scoring side
+        if rc.phase == 'execute':
+            got = {'action_event_id': aid, 'frame_id': str(frame.frame_id),
+                   'valid_terminal': bool(obs.valid),
+                   'y_hat_m': (float(obs.y_hat_m) if obs.valid else None),
+                   'sigma_cv_m': (float(obs.sigma_cv_m) if obs.valid else None),
+                   'reason': obs.reason, 'impulse_ns': float(rc.impulse_ns),
+                   'wall_m': rc.wall_m}
+            self.execute_outputs.append(got)
+            ev = self._log('execute_terminal', action_event_id=aid, frame_id=str(frame.frame_id),
+                           valid_terminal=bool(obs.valid), produces_history_step=False,
+                           budget_charged=False, charged=False, budget_used_after=self.budget_used,
+                           reason=obs.reason)
+            return None, ev
         if not obs.valid:
             ev = self._log('invalid_observation', action_event_id=aid, frame_id=str(frame.frame_id),
                            valid=False, reason=obs.reason, produces_history_step=False,
                            budget_charged=False, charged=False, budget_used_after=self.budget_used,
                            phase=rc.phase)
             return None, ev
+        sigma_obs = float(obs.sigma_cv_m) if self.cv_includes_sensor_noise else \
+            float(math.sqrt(float(obs.sigma_cv_m) ** 2 + self.sigma_phys_m ** 2))
         hist_phase = 'probe' if rc.phase == 'probe' else 'regular'
         hs = HistoryStep(step_idx=int(step_idx), phase=hist_phase, impulse_ns=float(rc.impulse_ns),
                          wall_m=rc.wall_m, y_obs_m=float(obs.y_hat_m), sigma_obs_m=sigma_obs)

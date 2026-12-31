@@ -1,0 +1,162 @@
+{
+  "calibration_position": 0.07303523989759325,
+  "description": "同一份共享证据（sha=f1cd6eac783c）对应两个世界：W1 线性阻力 k=0.10，W2 恒摩擦+仿射传感器失真 s=0.9518, b=-0.0230，标定点 0.0730 处两模型读数完全一致。近目标 0.29 m：candidate_source=execute（冲量 1.2，W1命中=True, W2命中=True）；远目标 0.68 m：candidate_source=pause，mean_hit=execute（冲量 1.8，W1命中=False, W2命中=True）；不可达目标 1.54 m：candidate_source=pause。",
+  "evidence": {
+    "calibration": [
+      {
+        "origin_id": "calib_main",
+        "position": 0.073035,
+        "value": 0.073035
+      },
+      {
+        "origin_id": "calib_main",
+        "position": 0.073035,
+        "value": 0.073035
+      }
+    ],
+    "device": {
+      "device_id": "dev_near_far",
+      "same_track_as_slide": true
+    },
+    "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
+    "prior": {
+      "camera_L_m": 0.55,
+      "mu_nom": 0.25,
+      "sigma_calib_m": 0.0,
+      "sigma_slide_m": 0.0
+    },
+    "slide": [
+      {
+        "speed": 0.8,
+        "value": 0.127709
+      },
+      {
+        "speed": 0.8,
+        "value": 0.127709
+      },
+      {
+        "speed": 1.6,
+        "value": 0.500272
+      },
+      {
+        "speed": 1.6,
+        "value": 0.500272
+      }
+    ],
+    "units": {
+      "distance": "m",
+      "impulse": "N*s",
+      "speed": "m/s"
+    }
+  },
+  "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
+  "goals": {
+    "far": 0.68,
+    "near": 0.29,
+    "none": 1.54
+  },
+  "schema": "q3-near-far-v1",
+  "speeds": [
+    0.8,
+    1.6
+  ],
+  "variants": {
+    "far": {
+      "decisions": {
+        "candidate_source": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.4982166044203825,
+          "why": "no_source_stable_action"
+        },
+        "mean_hit": {
+          "action": "execute",
+          "hit_world1": false,
+          "hit_world2": true,
+          "impulse": 1.8,
+          "score": 0.7148131267845017,
+          "why": "mean_propose_mean_reject_ok"
+        },
+        "worst_minimax": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.4982166044203825,
+          "why": "worst_propose_worst_reject_below_tau"
+        }
+      },
+      "goal_m": 0.68
+    },
+    "near": {
+      "decisions": {
+        "candidate_source": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.2,
+          "score": 0.9839951842470802,
+          "why": "source_stable_execute"
+        },
+        "mean_hit": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.2,
+          "score": 0.9850681992945016,
+          "why": "mean_propose_mean_reject_ok"
+        },
+        "worst_minimax": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.2,
+          "score": 0.9839951842470802,
+          "why": "worst_propose_worst_reject_ok"
+        }
+      },
+      "goal_m": 0.29
+    },
+    "none": {
+      "decisions": {
+        "candidate_source": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.3378088331107991,
+          "why": "no_source_stable_action"
+        },
+        "mean_hit": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.3823306599893655,
+          "why": "mean_propose_mean_reject_below_tau"
+        },
+        "worst_minimax": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.33780883311079907,
+          "why": "worst_propose_worst_reject_below_tau"
+        }
+      },
+      "goal_m": 1.54
+    }
+  },
+  "world1": {
+    "b": 0.0,
+    "c": 0.0,
+    "k": 0.1,
+    "law": "linear",
+    "mu": 0.25,
+    "mu2": null,
+    "q": 0.0,
+    "s": 1.0
+  },
+  "world2": {
+    "b": -0.022998148567787202,
+    "c": 0.0,
+    "k": 0.0,
+    "law": "linear",
+    "mu": 0.25,
+    "mu2": null,
+    "q": 0.0,
+    "s": 0.9517822898218951
+  }
+}
