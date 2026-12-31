@@ -2,6 +2,12 @@
 
 > **分支隔离说明**：本目录仅存在于 `feat/semifinal-3d-r1-r3` 分支。`main` 分支保持为纯净的 **v0.2.1**（Hackbridge × neXus 2027 检查点 1 冻结发布），未被修改；本目录所有试验与基准均**不替换**初赛冻结证据。
 
+## 开发 2 与开发 3 联调入口
+
+[联调与验收卡](integration/README.md) · [开发 2 预测和独立计分](integration/DEV2.md) · [开发 3 视觉与三维交互](integration/DEV3.md)
+
+先使用 [公开格式样例](integration/examples.json) 检查接口。另有 [仅供独立评分的人工记录](integration/scoring_only.json)。所有样例均为手工构造，真实联调和模型效果待验证。
+
 ## 目录导航
 
 | 路径 | 内容 |

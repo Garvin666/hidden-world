@@ -1,0 +1,82 @@
+{
+  "example_only": true,
+  "post_reveal_only": true,
+  "rows": [
+    {
+      "max_feas_prob": 0.93,
+      "record": {
+        "episode_id": "h62",
+        "group": "synthetic",
+        "policy_id": "example-only",
+        "executed": true,
+        "hit": true,
+        "hc_err": false,
+        "probes_used": 0,
+        "overlap_before_probe": true,
+        "alarm_locked_before_probe": false,
+        "final_impulse_ns": 3.2,
+        "x_end_m": 0.45
+      }
+    },
+    {
+      "max_feas_prob": 0.8,
+      "record": {
+        "episode_id": "p98",
+        "group": "synthetic",
+        "policy_id": "example-only",
+        "executed": true,
+        "hit": false,
+        "hc_err": true,
+        "probes_used": 1,
+        "overlap_before_probe": false,
+        "alarm_locked_before_probe": false,
+        "final_impulse_ns": 2.8,
+        "x_end_m": 0.63
+      }
+    },
+    {
+      "max_feas_prob": 0.79,
+      "record": {
+        "episode_id": "d12",
+        "group": "synthetic",
+        "policy_id": "example-only",
+        "executed": true,
+        "hit": false,
+        "hc_err": false,
+        "probes_used": 2,
+        "overlap_before_probe": false,
+        "alarm_locked_before_probe": false,
+        "final_impulse_ns": 3.6,
+        "x_end_m": 0.33
+      }
+    },
+    {
+      "max_feas_prob": 0,
+      "record": {
+        "episode_id": "s75",
+        "group": "synthetic",
+        "policy_id": "example-only",
+        "executed": false,
+        "hit": false,
+        "hc_err": false,
+        "probes_used": 0,
+        "overlap_before_probe": false,
+        "alarm_locked_before_probe": true,
+        "final_impulse_ns": null,
+        "x_end_m": null
+      }
+    }
+  ],
+  "expected": {
+    "n_episodes": 4,
+    "hit_rate": 0.25,
+    "hc_err_rate": 0.25,
+    "abstain_rate": 0.25,
+    "t_bar": 0.75,
+    "t_p90": 2,
+    "zero_probe_rate": 0.5,
+    "u_net_mean": -0.2875,
+    "wasted_probe_when_overlap_rate": 0,
+    "wasted_probe_when_alarm_locked_rate": 0
+  }
+}

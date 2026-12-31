@@ -1,0 +1,336 @@
+{
+  "example_only": true,
+  "cv_cases": [
+    {
+      "event_id": "a61",
+      "frame": {
+        "frame_id": "f84",
+        "phase": "regular",
+        "timestamp_s": 1
+      },
+      "observation": {
+        "frame_id": "f84",
+        "y_hat_m": 0.112,
+        "sigma_cv_m": 0.018,
+        "valid": true,
+        "wall_detected": true,
+        "confidence": 0.95,
+        "reason": "ok"
+      },
+      "history_delta": [
+        {
+          "step_idx": 0,
+          "phase": "regular",
+          "impulse_ns": 3.3,
+          "wall_m": 0.55,
+          "y_obs_m": 0.112,
+          "sigma_obs_m": 0.018
+        }
+      ]
+    },
+    {
+      "event_id": "b29",
+      "frame": {
+        "frame_id": "f85",
+        "phase": "regular",
+        "timestamp_s": 1
+      },
+      "observation": {
+        "frame_id": "f85",
+        "y_hat_m": null,
+        "sigma_cv_m": 0.018,
+        "valid": false,
+        "wall_detected": false,
+        "confidence": 0,
+        "reason": "occluded"
+      },
+      "history_delta": []
+    },
+    {
+      "event_id": "c37",
+      "frame": {
+        "frame_id": "f86",
+        "phase": "regular",
+        "timestamp_s": 1
+      },
+      "observation": {
+        "frame_id": "f86",
+        "y_hat_m": -0.26,
+        "sigma_cv_m": 0.018,
+        "valid": true,
+        "wall_detected": true,
+        "confidence": 0.95,
+        "reason": "ok"
+      },
+      "history_delta": [
+        {
+          "step_idx": 0,
+          "phase": "regular",
+          "impulse_ns": 3.3,
+          "wall_m": 0.55,
+          "y_obs_m": -0.26,
+          "sigma_obs_m": 0.018
+        }
+      ]
+    }
+  ],
+  "world_model": {
+    "model_id": "example-only",
+    "history": [
+      {
+        "step_idx": 0,
+        "phase": "regular",
+        "impulse_ns": 3.3,
+        "wall_m": 0.55,
+        "y_obs_m": 0.112,
+        "sigma_obs_m": 0.018
+      }
+    ],
+    "task": {
+      "task_id": "q17",
+      "mass_kg": 1.05,
+      "mu_base": 0.24,
+      "goal_cam_m": 0.46,
+      "tol_m": 0.085,
+      "deadline_s": 1.4,
+      "wall_m": 0.9
+    },
+    "probe": {
+      "probe_id": "rev_n0500",
+      "impulse_ns": -1.5660459763365826,
+      "target_x_m": -0.5,
+      "wall_m": null,
+      "cost": 1,
+      "description": "long reverse free slide"
+    },
+    "candidate_impulses_ns": [
+      3.6,
+      2.8,
+      3.2
+    ],
+    "example_outputs": {
+      "predict_observation": {
+        "mean_m": -0.48,
+        "std_m": 0.05,
+        "p05_m": -0.562,
+        "p95_m": -0.398,
+        "hit_wall_prob": 0
+      },
+      "predict_task_outcome": {
+        "impulse_ns": 3.2,
+        "prediction": {
+          "mean_m": 0.455,
+          "std_m": 0.033,
+          "p05_m": 0.401,
+          "p95_m": 0.509,
+          "hit_wall_prob": 0.99
+        },
+        "rollout": {
+          "times_s": [
+            0,
+            0.35,
+            0.7,
+            1.4
+          ],
+          "x_mean_m": [
+            0,
+            0.88,
+            0.568,
+            0.455
+          ],
+          "x_std_m": [
+            0,
+            0.01,
+            0.026,
+            0.033
+          ],
+          "hit_wall_prob": 0.99
+        }
+      },
+      "feasible_action_probs": [
+        0.19,
+        0.57,
+        0.93
+      ]
+    },
+    "reversed": {
+      "candidate_impulses_ns": [
+        3.2,
+        2.8,
+        3.6
+      ],
+      "feasible_action_probs": [
+        0.93,
+        0.57,
+        0.19
+      ]
+    }
+  },
+  "decisions": [
+    {
+      "schema_version": "latent-interface-v1.0",
+      "episode_id": "u41",
+      "decision_type": "execute",
+      "stage1": {
+        "status": "normal",
+        "alarm_locked": false,
+        "chi2_min": null,
+        "chi2_thresh": null,
+        "family_probs": {
+          "N": 0.95,
+          "W": 0.05
+        },
+        "reason": "action_overlap"
+      },
+      "budget_used": 0,
+      "budget_max": 2,
+      "max_feas_prob": 0.93,
+      "overlap_satisfied": true,
+      "feasible_intervals": [
+        {
+          "label": "N",
+          "j_min_ns": 3.15,
+          "j_max_ns": 3.27,
+          "posterior_weight": 0.95
+        }
+      ],
+      "stop_reason": "action_overlap",
+      "next_probe": null,
+      "final_impulse_ns": 3.2,
+      "abstain_reason": null,
+      "expected_voi": null,
+      "rollout": {
+        "times_s": [
+          0,
+          0.35,
+          0.7,
+          1.4
+        ],
+        "x_mean_m": [
+          0,
+          0.88,
+          0.568,
+          0.455
+        ],
+        "x_std_m": [
+          0,
+          0.01,
+          0.026,
+          0.033
+        ],
+        "hit_wall_prob": 0.99
+      }
+    },
+    {
+      "schema_version": "latent-interface-v1.0",
+      "episode_id": "v59",
+      "decision_type": "probe",
+      "stage1": {
+        "status": "suspect",
+        "alarm_locked": false,
+        "chi2_min": null,
+        "chi2_thresh": null,
+        "family_probs": {
+          "F": 0.5,
+          "T": 0.5
+        },
+        "reason": "resolve_conflict"
+      },
+      "budget_used": 0,
+      "budget_max": 2,
+      "max_feas_prob": 0.5,
+      "overlap_satisfied": false,
+      "feasible_intervals": [
+        {
+          "label": "F",
+          "j_min_ns": 3.4,
+          "j_max_ns": 3.6,
+          "posterior_weight": 0.5
+        },
+        {
+          "label": "T",
+          "j_min_ns": 2.7,
+          "j_max_ns": 2.85,
+          "posterior_weight": 0.5
+        }
+      ],
+      "stop_reason": "resolve_conflict",
+      "next_probe": {
+        "probe_id": "rev_n0500",
+        "impulse_ns": -1.5660459763365826,
+        "target_x_m": -0.5,
+        "wall_m": null,
+        "cost": 1,
+        "description": "long reverse free slide"
+      },
+      "final_impulse_ns": null,
+      "abstain_reason": null,
+      "expected_voi": 0.12,
+      "rollout": null
+    },
+    {
+      "schema_version": "latent-interface-v1.0",
+      "episode_id": "k26",
+      "decision_type": "abstain",
+      "stage1": {
+        "status": "ood_abstain",
+        "alarm_locked": true,
+        "chi2_min": null,
+        "chi2_thresh": null,
+        "family_probs": {},
+        "reason": "alarm_locked"
+      },
+      "budget_used": 0,
+      "budget_max": 2,
+      "max_feas_prob": 0,
+      "overlap_satisfied": false,
+      "feasible_intervals": [],
+      "stop_reason": "alarm_locked",
+      "next_probe": null,
+      "final_impulse_ns": null,
+      "abstain_reason": "alarm_locked",
+      "expected_voi": null,
+      "rollout": null
+    },
+    {
+      "schema_version": "latent-interface-v1.0",
+      "episode_id": "m38",
+      "decision_type": "abstain",
+      "stage1": {
+        "status": "suspect",
+        "alarm_locked": false,
+        "chi2_min": null,
+        "chi2_thresh": null,
+        "family_probs": {
+          "F": 0.5,
+          "T": 0.5
+        },
+        "reason": "no_budget"
+      },
+      "budget_used": 0,
+      "budget_max": 0,
+      "max_feas_prob": 0.5,
+      "overlap_satisfied": false,
+      "feasible_intervals": [
+        {
+          "label": "F",
+          "j_min_ns": 3.4,
+          "j_max_ns": 3.6,
+          "posterior_weight": 0.5
+        },
+        {
+          "label": "T",
+          "j_min_ns": 2.7,
+          "j_max_ns": 2.85,
+          "posterior_weight": 0.5
+        }
+      ],
+      "stop_reason": "no_budget",
+      "next_probe": null,
+      "final_impulse_ns": null,
+      "abstain_reason": "no_budget",
+      "expected_voi": null,
+      "rollout": null
+    }
+  ]
+}
