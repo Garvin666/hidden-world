@@ -1,0 +1,158 @@
+{
+  "description": "same evidence and same task family B, only goal_m changes (0.756 m vs 0.12 m). The original goal has no robust common action (q=0.471 < tau, pause) while the alternative goal has one (execute a hit); this blocks a rule that simply pauses whenever the rail is suspect.",
+  "diagnosis": {
+    "hypotheses": [
+      {
+        "b": 0.0,
+        "compatible": true,
+        "k": 0.0,
+        "mu": 0.25,
+        "name": "const_nom",
+        "s": 1.0,
+        "sigma_pred_m": 0.06426010502718656,
+        "weight": 0.5764572011648867
+      },
+      {
+        "b": -0.008315969418960283,
+        "compatible": true,
+        "k": 0.0,
+        "mu": 0.25,
+        "name": "const_sensor",
+        "s": 1.0035809174311925,
+        "sigma_pred_m": 0.06386957770728588,
+        "weight": 0.09990626628994731
+      },
+      {
+        "b": 0.0,
+        "compatible": true,
+        "k": 0.18,
+        "mu": 0.25,
+        "name": "linear_nom",
+        "s": 1.0,
+        "sigma_pred_m": 0.06608711738999999,
+        "weight": 0.1658145145783164
+      },
+      {
+        "b": -0.008315969418960283,
+        "compatible": false,
+        "k": 1e-09,
+        "mu": 0.25,
+        "name": "linear_sensor",
+        "s": 1.0035809174311925,
+        "sigma_pred_m": 0.0638695777193569,
+        "weight": 0.027565096050847487
+      },
+      {
+        "b": -0.008315969418960283,
+        "compatible": false,
+        "k": 0.0,
+        "mu": 0.24,
+        "name": "robust_outlier",
+        "s": 1.0035809174311925,
+        "sigma_pred_m": 0.056348512855679864,
+        "weight": 0.038554699720518705
+      },
+      {
+        "b": -0.008315969418960283,
+        "compatible": true,
+        "k": 0.0,
+        "mu": 0.24,
+        "name": "mu_free",
+        "s": 1.0035809174311925,
+        "sigma_pred_m": 0.056348512855679864,
+        "weight": 0.09170222219548341
+      }
+    ],
+    "labels": {
+      "best_hypothesis": "const_nom",
+      "compatible": [
+        "const_nom",
+        "const_sensor",
+        "linear_nom",
+        "mu_free"
+      ],
+      "hyp_weights": {
+        "const_nom": 0.5764572011648867,
+        "const_sensor": 0.09990626628994731,
+        "linear_nom": 0.1658145145783164,
+        "linear_sensor": 0.027565096050847487,
+        "mu_free": 0.09170222219548341,
+        "robust_outlier": 0.038554699720518705
+      },
+      "lock_alarm": false,
+      "lock_reasons": [],
+      "max_z_calib": 1.5959500000000015,
+      "max_z_slide": 1.3596871672896131,
+      "missing_calibration": false,
+      "missing_key_evidence": false,
+      "suspect_law": false,
+      "suspect_observation": false,
+      "unresolved": true,
+      "w_const_nom": 0.5764572011648867,
+      "w_drag": 0.19337961062916387,
+      "w_sensor": 0.12747136234079479,
+      "w_unmodeled": 0.1302569219160021
+    }
+  },
+  "example_id": "pair_goal_change",
+  "variants": [
+    {
+      "prediction": {
+        "action": "pause",
+        "best_action_by_hyp_ns": {
+          "const_nom": 1.95,
+          "const_sensor": 1.95,
+          "linear_nom": 2.0,
+          "linear_sensor": 1.95,
+          "mu_free": 1.9,
+          "robust_outlier": 1.9
+        },
+        "impulse_ns": null,
+        "method": "candidate_minimax",
+        "params": {
+          "tau_minimax": 0.5
+        },
+        "per_hyp_prob_at_minimax": {
+          "const_nom": 0.5424916432989408,
+          "const_sensor": 0.5449864102587131,
+          "linear_nom": 0.44615373475208003,
+          "linear_sensor": 0.5449864110565985,
+          "mu_free": 0.45114336710125724,
+          "robust_outlier": 0.45114336710125724
+        },
+        "q_minimax": 0.44615373475208003,
+        "why": "minimax_below_tau",
+        "worst_hypothesis": "linear_nom"
+      }
+    },
+    {
+      "prediction": {
+        "action": "execute",
+        "best_action_by_hyp_ns": {
+          "const_nom": 0.75,
+          "const_sensor": 0.75,
+          "linear_nom": 0.8,
+          "linear_sensor": 0.75,
+          "mu_free": 0.75,
+          "robust_outlier": 0.75
+        },
+        "impulse_ns": 0.8,
+        "method": "candidate_minimax",
+        "params": {
+          "tau_minimax": 0.5
+        },
+        "per_hyp_prob_at_minimax": {
+          "const_nom": 0.5574162445542186,
+          "const_sensor": 0.5601268182441612,
+          "linear_nom": 0.5490790846751367,
+          "linear_sensor": 0.5601268181931904,
+          "mu_free": 0.6063282511719559,
+          "robust_outlier": 0.6063282511719559
+        },
+        "q_minimax": 0.5490790846751367,
+        "why": "minimax_ok",
+        "worst_hypothesis": "linear_nom"
+      }
+    }
+  ]
+}
