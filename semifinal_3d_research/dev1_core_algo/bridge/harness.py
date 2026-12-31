@@ -23,8 +23,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-# Public snapshot layout: reuses Dev3 contracts/cv_pipeline from sibling directories
-# of semifinal_3d_research/ (no private vendor tree is bundled).
+from common_r import R_DIR
+
+# Public snapshot layout: Dev3 contracts/cv_pipeline live as siblings of dev1_core_algo
+# under semifinal_3d_research/.
 VENDOR = Path(__file__).resolve().parents[2]
 for _p in (str(VENDOR), str(VENDOR / 'cv_pipeline')):
     if _p not in sys.path:

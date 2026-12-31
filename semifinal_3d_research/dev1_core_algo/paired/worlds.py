@@ -89,11 +89,19 @@ def _true_distance(v, p):
     raise ValueError(p['law'])
 
 
-def make_world(seed, idx, force_mechanism=None):
+def make_world(seed, idx, force_mechanism=None, profile='default'):
     rng = _rng(seed, idx, 100)
     rnoise = _rng(seed, idx, 101)
     design = _draw_trial_design(rng)
     weights = np.array([0.14, 0.14, 0.12, 0.10, 0.08, 0.10, 0.10, 0.12, 0.10])
+    if profile == 'real_shift':
+        # preregistered real-shift: noisier slide readings + OOD mechanism share 45%
+        design['sigma_slide'] = float(rng.choice([0.030, 0.050, 0.065]))
+        ood_share = 0.45
+        base_ood = np.array([weights[6], weights[7], weights[8]])
+        base_in = np.array([weights[0], weights[1], weights[2], weights[3], weights[4], weights[5]])
+        weights[:6] = base_in / base_in.sum() * (1.0 - ood_share)
+        weights[6:] = base_ood / base_ood.sum() * ood_share
     mech = str(force_mechanism) if force_mechanism is not None else str(rng.choice(MECHS, p=weights))
     p = _hidden_params(mech, rng)
     if mech == 'outlier':

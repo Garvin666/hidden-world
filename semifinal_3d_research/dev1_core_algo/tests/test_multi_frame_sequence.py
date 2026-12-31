@@ -7,7 +7,9 @@ continuous sequence; the hardened SessionLedger must uphold, end to end:
 
 Run: python -B -X utf8 -m pytest tests/test_multi_frame_sequence.py -v
 """
+import shutil as _shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -16,12 +18,13 @@ if str(R_DIR) not in sys.path:
     sys.path.insert(0, str(R_DIR))
 
 from bridge import harness as H  # noqa: E402
-from common_r import R_DIR as ROOT  # noqa: E402
 
 
 class TestMultiFrameSequence(unittest.TestCase):
     def _workspace(self, tag):
-        return H.CVFrameWorkspace(ROOT / 'bridge' / 'frames_seq' / tag, seed=7)
+        base = Path(tempfile.mkdtemp(prefix=f'hwseq-{tag}-'))
+        self.addCleanup(lambda: _shutil.rmtree(base, ignore_errors=True))
+        return H.CVFrameWorkspace(base / tag, seed=7)
 
     def test_valid_occluded_recovered_lock_execute(self):
         led = H.SessionLedger(session_id='sess-cv-seq', max_probes=8)

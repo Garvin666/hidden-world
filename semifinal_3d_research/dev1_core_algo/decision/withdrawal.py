@@ -144,13 +144,13 @@ def run_withdrawal(seed=WD_SEED, n=WD_N):
                                  (s2type == 'correct' and f['true_kind'] == 'sensor') or
                                  (s2type == 'support_original' and False)})
         # conditional prediction scoring for S2 types: compare actual archive chi2 class vs actual leading
-        s_true_s = f['world2']['s']
-        s_true_b = f['world2']['b']
         for s2type in ('correct', 'support_original', 'uninformative'):
             arch = f['s2_archive'][s2type]
             y = np.array([r['value'] for r in arch]); sig = np.array([r.get('sigma', 0.02) for r in arch])
             pos = np.array([r['position'] for r in arch])
-            yd = PH.camera(pos, 1.0, 0.0); ys = PH.camera(pos, s_true_s, s_true_b)
+            # Q5 P0-B: use ONLY Phase-1 sealed predicted curves, never world2 truth
+            yd = np.array(pred['predicted_position_drag'], dtype=float)
+            ys = np.array(pred['predicted_position_sensor'], dtype=float)
             c_drag = float(np.sum(((y - yd) / sig) ** 2)); c_sens = float(np.sum(((y - ys) / sig) ** 2))
             pred_class = 'drag' if c_drag <= c_sens else 'sensor'
             ev2, dd, _ = var_by_state[s2type]
@@ -226,7 +226,18 @@ def run_withdrawal(seed=WD_SEED, n=WD_N):
     out['withdrawal_denominator_correct'] = denom
     out['withdrawal_correct'] = correct_rev
     out['withdrawal_wrong'] = wrong_rev
-    out['lost_followup_uninformative_action_changed'] = sum(1 for r in rows if r['method'] != 'prediction' and r['s2_type'] == 'uninformative' and r['action'] == 'execute')
+    # Q5 P0-B: count genuine action/impulse changes S0 -> uninformative S2 per method/goal
+    lost_by = {}
+    for m in WD_METHODS:
+        for gname in ('near', 'far'):
+            s0 = {r['family_id']: r for r in rows if r['method'] == m and r['goal_type'] == gname and r['s2_type'] == 'S0'}
+            su = {r['family_id']: r for r in rows if r['method'] == m and r['goal_type'] == gname and r['s2_type'] == 'uninformative'}
+            ch = sum(1 for fid, r0 in s0.items() if su.get(fid) and
+                     (r0['action'] != su[fid]['action'] or r0.get('impulse') != su[fid].get('impulse')))
+            er = sum(1 for fid, r in su.items() if r['action'] == 'execute') / max(1, len(su))
+            lost_by[f'{m}|{gname}'] = {'action_or_impulse_changed': ch, 'uninformative_execute_rate': er}
+    out['uninformative_action_change_by_method_goal'] = lost_by
+    out['lost_followup_uninformative_action_changed'] = sum(v['action_or_impulse_changed'] for v in lost_by.values())
     # write files
     p = R_DIR / 'reports' / 'withdrawal_cases.csv'
     with open(p, 'w', encoding='utf-8', newline='') as f:
