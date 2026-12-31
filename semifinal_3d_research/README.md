@@ -1,8 +1,12 @@
 # HIDDEN WORLD · 隐界｜3D 联动与半决赛 R1–R3 研发分支
 
-> **分支隔离说明**：本目录仅存在于 `feat/semifinal-3d-r1-r3` 分支。`main` 分支保持为纯净的 **v0.2.1**（Hackbridge × neXus 2027 检查点 1 冻结发布），未被修改；本目录所有试验与基准均**不替换**初赛冻结证据。
+> 本目录基于 `feat/semifinal-3d-r1-r3`，开发 2 的联调版本在 `shawn's-branch`。`main` 保留初赛 v0.2.1 的冻结证据。
 
 ## 开发 2 与开发 3 联调入口
+
+**开发 2 的 T4 轨迹模型**已附带[自训权重](dev2_transfer/kit/world_model_weights.npz)、[公开输入的预测结果](dev2_transfer/kit/sample.json)和[离线演示](dev2_transfer/kit/trajectory.html)。请先看[联调说明](dev2_transfer/HANDOFF.md)。在本目录运行 `python -B -m dev2_transfer.team` 即可检查两个模型和三种视觉输入。仅需 NumPy 和 SciPy。开发 1 的 Q6 分支可另用[三方法联调检查](dev2_transfer/q6_smoke.py)验证已有包装器。
+
+[跨引擎实验与复演说明](dev2_transfer/README.md) · [冻结 V1 模型](dev2_model/README.md) · [独立计分格式](dev2_model/SCORING.md)
 
 [联调与验收卡](integration/README.md) · [开发 2 预测和独立计分](integration/DEV2.md) · [开发 3 视觉与三维交互](integration/DEV3.md)
 

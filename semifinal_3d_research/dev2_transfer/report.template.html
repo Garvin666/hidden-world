@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐界 · 冰球实验记录</title>
+<style>
+:root{--bg:#f5f4ed;--ink:#1e302e;--muted:#566966;--teal:#006b63;--light:#d6ece4;--orange:#bb481d;--line:#ced6cb;--paper:#fffefa;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:0 34px 54px}header,footer,nav,.line,.between,.options,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,footer,.between{justify-content:space-between}header{padding:24px 0 18px;border-bottom:1px solid var(--ink)}
+.logo{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.09em}.icon{position:relative;border:2px solid var(--teal);border-radius:50%;width:25px;height:25px;background:radial-gradient(ellipse,var(--orange) 0 26%,transparent 29%)}.icon:after{content:"";position:absolute;height:7px;width:30px;left:-6px;top:6px;border:1.6px solid var(--teal);border-radius:50%;transform:rotate(-30deg)}
+nav{gap:22px;font-size:14px}a{color:var(--muted);text-decoration:none}a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.1vw,52px);letter-spacing:-.045em;line-height:1.23;margin:10px 0 14px}
+h2{font-size:clamp(24px,3.1vw,34px);line-height:1.36;margin:6px 0 13px;letter-spacing:-.025em}
+h3{font-size:17px;line-height:1.5}.eyebrow{font:600 12px/1.6 var(--mono);color:var(--teal);letter-spacing:.1em}
+section{padding-top:45px;scroll-margin:12px}section+section{margin-top:42px;border-top:1px solid var(--line)}.intro{color:var(--muted);max-width:850px;margin-bottom:23px}.tiny,.caption,summary{font-size:13px;color:var(--muted)}.tiny{line-height:1.7}.caption{margin-top:9px}
+button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 14px;cursor:pointer;transition:background-color .15s}button:hover{background:var(--light);border-color:var(--teal)}button[aria-pressed=true],button.primary{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d58548;outline-offset:4px}
+.options{gap:6px}.card{background:var(--paper);border:1px solid var(--line);padding:24px 26px;border-radius:14px;box-shadow:0 3px 6px #143b3110}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card.hero{padding-bottom:18px}.label{font-weight:600;font-size:14px}.num{font:600 23px/1.4 var(--mono);letter-spacing:-.03em}
+.teal{color:var(--teal)}.orange{color:var(--orange)}.legend{gap:16px;font-size:13px;color:var(--muted)}.key{display:inline-flex;align-items:center;gap:6px}.key:before{content:"";height:10px;width:10px;background:var(--teal);border-radius:50%}.key.r:before{background:var(--orange);border-radius:2px}.key.g:before{background:#c6e0af;border-radius:2px;width:15px}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:var(--mono);fill:var(--muted);font-size:12px}#lane{margin:12px 0 0}#lane text.txt{font-family:inherit;font-weight:600}#lane .big,#hist .big{font-weight:bold;fill:var(--ink)}
+.output{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:17px 0 0;border-top:1px solid var(--line)}.output span{display:block}
+.ribbon{border-left:4px solid var(--teal);padding:10px 16px;background:#e1eee6;font-size:15px;margin-top:15px}.control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+#hist{margin:14px 0 5px}.sep{margin:17px 0;border:0;border-top:1px solid var(--line)}.bigpct{font:600 clamp(25px,3.2vw,36px)/1.4 var(--mono);letter-spacing:-.05em}.stats{display:flex;gap:34px;margin:12px 0}.detail{padding-top:16px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}.detail[open] summary{margin-bottom:12px}
+.table{max-width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}
+th{color:var(--muted);font-size:12px;font-weight:500}td,th{padding:11px 8px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:2px}
+td:not(:first-child){font-family:var(--mono)}tr:last-child td{border-bottom:none}tr.focus{font-weight:700;color:var(--teal)}.bar{height:6px;background:#e3e8df;border-radius:4px;overflow:hidden;min-width:76px}.bar i{display:block;height:100%;background:#7b9790}.focus .bar i{background:var(--teal)}
+.screen{margin-top:18px}.tabblock{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:13px;margin:0 0 18px}.badge{font-size:12px;color:var(--teal);padding:4px 9px;border:1px solid #9dbcb1;border-radius:6px}.callout{font-size:18px;font-weight:600;margin:14px 0 4px}
+.steps{display:grid;gap:10px;margin-top:13px}.step{padding:12px 14px;border:1px solid var(--line);border-radius:7px;line-height:1.65;font-size:14px;background:#f7f8f2}.step strong{color:var(--teal)}.step:last-child{background:#e3efe8}.curve{margin-top:15px}.end{padding:24px 0 0;margin-top:36px;border-top:1px solid var(--ink);font-size:13px;color:var(--muted)}
+@media(max-width:780px){.grid,.split{grid-template-columns:1fr}.card{padding:19px}main{padding:0 21px 34px}nav{gap:17px}section{padding-top:32px}h1{font-size:36px}.output .num{font-size:21px}.break{display:none}}
+@media(max-width:520px){body{font-size:15px}main{padding:0 13px 28px}.card{padding:15px 13px}header{gap:12px;padding:17px 0 13px}nav{font-size:13px;width:100%;justify-content:space-between}h1{font-size:29px;letter-spacing:-.04em}.intro{margin-bottom:16px}button{padding:8px 10px;font-size:13px}.legend{gap:11px;font-size:12px}.output{gap:6px;padding-top:12px}.output .num{font-size:17px}.output .tiny{font-size:11px}.stats{gap:22px}.table{font-size:13px}td,th{padding:9px 6px}.ribbon{padding:10px 12px}.tabblock{gap:9px}.control{gap:6px}.eyebrow{font-size:11px}section+section{margin-top:28px}.card.hero{padding-bottom:14px}.wide{display:none}}
+@media print{body{background:white}main{max-width:none}button,nav{display:none}.card{box-shadow:none;break-inside:avoid}section{break-before:page}section:first-of-type{break-before:auto}}
+@media(max-width:540px){#mainTable th:nth-child(3){display:none}.table th:first-child,.table td:first-child{position:sticky;left:0;background:var(--paper);max-width:114px;white-space:normal;line-height:1.4}.table th,.table td{font-size:12px}.table table{min-width:310px}.table thead th{font-weight:600}.table{padding-bottom:4px}.badge{font-size:11px}}
+.grid>*{min-width:0}.table{overscroll-behavior-x:contain}.scrollhint{display:none}
+@media(max-width:640px){.table table{min-width:0}.scrollhint{display:block;color:var(--muted);font-size:12px;margin-top:8px}.table:focus-visible{outline:2px solid var(--teal);outline-offset:2px}#groupTable th:last-child{white-space:normal;max-width:68px;line-height:1.3}}
+@media(max-width:540px){#mainTable td:nth-child(3){display:none}#mainTable th{white-space:normal;max-width:61px;line-height:1.3}#mainTable tbody td:first-child{min-width:74px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><span class="icon" aria-hidden="true"></span>隐界 <span class="eyebrow">HIDDEN WORLD</span></div><nav><a href="#one">01 同一球</a><a href="#two">02 换引擎</a><a href="#three">03 试几次</a><a href="#four" class="extra">04 置信度</a><a href="#five" class="extra">05 轨迹</a><a href="#six" class="extra">06 视野</a></nav></header>
+<section id="one">
+<div class="eyebrow">01 / REPLAY &nbsp; · &nbsp; 开发 2 &nbsp;·&nbsp; 仿真实验记录</div>
+<h1>这次推中了，下次呢？</h1>
+<p class="intro">让冰球撞墙反弹，在 1.40 秒时落进绿色区域。相同的推力指令，每次实际施加的冲量都有波动。切换两种选法，看看这一球和一万次重试的区别。</p>
+<article class="card hero">
+<div class="between">
+<div class="options" id="force" aria-label="推力指令"><button data-v="analytic">解析 · 3.050 N·s</button><button data-v="residual">残差版 · 3.295 N·s</button></div>
+<button class="primary" id="replay">▶ 回放这一球</button>
+</div>
+<div id="lane" role="img" aria-label="MuJoCo 推球轨迹与两引擎最终落点"></div>
+<div class="output" id="shotStats" aria-live="polite"></div>
+<p class="caption">回放使用 MuJoCo 轨迹。两个引擎接收相同的实际冲量。目标中心 46 cm，允许偏差 ±8.5 cm。</p>
+</article>
+<div class="grid">
+<article class="card"><div class="between"><h3>一万次落点分布</h3><div class="legend"><span class="key r">团队 R3</span><span class="key">MuJoCo</span></div></div><div id="hist" role="img" aria-label="两引擎每厘米落点频数"></div><p class="tiny">横轴为物理位置，纵轴为每厘米内的落点次数。每轮两种推力、两个引擎共用同一份随机扰动。</p></article>
+<article class="card" id="repeat" aria-live="polite"></article></div>
+<details class="detail"><summary>实验条件与误差检查</summary><p class="tiny" id="physical"></p></details>
+</section>
+<section id="two">
+<div class="eyebrow">02 / TRANSFER &nbsp; · &nbsp; T1</div>
+<h2>换个物理引擎，还能选对推力吗？</h2>
+<p class="intro">训练示例都来自团队的 R3 仿真器。评测时，由选中的引擎生成两次常规读数、试探结果和最终落点。每个新世界都做一次撞墙反弹和一次无墙直推，目标位置在各自中心附近随机变化。</p>
+<article class="card">
+<div class="tabblock"><div class="options" id="engine"><button data-v="mujoco">MuJoCo</button><button data-v="r3">团队 R3</button></div>
+<div class="options" id="kind"><button data-v="all">两题合计</button><button data-v="wall">撞墙反弹</button><button data-v="free">无墙直推</button></div></div>
+<div class="between"><h3 id="scoreTitle">任务命中率</h3><div class="options" id="budget"><button data-v="0">不加试探</button><button data-v="1">试一次</button><button data-v="2">试两次</button></div></div>
+<div class="table screen" id="mainTable"></div>
+<p class="scrollhint" hidden>左右滑动表格可查看其他指标。</p>
+<div class="ribbon" id="mainSummary"></div>
+<p class="caption extra" id="effectText"></p>
+<p class="caption">固定推力只区分题型，不看读数，也不花试探。高置信指模型估计命中概率达到 80%。高置信错执以全部题目为分母。位置误差使用统一的测试冲量。</p>
+</article>
+<div class="grid">
+<article class="card"><h3>哪些变化最难应付？</h3><p class="tiny">六类变化，各 64 个世界。下表合并两种任务，跟随引擎和试探次数切换。</p><div class="table" id="groupTable"></div></article>
+<article class="card"><h3>预测的把握和实际命中率</h3><div id="calib" class="curve" role="img" aria-label="两题合计的分箱校准图"></div>
+<div class="legend"><span class="key">残差版</span><span class="key r">解析</span></div><p class="caption">合并两题。横轴为模型给出的把握，纵轴为命中率，点越大代表样本越多。对角线下方代表过于自信。</p></article></div>
+<details class="detail"><summary>动作变了，还是同一动作的落点变了？</summary><p class="tiny" id="crossover"></p></details>
+<details class="detail"><summary>如果模型觉得有八成把握就停手呢？</summary><p class="tiny" id="stop80"></p></details>
+<details class="detail"><summary>如何判分和复算</summary><p class="tiny" id="accounting"></p></details>
+</section>
+<section id="three">
+<div class="eyebrow">03 / PROBE CHOICE &nbsp; · &nbsp; T2a</div>
+<h2>继续试，还是现在就推？</h2>
+<p class="intro">这一组用 512 个训练世界建立参考库。先找出哪些世界能解释眼前的读数，再估计每次试探能多带来多少命中机会。试一次扣 0.05 分，只有预期命中率能增加超过 2.5 个百分点才继续。</p>
+<div class="card">
+<h3>同一套参考库，不同的试探规则</h3>
+<div class="between screen">
+<div class="options" id="batch"><button data-v="t2">首批 384 个世界</button><button data-v="confirmation">另 384 个世界复验</button></div>
+<div class="options" id="engine2"><button data-v="mujoco">MuJoCo</button><button data-v="r3">团队 R3</button></div></div>
+<div class="table screen" id="policyTable"></div>
+<p class="scrollhint" hidden>左右滑动表格可查看其他指标。</p>
+<div class="ribbon" id="policySummary"></div>
+<p class="caption" id="policyTradeoff"></p>
+<p id="priority" class="caption extra"></p>
+<details class="detail"><summary>把相同的试探预算随机分给不同题目，会怎样？</summary><p class="tiny" id="sameCost"></p><div id="matched" class="table"></div></details>
+<p class="caption">命中得 1 分，错推扣 1 分，另扣试探费。这里每题都执行。参考库额外使用训练时的相机参数与大量模拟落点，和上面的神经模型分开评价。</p>
+</div>
+<article class="card screen">
+<h3>停止试探后，真的该出手吗？</h3>
+<p class="caption" id="riskTxt"></p>
+<div class="table" id="riskTable"></div>
+<p class="tiny">事后回看上表的任务收益法，最多试两次。执行率表示实际出手的比例。总命中率包含所有题目，已推命中率只统计出手的题。拒绝出手记 0 分，已用掉的试探照常扣分。</p>
+</article>
+<article class="card screen"><div class="between"><h3>看一次实际的仿真决策</h3><div class="options" id="story"></div></div>
+<div id="events"></div>
+<p class="caption">从首批 MuJoCo 仿真中事后选例，展示模型当时得到的信息。试探距离按标准桌面标称，测到的是相机坐标。</p>
+</article>
+<details class="detail"><summary>参考库的限制与特殊情况</summary><p class="tiny" id="limitations"></p></details>
+</section>
+<section id="four" class="extra">
+<div class="eyebrow">04 / CONFIDENCE &nbsp; · &nbsp; T3</div>
+<h2>模型说有八成把握，可信吗？</h2>
+<p class="intro">从第一批 R3 记录中学习，哪些情况下冻结模型容易报错。再用第三批 384 个新世界检验。每个选好的推力保持原样，只重估这一次能不能命中。</p>
+<article class="card">
+<div class="between"><h3>用相同动作校验预测</h3><div class="options" id="engine3"><button data-v="mujoco">MuJoCo</button><button data-v="r3">团队 R3</button></div></div>
+<p class="caption">试探两次，全部执行。Brier 是每次出手后预测概率和结果的平方差，越小越好。高置信指至少有八成把握。</p>
+<div class="table screen" id="accuracyTable"></div><p class="ribbon" id="brierDelta"></p><p class="caption" id="extremeText"></p>
+<hr class="sep"><h3>允许放弃后，命中率与净得分怎么变？</h3>
+<div class="table screen" id="gateTable"></div><p class="caption" id="gateText"></p>
+<details class="detail"><summary>让模型自己决定试几次</summary><div class="table" id="stopTable"></div><p class="tiny">顺序固定为先反推、再正推。模型根据已付费的读数估计各档命中率，比较收益和试探费用。若继续，只取下一条读数，然后再判断。这是一条旁路规则，未接入正式锁警。</p></details>
+</article>
+<article class="card screen">
+<h3>给解析模型补上独立的相机平移</h3><p class="caption">原解析模型把相机缩放和平移绑在一起。新对照增加一个可以独立向左或向右偏移的相机假设。最后一行还给出了生成任务时的目标范围。</p>
+<div class="table screen" id="shiftTable"></div><p class="ribbon" id="shiftText"></p>
+</article></section>
+<section id="five" class="extra">
+<div class="eyebrow">05 / TRAJECTORY &nbsp; · &nbsp; T4</div>
+<h2>从出手到停下，逐帧核对</h2>
+<p class="intro">另用一个小型神经网络估计 512 种训练条件的可能性，再按运动方程推出整条路径。每个方法都先看完两次常规观测和两次试探。第四批有 384 个新世界，以下用 MuJoCo 验证。</p>
+<article class="card">
+<div class="between"><h3>同一冲量下的预测和执行</h3><div class="options" id="plotKind"><button data-v="wall">撞墙 3.2 N·s</button><button data-v="free">直推 1.7 N·s</button></div></div>
+<div class="options screen" id="plotGroup"></div>
+<div id="trace" class="curve" role="img" aria-label="平均预测路径和 MuJoCo 实际仿真位置"></div>
+<div class="legend"><span class="key">预测均值</span><span class="key g">均值上下一个标准差</span><span class="key r">MuJoCo 位置</span></div>
+<div class="options screen" id="plotModel"><button data-v="neural">神经网络</button><button data-v="likelihood">显式似然</button><button data-v="target">只看目标</button><button data-v="analytic">原解析</button></div>
+<p class="ribbon" id="traceTitle"></p>
+<p class="caption">每种工况固定展示遇到的第一个世界。曲线是每秒 60 帧的预测，橙色点每 0.05 秒取一次仿真位置。有执行抖动时，点为 32 次执行的均值。阴影只表示单个时刻的位置波动。</p>
+</article>
+<article class="card screen"><h3>汇总全部 768 题</h3>
+<div class="table screen" id="pathTable"></div><p class="ribbon" id="pathText"></p>
+<p class="caption">位置误差在同一固定推力下测量。每条轨迹比较 28 个时刻，跳过起点。命中率单独使用各自选中的推力。显式似然和神经版共用高密度训练参考库，训练信息量高于前面冻结的 TabICLv2，不能把差距单独归因于网络。</p>
+</article>
+<article class="card screen extra" id="coverageCard">
+<div class="eyebrow">T5 / 第五批复验</div><h3>预测范围能兜住真实的仿真位置吗？</h3>
+<p class="caption">第四批用于测量原预测区间漏掉的位置离边界有多远。固定两侧扩展量，再在第五批 384 个新世界上检验。以下是神经版每题首次执行的结果，端点也算覆盖。</p>
+<div id="covers" class="table screen"></div><p id="boundary" class="ribbon"></p><p id="costWidth" class="caption"></p>
+<p class="caption">终点使用原来的 5% 至 95% 分位数。路径要求 28 个采样点同时落在范围内，原范围是均值上下各 1.645 个标准差。这里额外用到了一批 MuJoCo 标签，只改报告范围，不能提升原命中率。</p>
+</article></section>
+<section id="six" class="extra">
+<div class="eyebrow">06 / CAMERA &nbsp; · &nbsp; 模拟视觉联调</div>
+<h2>反向推完，球还在画面里吗？</h2>
+<p class="intro">将前两批已保存的反推读数按原值画成俯视图，再让定位器读取图像。默认视野的标定区间为 −45 到 +105 cm，扩大后为 −85 到 +120 cm。</p>
+<article class="card"><div class="table" id="visionTable"></div>
+<p class="caption">每行 384 次反向试推。误差只统计有效帧。反向滑行约 50 cm 时容易出现在画面左边缘。联调时要把无效帧如实传给决策器，已经发出的试探照常计费。结果来自合成图，尚未检验真实相机及丢帧后的整局命中。</p>
+</article></section>
+<footer class="end"><div>隐界 · 开发 2 &nbsp; / &nbsp; 本机仿真记录</div><div>离线可读 · 未做实物验证 · 非 R4 正式成绩</div></footer>
+</main>
+<script>
+const data=/*__DATA__*/;
+const $=id=>document.getElementById(id);
+const pct=(v,d=1)=>v==null?"—":(100*v).toFixed(d)+"%";
+const cm=(v,d=2)=>(v*100).toFixed(d)+" cm";
+const pp=v=>(v>0?"+":"")+(100*v).toFixed(2);
+const delta=c=>`${pp(c.delta)} 个百分点（95% 区间 ${pp(c.ci95[0])} 到 ${pp(c.ci95[1])}）`;
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const line=(x,y,X,Y,c="var(--line)",extra="")=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" ${extra}/>`;
+const txt=(x,y,s,a="middle",cls="")=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${cls}">${s}</text>`;
+const box=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
+function select(id,initial,onChange){
+ const all=Array.from($(id).querySelectorAll("button"));
+ function choose(v){for(const b of all)b.setAttribute("aria-pressed",String(b.dataset.v===v));onChange(v)}
+ for(const b of all)b.onclick=()=>choose(b.dataset.v);
+ choose(initial)
+}
+const sample=data.example;
+let current,animation=0;
+function renderLane(){
+ const m=sample.models[current],w=Math.max(275,$("lane").clientWidth),L=15,R=w-19;
+ const X=x=>L+(R-L)*x/.9, small=w<480;
+ let g=box(L,35,R-L,55,"#eff1e9",6)+box(X(.375),35,X(.545)-X(.375),55,"#c6e0af");
+ g+=line(L,62.5,R,62.5,"#8d9f92",'stroke-dasharray="3 6"');
+ for(let a=0;a<=90;a+=5){
+ const x=X(a/100);g+=line(x,90,x,a%15===0?98:94,"#96a297");
+ if(a%15===0)g+=txt(x,113,a)
+ }
+ g+=txt(X(.46),23,"目标区","middle","txt big")+txt(L,23,"起点","start","txt")+txt(R,23,"挡板","end","txt");
+ g+=box(R-1,31,6,63,"#294943",2);
+ g+=`<g id="r3mark"><path d="M ${X(m.r3_x)} 68 l -5 8 h 10 Z" fill="var(--orange)"/>${line(X(m.r3_x),77,X(m.r3_x),89,"var(--orange)")}</g>`;
+ g+=`<g id="puck" transform="translate(${X(m.mujoco_x)},56)"><circle cy="2" r="11" fill="#003532"/><circle r="10" fill="#00776d" stroke="white" stroke-width="1.5"/><circle r="4" fill="none" stroke="#96d7c0"/></g>`;
+ g+=txt(L,134,"位置 / cm","start","txt")+`<text id="timer" x="${R}" y="134" text-anchor="end" class="big">1.40 s</text>`;
+ $("lane").innerHTML=svg(w,141,g);
+ $("replay").onclick=()=>{
+ cancelAnimationFrame(animation);
+ const start=performance.now(),tr=m.trajectory;
+ $("r3mark").style.opacity="0";
+ function frame(now){
+ const t=Math.min((now-start)/1000,1.4);
+ let i=1;while(i<tr.length-1&&tr[i][0]<t)i++;
+ const [a,x]=tr[i-1],[b,y]=tr[i],v=x+(y-x)*Math.min(1,(t-a)/(b-a));
+ $("puck").setAttribute("transform",`translate(${X(v)},56)`);
+ $("timer").textContent=t.toFixed(2)+" s";
+ if(t<1.4)animation=requestAnimationFrame(frame);else $("r3mark").style.opacity="1"
+ }animation=requestAnimationFrame(frame)
+ }
+}
+function histogram(){
+ const m=sample.models[current],a=m.r3.hist_counts,b=m.mujoco.hist_counts;
+ const w=Math.max(268,$("hist").clientWidth),left=35,right=w-13,top=10,bottom=134,X=i=>left+(right-left)*i/90;
+ const max=Math.ceil(Math.max(...a,...b)/200)*200,Y=y=>bottom-y*(bottom-top)/max;
+ let g=box(X(37.5),top,X(54.5)-X(37.5),bottom-top,"#dfedcf");
+ for(let j of [0,max/2,max])g+=line(left,Y(j),right,Y(j))+txt(left-6,Y(j)+4,j,"end");
+ for(let j=0;j<=90;j+=15)g+=txt(X(j),154,j);
+ function path(arr,c){
+ const d=arr.map((v,i)=>`${i?"L":"M"}${X(i+.5).toFixed(2)},${Y(v).toFixed(2)}`).join(" ");
+ return `<path d="${d} L ${right},${bottom} L ${left},${bottom} Z" fill="${c}" opacity=".08"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`
+ }
+ $("hist").innerHTML=svg(w,160,g+path(a,"var(--orange)")+path(b,"var(--teal)"))
+}
+function showCase(mode){
+ current=mode;cancelAnimationFrame(animation);
+ const m=sample.models[mode],t=m.mujoco,ok=m.contact&&Math.abs(m.mujoco_x-sample.goal)<=sample.tol;
+ $("shotStats").innerHTML=`<div><span class="tiny">实际冲量 / N·s</span><span class="num">${m.actual.toFixed(4)}</span></div><div><span class="tiny">R3 落点</span><span class="num orange">${cm(m.r3_x)}</span></div><div><span class="tiny">MuJoCo · ${ok?"命中":"未中"}</span><span class="num teal">${cm(m.mujoco_x)}</span></div>`;
+ $("repeat").innerHTML=`<h3>同一指令的重复命中率</h3><div class="stats"><div><div class="tiny">团队 R3</div><div class="bigpct orange">${pct(m.r3.rate,2)}</div></div><div><div class="tiny">MuJoCo</div><div class="bigpct teal">${pct(t.rate,2)}</div></div></div>
+ <p>MuJoCo 中，落点中间 90% 的范围是 <b>${cm(t.q05_50_95[0],1)} 至 ${cm(t.q05_50_95[2],1)}</b>。有 ${t.hits.toLocaleString("zh-CN")} 次满足命中条件。</p>
+ <p class="caption">V1 当时预测${m.p>.999?"接近 100%":pct(m.p,2)}。这里固定了真实环境，只改变出手误差。模型预测时还不知道环境参数，两者的条件不同。</p>`;
+ renderLane();histogram();
+}
+const bench=data.bench;
+$("physical").textContent=`这是旧验证集第 8 号世界的回看。执行物体质量 1.05 kg、摩擦系数 0.24，墙距 90 cm。出手抖动标准差为 3%。MuJoCo 用三轴平移、禁止滚动的球体模拟滑块，墙用软接触。另用 420 次无重力碰撞检查反弹速度比。在 162 个基础场景中，相比连续解，未碰墙和碰墙的平均位置差分别为 ${(1000*bench.free_abs_m.mean).toFixed(2)} 和 ${(1000*bench.rebound_abs_m.mean).toFixed(2)} 毫米。两台仿真器都没有接入实物。`;
+select("force","residual",showCase);
+let redrawPlots=()=>{};
+if(!data.t4)document.querySelectorAll(".extra").forEach(e=>e.hidden=true);
+if(!data.t1){
+ $("two").hidden=true;$("three").hidden=true;document.querySelector("nav").hidden=true
+}else{
+const names={analytic:"解析",residual:"残差版 TabICLv2",smooth:"平滑解析",fixed:"固定推力",direct:"直接版 TabICLv2"};
+const policies={target:"只看目标",regular:"只看常规读数",reverse:"固定反推",zero:"原地校准",fixed2:"固定两次",random2:"随机两次",entropy2:"信息增益两次",fixed_stop:"按固定顺序择时停",voi1:"按任务收益 · 最多一次",voi2:"按任务收益 · 最多两次"};
+const conditions=["参考球摩擦","相机偏移","复合变化","摩擦与倾角抵消","挡板磨损","极端复合变化"];
+const label=(x)=>x==="mujoco"?"MuJoCo":"团队 R3";
+const opt=(id,fn)=>Array.from($(id).querySelectorAll('button')).forEach(fn);
+const table=(heads,body)=>`<table><thead><tr>${heads.map(t=>"<th>"+t+"</th>").join("")}</tr></thead><tbody>${body.join("")}</tbody></table>`;
+const bar=v=>`<span class="bar" style="display:block"><i style="width:${100*v}%"></i></span>`;
+let engine="mujoco",kind="all",n=2;
+const t=data.t1;
+function calibration(){
+ const w=Math.max(266,$("calib").clientWidth), X=x=>36+x*(w-59),Y=y=>169-y*153;
+ let g="";
+ for(const v of [0,.25,.50,.75,1]){
+ g+=line(X(0),Y(v),X(1),Y(v))+line(X(v),Y(0),X(v),Y(1))+txt(X(v),190,pct(v,0))+txt(X(0)-6,Y(v)+4,pct(v,0),"end");
+ }
+ g+=line(X(0),Y(0),X(1),Y(1),"#5e706d",'stroke-dasharray="4 4"');
+ for(const [mode,col] of [["analytic","#bb481d"],["residual","#006b63"]]){
+ const bins=t.bins.find(r=>r.engine===engine&&r.mode===mode&&r.n===n).bins;
+ for(const b of bins)g+=`<circle cx="${X(b.p)}" cy="${Y(b.hit)}" r="${2+Math.sqrt(b.count)*.35}" stroke="white" fill="${col}" fill-opacity=".85"><title>${names[mode]} · ${b.count} 题，预测 ${pct(b.p)}，命中 ${pct(b.hit)}</title></circle>`;
+ }
+ $("calib").innerHTML=svg(w,197,g)
+}
+redrawPlots=calibration;
+function refresh(){
+ const get=m=>(kind==="all"?t.overall:t.tasks).find(r=>r.mode===m&&r.n===(m==="fixed"?0:n)&&r.engine===engine&&(kind==="all"||r.kind===kind));
+ const lines=["residual","analytic","smooth","direct","fixed"].map(m=>{
+ const r=get(m);
+ return `<tr class="${m==="residual"?"focus":""}"><td>${names[m]}</td><td>${pct(r.hit)}</td><td class="wide">${bar(r.hit)}</td><td>${r.net.toFixed(3)}</td><td>${pct(r.hc_coverage)}</td><td>${pct(r.hc_error)}</td><td>${r.mae==null?"—":cm(r.mae,1)}</td></tr>`
+ });
+ $("scoreTitle").textContent=label(engine)+" · "+get("residual").tasks+" 题";
+ $("mainTable").innerHTML=table(["选法","命中率",' <span class="wide">0–100%</span>',"净得分","高置信占比","高置信错执","位置误差"],lines);
+ const r=get("residual"),a=get("analytic"),pair=t.pairs.find(p=>p.a[0]===engine&&p.a[1]==="residual"&&p.b[1]==="analytic");
+ let txt1=`残差版相对解析的命中率差为 ${n===2?delta(pair[kind==="all"?"hit":kind]):pp(r.hit-a.hit)+" 个百分点"}。`;
+ if(n===2&&kind==="all"){
+ const z=t.pairs.find(p=>p.a[0]===engine&&p.a[1]==="residual"&&p.b[1]==="residual"&&p.b[2]===0);
+ txt1+=`同一残差版多试两次，命中率变化 ${delta(z.hit)}。`
+ }
+ $("mainSummary").textContent=txt1;
+ if(data.effects){
+ const drop=data.effects[engine].vs_analytic.find(x=>x.group==="excluding_P2");
+ $("effectText").textContent="另看两次试探、两题合计。事后去掉相机平移组，残差版相对解析的命中率差为 "+delta(drop)+"。下方第 04 节用新世界复验补上平移假设的效果。";
+ }
+ const d=data.diagnostics.engine_swap.residual[n], f=data.diagnostics.confidence_stop[engine];
+ $("crossover").textContent=`合并两题，残差版加试 ${n} 次时，两种观测使 ${pct(d.changed_action)} 的题目改变了动作。先保持 R3 观测与选择，只换成 MuJoCo 执行，命中率变化 ${pp(d.execution_delta)} 个百分点。随后再换成 MuJoCo 观测并重新选动作，额外变化 ${pp(d.decision_delta)} 个百分点。这个拆分取决于替换顺序。`;
+ $("stop80").textContent=`在 ${label(engine)} 上用残差版依次查看 0、1、2 次试探的结果。一旦预测概率达到 80% 就执行，最晚两次后也必须执行。合并两种任务，平均试探 ${f.probes.toFixed(2)} 次，命中 ${pct(f.hit)}，比每题都试两次变化 ${delta(f.vs_two_hit)}。这是对已有决策的事后回看。`;
+ const groups=conditions.map((name,i)=>{
+ const sub=t.strata.filter(r=>r.engine===engine&&r.n===n&&r.group.startsWith("P"+(i+1)+"_"));
+ const r=sub.find(d=>d.mode==="residual"),a=sub.find(d=>d.mode==="analytic");
+ return `<tr><td>${name}</td><td>${pct(a.hit)}</td><td>${pct(r.hit)}</td><td>${pct(r.hc_error)}</td></tr>`
+ });
+ $("groupTable").innerHTML=table(["工况","解析","残差版","残差高置信错执"],groups);
+ calibration();
+}
+select("engine",engine,v=>{engine=v;refresh()});
+select("kind",kind,v=>{kind=v;refresh()});
+select("budget","2",v=>{n=Number(v);refresh()});
+$("accounting").textContent=`每题在 121 档推力中选一个动作。有墙必须先碰墙，无墙只看位置。复合和极端两组每个动作重复 32 次，其他组执行无抖动，只算一次。先对重复取平均，再平均同一世界的两题，最后 384 个世界等权重。置信区间按物理世界配对，在六个工况内独立重抽 5,000 次。它不包含不同训练集或模型筛选带来的不确定性。把 MuJoCo 提高到 4,000 Hz、动作保持不变，残差版两探针相对解析两探针的命中率差为 ${delta(t.sensitivity.vs_analytic)}。`;
+let batch="t2",engine2="mujoco";
+function showPolicies(){
+ const e=engine2,t2=data[batch];
+ const sub=t2.overall.filter(r=>r.engine===e);
+ $("policyTable").innerHTML=table(["试探规则","命中率","平均试探","免试探","高置信错执","净得分"],sub.map(r=>
+ `<tr class="${r.mode==="voi2"?"focus":""}"><td>${policies[r.mode]}</td><td>${pct(r.hit)}</td><td>${r.probes.toFixed(2)}</td><td>${pct(r.zero)}</td><td>${pct(r.hc_error)}</td><td>${r.net.toFixed(3)}</td></tr>`));
+ const pair=t2.voi2_comparisons.find(p=>p.engine===e&&p.reference==="fixed2");
+ const active=sub.find(r=>r.mode==="voi2");
+ if(data.priority){
+ const item=data.priority[batch][e],alt=item.comparisons.find(r=>r.rank==="lowest"&&r.plan==="histogram");
+ $("priority").textContent="同样共花 "+item.budget+" 次试探，若把两次和一次的名额优先分给初始把握最低的题，命中 "+pct(alt.expected_hit,2)+"。任务收益法相对它的命中率差为 "+delta(alt)+"。这是事后补做的批量对照。";
+ }
+ const vsStop=t2.voi2_comparisons.find(p=>p.engine===e&&p.reference==="fixed_stop");
+ $("policyTradeoff").textContent=`如果允许按固定顺序的方案也提前停手，按任务收益自由选择试探的命中率差为 ${delta(vsStop.hit)}。每题另外还有 2 次常规观测和 1 次正式执行。`;
+ const rules={all:"全部执行",half:"至少五成把握",high:"至少八成把握",half_and_consistent:"五成且读数一致"};
+ const risk=data.risk[batch].filter(r=>r.engine===e);
+ const hard=risk.find(r=>r.rule==="all").by_group.P6_extreme;
+ $("riskTxt").textContent=`在极端复合变化组中，有 ${hard.high_count} 题的预测概率达到 80%。这些题的实际平均命中率为 ${pct(hard.high_hit)}。以下用全部工况对比几种出手门槛。读数一致指两次常规读数之差不超过标称差值标准差的 3 倍。`;
+ $("riskTable").innerHTML=table(["出手条件","执行率","总命中率","已推命中率","净得分"],risk.map(r=>`<tr><td>${rules[r.rule]}</td><td>${pct(r.coverage)}</td><td>${pct(r.hit)}</td><td>${pct(r.conditional)}</td><td>${r.net.toFixed(3)}</td></tr>`));
+ $("sameCost").textContent=`这一批平均每题加试 ${active.probes.toFixed(2)} 次。可以随机选 ${pct(active.probes/2)} 的题各试两次，其他题仅靠常规观测。下表按对应概率计算各规则的期望命中率。主动选择命中 ${pct(active.hit)}，正差值代表主动选择更好。`;
+ $("matched").innerHTML=table(["随机分配的规则","期望命中","主动选择优势（百分点）"],data.matched[batch].filter(x=>x.engine===e&&x.estimate).map(x=>`<tr><td>${policies[x.baseline]}</td><td>${pct(x.estimate.expected_hit)}</td><td>${pp(x.estimate.delta)}</td></tr>`));
+ $("policySummary").textContent=`和固定两次相比，按任务收益决定是否继续，平均每题少试 ${(-pair.probes.delta).toFixed(2)} 次，命中率变化 ${delta(pair.hit)}。每题净得分变化 ${pair.net.delta.toFixed(3)}（95% 区间 ${pair.net.ci95[0].toFixed(3)} 到 ${pair.net.ci95[1].toFixed(3)}）。`;
+}
+select("engine2","mujoco",v=>{engine2=v;showPolicies()});
+select("batch","t2",v=>{batch=v;showPolicies()});
+const probeNames=["静止校准","反向 50 cm","正向 35 cm","正向 55 cm","正向 75 cm"];
+$("story").innerHTML=data.stories.map((s,i)=>`<button data-v="${i}">${s.failure?"高置信失手":["直接出手","试一次","试两次"][s.choice.n]}</button>`).join("");
+function story(i){
+ const r=data.stories[i].choice,start=data.stories[i].start;
+ const rows=[`<div class="step"><strong>常规观测后</strong>　如果现在出手，会选 ${start.j.toFixed(3)} N·s，预计命中 ${pct(start.p)}。</div>`];
+ for(const s of r.steps){
+ rows.push(`<div class="step"><strong>${probeNames[s.probe]}</strong>　试之前估计能增加 ${pp((s.net_gain+.05)/2)} 个百分点的命中率。试后读到 ${cm(s.y,1)}。</div>`)
+ }
+ const stop=r.n===2?"两次试探已用完":"再试一次的预期收益不足以抵扣成本";
+ const trials=["P3","P6"].includes(r.group.slice(0,2))?32:1;
+ rows.push(`<div class="step"><strong>执行 ${r.j.toFixed(3)} N·s</strong>　${stop}。选中动作预计命中 ${pct(r.p)}，实际命中 ${Math.round(r.hit*trials)}/${trials}。只用常规观测时命中 ${Math.round(start.hit*trials)}/${trials}。</div>`);
+ if(data.stories[i].failure)rows.push(`<div class="step">在首批极端工况的高置信失手案例中，这一题的预测与实际相差最大。两次试探让模型更有把握，却让它选了一个更差的动作。</div>`);
+ $("events").innerHTML=`<p class="caption">世界 ${r.i} · ${conditions[Number(r.group[1])-1]} · ${r.kind==="wall"?"撞墙反弹":"无墙直推"}</p><div class="steps">${rows.join("")}</div>`
+}
+if(data.stories.length)select("story","0",story);
+if(data.t4){
+ const t3=data.t3,t4=data.t4;
+ function signed(v,d=3){return (v>0?"+":"")+v.toFixed(d)}
+ function range(z,k=1,unit="",d=3){return signed(z.delta*k,d)+unit+"（95% 区间 "+signed(z.ci95[0]*k,d)+" 到 "+signed(z.ci95[1]*k,d)+"）"}
+ function reliability(en){
+  const filtered=arr=>arr.filter(r=>r.engine===en);
+  const by=Object.fromEntries(filtered(t3.overall).map(r=>[r.mode,r]));
+  const pair=(a,b)=>filtered(t3.pairs).find(r=>r.a===a&&r.b===b);
+  const labels={raw:"冻结模型原概率",scalar:"只用原概率重估",full:"加读数与动作分布"};
+  const both=filtered(t3.calibration).filter(r=>r.n===2);
+  $("accuracyTable").innerHTML=table(["出手前的估计","平均预测","实际命中","Brier ↓","高置信题数","高置信命中率"],both.map(r=>
+    '<tr class="'+(r.method==="full"?"focus":"")+'"><td>'+labels[r.method]+'</td><td>'+pct(r.mean_p)+'</td><td>'+pct(r.hit)+'</td><td>'+r.brier.toFixed(4)+'</td><td>'+r.high_count+'</td><td>'+pct(r.high_hit)+'</td></tr>'));
+  const bp=r=>filtered(t3.brier_pairs).find(x=>x.n===2&&x.reference===r).brier;
+  $("brierDelta").textContent="增加读数与动作分布后，Brier 相对原概率变化 "+range(bp("raw"))+"，相对只用原概率重估变化 "+range(bp("scalar"))+"。";
+  const hard=filtered(t3.cal_groups).filter(r=>r.n===2&&r.group==="P6_extreme"&&r.method!=="scalar");
+  $("extremeText").textContent="极端复合变化组中，"+hard.map(r=>labels[r.method]+"报出 "+r.high_count+" 道高置信题"+(r.high_count?"，其中平均命中 "+pct(r.high_hit):"")).join("。")+"。低报或减少高置信题本身不能证明更可靠。";
+  const gates=(id,rows)=>{$(id).innerHTML=table(["规则","出手率","总命中","已推命中","平均试探","净得分"],rows.map(([m,name])=>{
+   const r=by[m];return '<tr class="'+(["full_half","selective2"].includes(m)?"focus":"")+'"><td>'+name+'</td><td>'+pct(r.coverage)+'</td><td>'+pct(r.hit)+'</td><td>'+pct(r.conditional)+'</td><td>'+r.probes.toFixed(2)+'</td><td>'+r.net.toFixed(3)+'</td></tr>'
+  }))};
+  gates("gateTable",[["fixed2","全部执行"],["raw_half","原概率 ≥ 50%"],["raw_consistent","原概率 ≥ 50% 且读数一致"],["full_half","重估后 ≥ 50%"],["raw_high","原概率 ≥ 80%"],["full_high","重估后 ≥ 80%"]]);
+  const p=pair("full_half","raw_half");
+  $("gateText").textContent="同样以五成为出手线，重估后的净得分差为 "+range(p.net)+"，总命中率差为 "+delta(p.hit)+"。每题已经加试两次，放弃执行仍扣试探费。";
+  gates("stopTable",[["fixed0","不加试探"],["fixed1","固定一次"],["fixed2","固定两次"],["task2","撞墙不试、直推试两次"],["early2","八成就停"],["timed1","最多一次，全执行"],["timed2","最多两次，全执行"],["selective1","最多一次，可拒答"],["selective2","最多两次，可拒答"]]);
+  const shift=[["fixed2","残差版 TabICLv2"],["analytic","原解析"],["translate","增加独立平移"],["bounded","再加目标范围"]];
+  $("shiftTable").innerHTML=table(["选法","两探针命中","净得分","高置信错执"],shift.map(([m,name])=>{
+   const r=by[m];return '<tr class="'+(m==="translate"?"focus":"")+'"><td>'+name+'</td><td>'+pct(r.hit,2)+'</td><td>'+r.net.toFixed(3)+'</td><td>'+pct(r.hc_error)+'</td></tr>'
+  }));
+  $("shiftText").textContent="加入相机平移后，解析法的命中率变化 "+delta(pair("translate","analytic").hit)+"。残差版相对补上平移后的解析法，命中率差为 "+delta(pair("fixed2","translate").hit)+"。";
+  fitTables();
+ }
+ select("engine3","mujoco",reliability);
+ const titles={neural:"神经网络",likelihood:"显式似然",target:"只看目标",analytic:"原解析"};
+ $("pathTable").innerHTML=table(["预测方法","轨迹误差","终点误差","终点区间覆盖","选推力命中","Brier ↓"],t4.overall.filter(r=>r.engine==="mujoco").map(r=>
+  '<tr class="'+(r.mode==="neural"?"focus":"")+'"><td>'+titles[r.mode]+'</td><td>'+cm(r.path_mae)+'</td><td>'+cm(r.mae)+'</td><td>'+pct(r.interval_cover)+'</td><td>'+pct(r.hit,2)+'</td><td>'+r.brier.toFixed(3)+'</td></tr>'));
+ const compare=m=>t4.pairs.find(x=>x.engine==="mujoco"&&x.reference===m).path_mae;
+ $("pathText").textContent="神经版的轨迹平均误差相对只看目标变化 "+range(compare("target"),100," cm",2)+"，相对显式似然变化 "+range(compare("likelihood"),100," cm",2)+"。误差越小越好。";
+ let group=0,testKind="wall",method="neural";
+ function drawTrace(){
+  const item=data.paths[group+"-"+testKind],p=item[method],obs=item.actual;
+  const w=Math.max(265,$("trace").clientWidth),L=39,R=w-15,T=27,B=w<460?200:255;
+  const X=v=>L+(R-L)*v/84,Y=v=>B-(B-T)*(v+.1)/1.2;
+  let g=txt(0,13,"位置 / cm","start")+txt(R,13,"时间 / s","end");
+  for(const t of [0,.3,.6,.9])g+=line(L,Y(t),R,Y(t))+txt(L-5,Y(t)+4,(t*100).toFixed(0),"end");
+  for(let i=0;i<=84;i+=w<430?21:12)g+=line(X(i),T,X(i),B)+txt(X(i),B+18,Number((i/60).toFixed(2)));
+  function curvePts(sign){return p.x.map((x,i)=>[X(i),Y(x+sign*p.s[i])].join(","))}
+  g+='<polygon points="'+[...curvePts(1),...curvePts(-1).reverse()].join(" ")+'" fill="#c6e0af" opacity=".8"/>';
+  g+='<polyline points="'+curvePts(0).join(" ")+'" fill="none" stroke="#006b63" stroke-width="2.5"/>';
+  for(let t=1;t<obs.x.length;t++)g+=box(X(t*3)-2.5,Y(obs.x[t])-2.5,5,5,"#bb481d",.7);
+  $("trace").innerHTML=svg(w,B+25,g);
+  $("traceTitle").textContent="第 "+group+" 号世界 · "+titles[method]+"预测终点 "+cm(p.x[84])+"。MuJoCo "+(obs.n===1?"执行一次，终点为 ":"重推 "+obs.n+" 次，平均终点为 ")+cm(obs.x[28])+"。";
+ }
+ $("plotGroup").innerHTML=conditions.map((name,i)=>'<button data-v="'+i+'">'+name+'</button>').join("");
+ select("plotGroup","0",v=>{group=Number(v);drawTrace()});
+ select("plotKind","wall",v=>{testKind=v;drawTrace()});
+ select("plotModel","neural",v=>{method=v;drawTrace()});
+ redrawPlots=()=>{calibration();drawTrace()};
+ const coverRows=data.numerics.rows.filter(r=>r.mode==="neural"&&r.kind==="both");
+ const coverNames={anchor:"固定推力终点",selected:"模型首选终点",path:"整条路径 28 点"};
+ $("covers").innerHTML=table(["检查对象","原范围","校准后 2 kHz","同一范围 4 kHz","压线题数"],coverRows.map(r=>
+  '<tr><td>'+coverNames[r.use]+'</td><td>'+pct(r.data.initial,2)+'</td><td>'+pct(r.data.base,2)+'</td><td>'+pct(r.data.fine,2)+'</td><td>'+r.boundary_count+'</td></tr>'));
+ const c=coverRows.find(r=>r.use==="anchor");
+ $("boundary").textContent="固定推力有 "+c.boundary_count+" 道题恰好落在新区间的端点。若每边只缩窄 1 微米，首发覆盖就从 "+pct(c.data.base,2)+" 变成 "+pct(c.data.shrink_micron,2)+"。不能把原频率下的覆盖率当作跨环境保证。";
+ $("costWidth").textContent="固定推力的终点区间平均全宽从 "+cm(c.data.initial_width)+" 增至 "+cm(c.data.final_width)+"。4 kHz 只改变执行频率，观测、预测、动作和冲量抖动全部保持原样。";
+ $("visionTable").innerHTML=table(["引擎与批次","默认失败","扩大后失败","默认有效帧误差","扩大后有效帧误差"],data.vision.filter(r=>r.field==="default").map(r=>{
+  const a=r.fixed.reverse_50,b=data.vision.find(x=>x.source===r.source&&x.engine===r.engine&&x.field==="wide").fixed.reverse_50;
+  return '<tr><td>'+label(r.engine)+(r.source==="T1-main"?" · 首批":" · 复验")+'</td><td>'+a.invalid+'</td><td>'+b.invalid+'</td><td>'+a.mae_mm.toFixed(3)+' mm</td><td>'+b.mae_mm.toFixed(3)+' mm</td></tr>'
+ }));
+}
+$("limitations").textContent=`首批沿用神经模型的 384 个测试世界，第二批使用新的 384 个世界。策略只能在五个预设试探中选择，并按下一次试探的预期收益决定是否继续。它没有搜索全部两步方案。库中使用了训练世界的相机参数和扰动分布。首批第 187 号世界的无墙任务超出训练库目标范围 2.56 毫米，这一题对所有策略都使用 1 厘米宽的高斯核平滑目标先验，并单独复算排除此题的差异。第二批没有触发此规则。`
+}
+function fitTables(){
+ for(const element of document.querySelectorAll(".table")){
+   const overflow=element.scrollWidth>element.clientWidth+1;
+   if(overflow)element.tabIndex=0;else element.removeAttribute("tabindex");
+   const hint=element.nextElementSibling;
+   if(hint?.classList.contains("scrollhint"))hint.hidden=!overflow;
+ }
+}
+const watcher=new ResizeObserver(fitTables);
+for(const element of document.querySelectorAll(".table"))watcher.observe(element);
+fitTables();
+let resize;
+window.addEventListener("resize",()=>{clearTimeout(resize);resize=setTimeout(()=>{cancelAnimationFrame(animation);renderLane();histogram();redrawPlots()},90)});
+</script>
+</body>
+</html>
