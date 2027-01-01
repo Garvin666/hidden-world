@@ -2,7 +2,12 @@
 
 > 本目录基于 `feat/semifinal-3d-r1-r3`，开发 2 的联调版本在 `shawn's-branch`。`main` 保留初赛 v0.2.1 的冻结证据。
 
-## 开发 2 与开发 3 联调入口
+## 开发 1、2、3 联调入口
+
+**[交互环境与独立判分](dev2_environment/README.md)** 已提供 `start_episode()`、`execute_probe(episode_token, event_id, probe_action)` 和 `execute_and_score(episode_token, final_action)`。本目录下用 `python -B -m dev2_environment.demo` 检查一局。只需 NumPy。首次跨分支接入请保留整套依赖，单独复制 `dev2_environment` 会缺少物理引擎和任务定义。
+
+- **开发 1 · 决策和记账**　先跑 [Q6Session 联调](dev2_environment/README.md#开发-1-接入-q6)。接入自己的选动作逻辑后，确认同一试探重试只扣一次，终局真值不会进入历史。
+- **开发 3 · 观测和展示**　先跑 [CV 与轨迹核对](dev2_environment/README.md#开发-3-接入-cv-和轨迹)。遮挡不补零，终局揭示后才叠加物理轨迹。
 
 **开发 2 的 T4 轨迹模型**已附带[自训权重](dev2_transfer/kit/world_model_weights.npz)、[公开输入的预测结果](dev2_transfer/kit/sample.json)和[离线演示](dev2_transfer/kit/trajectory.html)。请先看[联调说明](dev2_transfer/HANDOFF.md)。在本目录运行 `python -B -m dev2_transfer.team` 即可检查两个模型和三种视觉输入。仅需 NumPy 和 SciPy。开发 1 的 Q6 分支可另用[三方法联调检查](dev2_transfer/q6_smoke.py)验证已有包装器。
 
@@ -10,7 +15,7 @@
 
 [联调与验收卡](integration/README.md) · [开发 2 预测和独立计分](integration/DEV2.md) · [开发 3 视觉与三维交互](integration/DEV3.md)
 
-先使用 [公开格式样例](integration/examples.json) 检查接口。另有 [仅供独立评分的人工记录](integration/scoring_only.json)。所有样例均为手工构造，真实联调和模型效果待验证。
+也可以使用[公开格式样例](integration/examples.json)检查接口，或用[独立评分的人工记录](integration/scoring_only.json)核对计分。上述环境联调使用在线物理仿真和示例策略，正式策略和盲测结果另行验收。
 
 ## 开发 3 的 CV 与三维工位 v3
 
