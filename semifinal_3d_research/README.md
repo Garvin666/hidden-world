@@ -2,6 +2,18 @@
 
 > **分支隔离说明**：本目录仅存在于 `feat/semifinal-3d-r1-r3` 分支。`main` 分支保持为纯净的 **v0.2.1**（Hackbridge × neXus 2027 检查点 1 冻结发布），未被修改；本目录所有试验与基准均**不替换**初赛冻结证据。
 
+## 开发 2 与开发 3 联调入口
+
+[联调与验收卡](integration/README.md) · [开发 2 预测和独立计分](integration/DEV2.md) · [开发 3 视觉与三维交互](integration/DEV3.md)
+
+先使用 [公开格式样例](integration/examples.json) 检查接口。另有 [仅供独立评分的人工记录](integration/scoring_only.json)。所有样例均为手工构造，真实联调和模型效果待验证。
+
+## 开发 3 的 CV 与三维工位 v3
+
+[视觉管线](cv_pipeline/README.md) · [定位接口](cv_pipeline/cv_frontend.py) · [三维工位 v3](world3d_03/robot_workstation_v3_3d.html) · [界面检查记录](world3d_03/ui_check_v3/world3d_v3_verify.json)
+
+下载分支后在浏览器打开工位 HTML。该版展示预设决策，界面检查记录来自开发 3。真实策略接入、时序同步和独立复验另行验收。视觉管线的基准帧需要在本地生成，依赖 NumPy 与 OpenCV。基准标签只用于离线评估，禁止输入推理端。旧版工位与冻结结果保留在下表所列目录。
+
 ## 目录导航
 
 | 路径 | 内容 |
