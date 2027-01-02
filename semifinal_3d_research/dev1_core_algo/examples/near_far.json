@@ -1,0 +1,176 @@
+{
+  "action_grid": "linspace(0.6, 5.5, 121)",
+  "action_grid_meta": {
+    "grid": "linspace(0.6, 5.5, 121)",
+    "n_actions": 121,
+    "start_ns": 0.6,
+    "step_ns": 0.04083333333333334,
+    "stop_ns": 5.5,
+    "values_sample": [
+      0.6,
+      0.6408333333333334,
+      5.5
+    ]
+  },
+  "calibration_position": 0.07303523989759325,
+  "description": "action_grid=linspace(0.6, 5.5, 121) (121 actions), tol=0.05 m; shared evidence sha=f1cd6eac783c, W1 drag k=0.10, W2 sensor s=0.9518/b=-0.0230. near 0.27 m candidate=execute impulse=1.1716666666666669 hitW1=True hitW2=True; far 1.08 m candidate=pause, mean_hit=execute impulse=2.3558333333333334 hitW1=True hitW2=False; none 5.35 m candidate=pause.",
+  "evidence": {
+    "calibration": [
+      {
+        "origin_id": "calib_main",
+        "position": 0.073035,
+        "value": 0.073035
+      },
+      {
+        "origin_id": "calib_main",
+        "position": 0.073035,
+        "value": 0.073035
+      }
+    ],
+    "device": {
+      "device_id": "dev_near_far",
+      "same_track_as_slide": true
+    },
+    "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
+    "prior": {
+      "camera_L_m": 0.55,
+      "mu_nom": 0.25,
+      "sigma_calib_m": 0.0,
+      "sigma_slide_m": 0.0
+    },
+    "slide": [
+      {
+        "speed": 0.8,
+        "value": 0.127709
+      },
+      {
+        "speed": 0.8,
+        "value": 0.127709
+      },
+      {
+        "speed": 1.6,
+        "value": 0.500272
+      },
+      {
+        "speed": 1.6,
+        "value": 0.500272
+      }
+    ],
+    "units": {
+      "distance": "m",
+      "impulse": "N*s",
+      "speed": "m/s"
+    }
+  },
+  "evidence_sha256": "f1cd6eac783c5f24f87d99fb34467962b763f8ea6824981670ac0657b67dc18e",
+  "goals": {
+    "far": 1.08,
+    "near": 0.27,
+    "none": 5.35
+  },
+  "schema": "q6-near-far-v1",
+  "speeds": [
+    0.8,
+    1.6
+  ],
+  "tol_m": 0.05,
+  "variants": {
+    "far": {
+      "decisions": {
+        "candidate_source": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.47033752837293785,
+          "why": "no_source_stable_action"
+        },
+        "mean_hit": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": false,
+          "impulse": 2.3558333333333334,
+          "score": 0.7952349854896884,
+          "why": "mean_hit_ok"
+        },
+        "worst_minimax": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.4703375283729378,
+          "why": "worst_minimax_below_tau"
+        }
+      },
+      "goal_m": 1.08
+    },
+    "near": {
+      "decisions": {
+        "candidate_source": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.1716666666666669,
+          "score": 0.9761994379152972,
+          "why": "source_stable_execute"
+        },
+        "mean_hit": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.1716666666666669,
+          "score": 0.9837263929945999,
+          "why": "mean_hit_ok"
+        },
+        "worst_minimax": {
+          "action": "execute",
+          "hit_world1": true,
+          "hit_world2": true,
+          "impulse": 1.1716666666666669,
+          "score": 0.9761994379152972,
+          "why": "worst_minimax_ok"
+        }
+      },
+      "goal_m": 0.27
+    },
+    "none": {
+      "decisions": {
+        "candidate_source": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.0,
+          "why": "no_source_stable_action"
+        },
+        "mean_hit": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.141672797604994,
+          "why": "mean_hit_below_tau"
+        },
+        "worst_minimax": {
+          "action": "pause",
+          "impulse": null,
+          "score": 0.0,
+          "why": "worst_minimax_below_tau"
+        }
+      },
+      "goal_m": 5.35
+    }
+  },
+  "world1": {
+    "b": 0.0,
+    "c": 0.0,
+    "k": 0.1,
+    "law": "linear",
+    "mu": 0.25,
+    "mu2": null,
+    "q": 0.0,
+    "s": 1.0
+  },
+  "world2": {
+    "b": -0.022998148567787202,
+    "c": 0.0,
+    "k": 0.0,
+    "law": "linear",
+    "mu": 0.25,
+    "mu2": null,
+    "q": 0.0,
+    "s": 0.9517822898218951
+  }
+}

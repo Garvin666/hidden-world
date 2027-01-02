@@ -1,0 +1,565 @@
+[
+  {
+    "description": "Cause unresolved (sensor distortion vs drag vs outlier vs shifted friction) with retained suspicion, but a common impulse has minimax hit probability above tau and hits under truth.",
+    "diagnosis": {
+      "hypotheses": [
+        {
+          "b": 0.0,
+          "chi2": 25.238855922074723,
+          "compatible": false,
+          "k": 0.0,
+          "mu": 0.25,
+          "name": "const_nom",
+          "params": 0,
+          "s": 1.0,
+          "sigma_pred_m": 0.023,
+          "weight": 0.010051148116411923
+        },
+        {
+          "b": 0.006144642201834843,
+          "chi2": 18.010223687542656,
+          "compatible": false,
+          "k": 0.0,
+          "mu": 0.25,
+          "name": "const_sensor",
+          "params": 2,
+          "s": 1.0632859327217126,
+          "sigma_pred_m": 0.035382486103763156,
+          "weight": 0.0336676648780614
+        },
+        {
+          "b": 0.0,
+          "chi2": 25.23885637037769,
+          "compatible": false,
+          "k": 1e-09,
+          "mu": 0.25,
+          "name": "linear_nom",
+          "params": 1,
+          "s": 1.0,
+          "sigma_pred_m": 0.023,
+          "weight": 0.002773207442529129
+        },
+        {
+          "b": 0.006144642201834843,
+          "chi2": 11.920036943626794,
+          "compatible": true,
+          "k": 0.03,
+          "mu": 0.25,
+          "name": "linear_sensor",
+          "params": 3,
+          "s": 1.0632859327217126,
+          "sigma_pred_m": 0.0294725717145414,
+          "weight": 0.19518526356221813
+        },
+        {
+          "b": 0.006144642201834843,
+          "chi2": 12.215942994448422,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.255,
+          "name": "robust_outlier",
+          "params": 3,
+          "s": 1.0632859327217126,
+          "sigma_pred_m": 0.027265126330799784,
+          "weight": 0.22445566943085024
+        },
+        {
+          "b": 0.006144642201834843,
+          "chi2": 12.215942994448422,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.255,
+          "name": "mu_free",
+          "params": 2,
+          "s": 1.0632859327217126,
+          "sigma_pred_m": 0.027265126330799784,
+          "weight": 0.5338670465699293
+        }
+      ],
+      "labels": {
+        "best_hypothesis": "mu_free",
+        "compatible": [
+          "linear_sensor",
+          "robust_outlier",
+          "mu_free"
+        ],
+        "hyp_weights": {
+          "const_nom": 0.010051148116411923,
+          "const_sensor": 0.0336676648780614,
+          "linear_nom": 0.002773207442529129,
+          "linear_sensor": 0.19518526356221813,
+          "mu_free": 0.5338670465699293,
+          "robust_outlier": 0.22445566943085024
+        },
+        "lock_alarm": false,
+        "lock_reasons": [],
+        "max_z_calib": 0.7146217125382284,
+        "max_z_slide": 1.4792004955643128,
+        "missing_calibration": false,
+        "missing_key_evidence": false,
+        "suspect_law": true,
+        "suspect_observation": false,
+        "unresolved": true,
+        "w_const_nom": 0.010051148116411923,
+        "w_drag": 0.19795847100474726,
+        "w_sensor": 0.22885292844027955,
+        "w_unmodeled": 0.7583227160007796
+      }
+    },
+    "example_id": "pair_safe",
+    "prediction": {
+      "action": "execute",
+      "best_action_by_hyp_ns": {
+        "const_nom": 2.2,
+        "const_sensor": 2.2,
+        "linear_nom": 2.2,
+        "linear_sensor": 2.25,
+        "mu_free": 2.25,
+        "robust_outlier": 2.25
+      },
+      "blocking_hypotheses_below_tau": [],
+      "impulse_ns": 2.25,
+      "method": "candidate_minimax",
+      "minimax_action_index": 41,
+      "minimax_impulse_ns": 2.25,
+      "params": {
+        "tau_conf": 0.75,
+        "tau_mean": 0.5,
+        "tau_minimax": 0.5
+      },
+      "per_hyp_prob_at_minimax": {
+        "const_nom": 0.8171274983666457,
+        "const_sensor": 0.7093286777160255,
+        "linear_nom": 0.8171275056038039,
+        "linear_sensor": 0.8894122417852893,
+        "mu_free": 0.9186587652230741,
+        "robust_outlier": 0.9186587652230741
+      },
+      "proposed_impulse_ns": 2.25,
+      "q_minimax": 0.8894122417852893,
+      "tau_minimax": 0.5,
+      "why": "minimax_ok",
+      "worst_hypothesis": "linear_sensor"
+    },
+    "reasoning_input": {
+      "evidence_sha256": "bedc35ca3b5117b9bcaab2d40a6a608549bd2aedd6a418c3403d4b8ed80156c5",
+      "note": "only public task fields and the shared evidence record; no truth, seed, scenario label or family id is present in this block",
+      "task": {
+        "deadline_s": 1.4,
+        "evidence": {
+          "calibration": [
+            {
+              "position": 0.2,
+              "value": 0.198287
+            },
+            {
+              "position": 0.2,
+              "value": 0.174187
+            },
+            {
+              "position": 0.2,
+              "value": 0.173893
+            },
+            {
+              "position": 0.55,
+              "value": 0.567771
+            },
+            {
+              "position": 0.55,
+              "value": 0.565494
+            },
+            {
+              "position": 0.55,
+              "value": 0.548649
+            },
+            {
+              "position": 0.8,
+              "value": 0.827637
+            },
+            {
+              "position": 0.8,
+              "value": 0.81735
+            },
+            {
+              "position": 0.8,
+              "value": 0.813048
+            }
+          ],
+          "evidence_sha256": "bedc35ca3b5117b9bcaab2d40a6a608549bd2aedd6a418c3403d4b8ed80156c5",
+          "prior": {
+            "camera_L_m": 0.55,
+            "k_nom": 0.0,
+            "mu_nom": 0.25,
+            "sigma_calib_m": 0.02,
+            "sigma_slide_m": 0.03
+          },
+          "slide": [
+            {
+              "slot": "v0r0",
+              "speed": 0.8,
+              "value": 0.134003
+            },
+            {
+              "slot": "v0r1",
+              "speed": 0.8,
+              "value": 0.130809
+            },
+            {
+              "slot": "v0r2",
+              "speed": 0.8,
+              "value": 0.085185
+            },
+            {
+              "slot": "v1r0",
+              "speed": 1.2,
+              "value": 0.32175
+            },
+            {
+              "slot": "v1r1",
+              "speed": 1.2,
+              "value": 0.292375
+            },
+            {
+              "slot": "v1r2",
+              "speed": 1.2,
+              "value": 0.237979
+            },
+            {
+              "slot": "v2r0",
+              "speed": 1.6,
+              "value": 0.528594
+            },
+            {
+              "slot": "v2r1",
+              "speed": 1.6,
+              "value": 0.507215
+            },
+            {
+              "slot": "v2r2",
+              "speed": 1.6,
+              "value": 0.536236
+            },
+            {
+              "slot": "v3r0",
+              "speed": 2.0,
+              "value": 0.816993
+            },
+            {
+              "slot": "v3r1",
+              "speed": 2.0,
+              "value": 0.822166
+            },
+            {
+              "slot": "v3r2",
+              "speed": 2.0,
+              "value": 0.834461
+            },
+            {
+              "slot": "v4r0",
+              "speed": 2.4,
+              "value": 1.179301
+            },
+            {
+              "slot": "v4r1",
+              "speed": 2.4,
+              "value": 1.173363
+            },
+            {
+              "slot": "v4r2",
+              "speed": 2.4,
+              "value": 1.228737
+            },
+            {
+              "slot": "v5r0",
+              "speed": 2.8,
+              "value": 1.618887
+            },
+            {
+              "slot": "v5r1",
+              "speed": 2.8,
+              "value": 1.635546
+            },
+            {
+              "slot": "v5r2",
+              "speed": 2.8,
+              "value": 1.661837
+            }
+          ],
+          "units": {
+            "distance": "m",
+            "impulse": "N*s",
+            "speed": "m/s"
+          }
+        },
+        "goal_m": 1.002938,
+        "kind": "nowall_slide",
+        "mass_kg": 1.0,
+        "same_track_as_slide": true,
+        "task_id": "B",
+        "tol_m": 0.05,
+        "wall_m": null
+      }
+    }
+  },
+  {
+    "description": "Same evidence type: all six explanations stay compatible and their best impulses disagree; one specific explanation (linear_sensor, k=1.43) assigns zero hit probability to the minimax impulse, so no reliable common action exists and the candidate pauses.",
+    "diagnosis": {
+      "hypotheses": [
+        {
+          "b": 0.0,
+          "chi2": 16.479818552337107,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.25,
+          "name": "const_nom",
+          "params": 0,
+          "s": 1.0,
+          "sigma_pred_m": 0.024175264378486286,
+          "weight": 0.2736649330971917
+        },
+        {
+          "b": 0.016262042813455613,
+          "chi2": 14.332161842111118,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.25,
+          "name": "const_sensor",
+          "params": 2,
+          "s": 0.9824579510703365,
+          "sigma_pred_m": 0.024048332075241884,
+          "weight": 0.07225978375847032
+        },
+        {
+          "b": 0.0,
+          "chi2": 16.224507102964253,
+          "compatible": true,
+          "k": 0.33,
+          "mu": 0.25,
+          "name": "linear_nom",
+          "params": 1,
+          "s": 1.0,
+          "sigma_pred_m": 0.023,
+          "weight": 0.08578791436851689
+        },
+        {
+          "b": 0.016262042813455613,
+          "chi2": 11.545424866405053,
+          "compatible": true,
+          "k": 1.43,
+          "mu": 0.25,
+          "name": "linear_sensor",
+          "params": 3,
+          "s": 0.9824579510703365,
+          "sigma_pred_m": 0.03849257240163138,
+          "weight": 0.08031481893472574
+        },
+        {
+          "b": 0.016262042813455613,
+          "chi2": 10.947040635787433,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.339,
+          "name": "robust_outlier",
+          "params": 3,
+          "s": 0.9824579510703365,
+          "sigma_pred_m": 0.03377664988462399,
+          "weight": 0.14443482046283507
+        },
+        {
+          "b": 0.016262042813455613,
+          "chi2": 10.947040635787433,
+          "compatible": true,
+          "k": 0.0,
+          "mu": 0.339,
+          "name": "mu_free",
+          "params": 2,
+          "s": 0.9824579510703365,
+          "sigma_pred_m": 0.03377664988462399,
+          "weight": 0.34353772937826027
+        }
+      ],
+      "labels": {
+        "best_hypothesis": "mu_free",
+        "compatible": [
+          "const_nom",
+          "const_sensor",
+          "linear_nom",
+          "linear_sensor",
+          "robust_outlier",
+          "mu_free"
+        ],
+        "hyp_weights": {
+          "const_nom": 0.2736649330971917,
+          "const_sensor": 0.07225978375847032,
+          "linear_nom": 0.08578791436851689,
+          "linear_sensor": 0.08031481893472574,
+          "mu_free": 0.34353772937826027,
+          "robust_outlier": 0.14443482046283507
+        },
+        "lock_alarm": false,
+        "lock_reasons": [],
+        "max_z_calib": 1.6527478593272138,
+        "max_z_slide": 1.4376859680241048,
+        "missing_calibration": false,
+        "missing_key_evidence": false,
+        "suspect_law": true,
+        "suspect_observation": false,
+        "unresolved": true,
+        "w_const_nom": 0.2736649330971917,
+        "w_drag": 0.16610273330324263,
+        "w_sensor": 0.15257460269319606,
+        "w_unmodeled": 0.48797254984109534
+      }
+    },
+    "example_id": "pair_conflict",
+    "prediction": {
+      "action": "pause",
+      "best_action_by_hyp_ns": {
+        "const_nom": 1.8,
+        "const_sensor": 1.8,
+        "linear_nom": 1.9,
+        "linear_sensor": 2.45,
+        "mu_free": 2.05,
+        "robust_outlier": 2.05
+      },
+      "blocking_hypotheses_below_tau": [
+        "const_nom",
+        "const_sensor",
+        "linear_sensor",
+        "mu_free",
+        "robust_outlier"
+      ],
+      "impulse_ns": null,
+      "method": "candidate_minimax",
+      "minimax_action_index": 35,
+      "minimax_impulse_ns": 1.95,
+      "params": {
+        "tau_conf": 0.75,
+        "tau_mean": 0.5,
+        "tau_minimax": 0.5
+      },
+      "per_hyp_prob_at_minimax": {
+        "const_nom": 0.0005008089425918572,
+        "const_sensor": 0.0004707684224973807,
+        "linear_nom": 0.9281799078864428,
+        "linear_sensor": 0.00010341703078431408,
+        "mu_free": 0.23867140279267718,
+        "robust_outlier": 0.23867140279267718
+      },
+      "proposed_impulse_ns": 1.95,
+      "q_minimax": 0.00010341703078431408,
+      "tau_minimax": 0.5,
+      "why": "minimax_below_tau",
+      "worst_hypothesis": "linear_sensor"
+    },
+    "reasoning_input": {
+      "evidence_sha256": "a4ada2d89e57a78a1654c9b77c7a127b08aa0a276cb7e1b699a446e3337f3fdb",
+      "note": "only public task fields and the shared evidence record; no truth, seed, scenario label or family id is present in this block",
+      "task": {
+        "deadline_s": 1.4,
+        "evidence": {
+          "calibration": [
+            {
+              "position": 0.2,
+              "value": 0.21378
+            },
+            {
+              "position": 0.2,
+              "value": 0.198967
+            },
+            {
+              "position": 0.2,
+              "value": 0.242395
+            },
+            {
+              "position": 0.55,
+              "value": 0.578966
+            },
+            {
+              "position": 0.55,
+              "value": 0.599317
+            },
+            {
+              "position": 0.55,
+              "value": 0.549455
+            },
+            {
+              "position": 0.8,
+              "value": 0.792256
+            },
+            {
+              "position": 0.8,
+              "value": 0.813287
+            },
+            {
+              "position": 0.8,
+              "value": 0.813198
+            }
+          ],
+          "evidence_sha256": "a4ada2d89e57a78a1654c9b77c7a127b08aa0a276cb7e1b699a446e3337f3fdb",
+          "prior": {
+            "camera_L_m": 0.55,
+            "k_nom": 0.0,
+            "mu_nom": 0.25,
+            "sigma_calib_m": 0.02,
+            "sigma_slide_m": 0.045
+          },
+          "slide": [
+            {
+              "slot": "v0r0",
+              "speed": 0.35,
+              "value": -0.020691
+            },
+            {
+              "slot": "v0r1",
+              "speed": 0.35,
+              "value": 0.034846
+            },
+            {
+              "slot": "v1r0",
+              "speed": 0.55,
+              "value": 0.073289
+            },
+            {
+              "slot": "v1r1",
+              "speed": 0.55,
+              "value": 0.043185
+            },
+            {
+              "slot": "v2r0",
+              "speed": 0.75,
+              "value": 0.071924
+            },
+            {
+              "slot": "v2r1",
+              "speed": 0.75,
+              "value": 0.115389
+            },
+            {
+              "slot": "v3r0",
+              "speed": 0.95,
+              "value": 0.185014
+            },
+            {
+              "slot": "v3r1",
+              "speed": 0.95,
+              "value": 0.170738
+            }
+          ],
+          "units": {
+            "distance": "m",
+            "impulse": "N*s",
+            "speed": "m/s"
+          }
+        },
+        "goal_m": 0.645691,
+        "kind": "nowall_slide",
+        "mass_kg": 1.0,
+        "same_track_as_slide": true,
+        "task_id": "B",
+        "tol_m": 0.05,
+        "wall_m": null
+      }
+    }
+  }
+]

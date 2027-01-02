@@ -1,0 +1,95 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "enumeration_consistent": true,
+    "goal_0.10_has_intersection": true,
+    "goal_0.80_const_nonempty": true,
+    "goal_0.80_drag_nonempty": true,
+    "goal_0.80_is_separable": true,
+    "ode_matches_closed_form": true
+  },
+  "goals": [
+    {
+      "const": {
+        "enumeration_matches_closed_form": true,
+        "max_abs_diff_closed_vs_ode_m": 1.226248724284229e-06,
+        "n_hit": 36,
+        "ranges_mps": [
+          [
+            0.5,
+            0.85
+          ]
+        ]
+      },
+      "disjoint": false,
+      "drag": {
+        "enumeration_matches_closed_form": true,
+        "max_abs_diff_closed_vs_ode_m": 1.2262475499180692e-06,
+        "n_hit": 44,
+        "ranges_mps": [
+          [
+            0.53,
+            0.96
+          ]
+        ]
+      },
+      "goal_m": 0.1,
+      "intersection": {
+        "n": 33,
+        "nonempty": true,
+        "ranges_mps": [
+          [
+            0.53,
+            0.85
+          ]
+        ]
+      }
+    },
+    {
+      "const": {
+        "enumeration_matches_closed_form": true,
+        "max_abs_diff_closed_vs_ode_m": 1.226248724284229e-06,
+        "n_hit": 13,
+        "ranges_mps": [
+          [
+            1.92,
+            2.04
+          ]
+        ]
+      },
+      "disjoint": true,
+      "drag": {
+        "enumeration_matches_closed_form": true,
+        "max_abs_diff_closed_vs_ode_m": 1.2262475499180692e-06,
+        "n_hit": 20,
+        "ranges_mps": [
+          [
+            2.45,
+            2.64
+          ]
+        ]
+      },
+      "goal_m": 0.8,
+      "intersection": {
+        "n": 0,
+        "nonempty": false,
+        "ranges_mps": []
+      }
+    }
+  ],
+  "max_abs_diff_closed_vs_ode_m": 1.226248724284229e-06,
+  "setup": {
+    "deadline_s": 1.4,
+    "k_per_s_for_drag_world": 1.0,
+    "m_kg": 1.0,
+    "mu": 0.25,
+    "note": "task B: impulse J = m*v; both worlds share mu=0.25; stop distance is d_const(v) vs d_linear(v,k) (also equal to forward position at the 1.4 s deadline once stopped). Enumerated on the speed grid by an independent RK4 ODE integrator and cross-checked against the closed form.",
+    "speed_grid": {
+      "n": 341,
+      "start": 0.1,
+      "step": 0.01,
+      "stop": 3.5
+    },
+    "tol_m": 0.05
+  }
+}

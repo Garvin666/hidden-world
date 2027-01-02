@@ -1,0 +1,5 @@
+numpy==2.2.6
+scipy==1.18.1
+scikit-learn==1.10.0
+crepes==0.9.1
+mapie==1.6.0

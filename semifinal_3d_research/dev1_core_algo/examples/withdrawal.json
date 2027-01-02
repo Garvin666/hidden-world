@@ -1,0 +1,36 @@
+{
+  "action_grid": {
+    "n_actions": 97,
+    "start_ns": 0.2,
+    "step_ns": 0.05,
+    "stop_ns": 5.0,
+    "values_sample": [
+      0.2,
+      0.25,
+      5.0
+    ]
+  },
+  "description": "family seed withheld idx=0, true_kind=sensor, far_goal=0.84 m; S0 leading=sensor, S1 same-source leading=sensor (identical=True); S2 correct leading=sensor; worst_minimax far: S0 pause -> S2 execute impulse=2.05 hit_true=True.",
+  "family_index": 0,
+  "far_worst_minimax_s0": {
+    "action": "pause",
+    "impulse": null
+  },
+  "far_worst_minimax_s2_correct": {
+    "action": "execute",
+    "hit_true_world": true,
+    "impulse": 2.05
+  },
+  "goals": {
+    "far": 0.84,
+    "near": 0.21
+  },
+  "s0_leading": "sensor",
+  "s1_equals_s0": true,
+  "s1_leading": "sensor",
+  "s2_correct_leading": "sensor",
+  "schema": "q4-withdrawal-example-v1",
+  "seed": null,
+  "tol_m": 0.05,
+  "truth_kind": "sensor"
+}

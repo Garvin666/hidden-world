@@ -1,0 +1,4 @@
+# Prediction-stage runtime deps (container image; pinned to the .venv_dev1 versions).
+numpy>=2.0,<2.3
+scipy>=1.13
+crepes>=0.8.0
