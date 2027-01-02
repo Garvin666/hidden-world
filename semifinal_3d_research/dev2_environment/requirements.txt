@@ -1,0 +1,6 @@
+# Full integration environment tested with CPython 3.11, Windows x64.
+# R3 sensor alone uses only NumPy. See README.md for optional paths.
+numpy==2.4.6
+scipy==1.17.1
+mujoco==3.17.0
+opencv-python==4.10.0.84

@@ -1,0 +1,2 @@
+-r ../dev2_model/requirements.txt
+mujoco==3.17.0

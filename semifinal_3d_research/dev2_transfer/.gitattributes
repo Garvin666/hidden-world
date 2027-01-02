@@ -1,0 +1,7 @@
+# Preserve the exact bytes used by protocol and model manifests.
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.npz binary
