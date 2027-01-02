@@ -15,7 +15,7 @@ for _p in (str(_SEMIFINAL_DIR), str(_SEMIFINAL_DIR / "contracts")):
 
 from contracts.interface_v1 import FrameMeta  # noqa: E402
 from cv_pipeline.cv_frontend import OverheadCVFrontend  # noqa: E402
-from cv_pipeline.overhead_renderer import load_bgr_image  # noqa: E402
+from cv_pipeline.overhead_renderer import LEGACY_CAL, TrackCalibration, load_bgr_image  # noqa: E402
 
 CV_DIR = Path(__file__).resolve().parent
 BL_DIR = CV_DIR / "blender_frames"
@@ -23,7 +23,14 @@ BL_DIR = CV_DIR / "blender_frames"
 
 def main() -> None:
     man = json.loads((BL_DIR / "blender_manifest.json").read_text(encoding="utf-8"))
-    cv = OverheadCVFrontend(base_dir=BL_DIR)
+    # Historical Blender renders used ortho_scale=1.92 (LEGACY_CAL [-0.45, +1.05] m)
+    # unless the manifest explicitly declares a different calibration.
+    cal_spec = man.get("calibration")
+    if isinstance(cal_spec, dict) and "x_min_m" in cal_spec and "x_max_m" in cal_spec:
+        cal = TrackCalibration(x_min_m=float(cal_spec["x_min_m"]), x_max_m=float(cal_spec["x_max_m"]))
+    else:
+        cal = LEGACY_CAL
+    cv = OverheadCVFrontend(cal=cal, base_dir=BL_DIR)
 
     rows = []
     errs_mm = []
@@ -54,6 +61,7 @@ def main() -> None:
 
     report = {
         "schema_version": "latent-interface-v1.0",
+        "calibration_fov_m": [cal.x_min_m, cal.x_max_m],
         "render_backend": man["backend"],
         "blender_version": man["blender_version"],
         "n_frames": len(rows),

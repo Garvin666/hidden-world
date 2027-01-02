@@ -58,8 +58,18 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
 
     cv = OverheadCVFrontend(base_dir=data_dir)
 
-    subset_errs: Dict[str, List[float]] = {"clean": [], "noisy": [], "no_contact_twins": []}
-    subset_sigs: Dict[str, List[float]] = {"clean": [], "noisy": [], "no_contact_twins": []}
+    subset_errs: Dict[str, List[float]] = {
+        "clean": [],
+        "noisy": [],
+        "no_contact_twins": [],
+        "left_negative_rev": [],
+    }
+    subset_sigs: Dict[str, List[float]] = {
+        "clean": [],
+        "noisy": [],
+        "no_contact_twins": [],
+        "left_negative_rev": [],
+    }
     wall_correct_all = 0
     wall_total_all = 0
     wall_correct_valid = 0
@@ -68,6 +78,9 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
     valid_total = 0
     occ_rejected = 0
     occ_total = 0
+    oov_rejected = 0
+    oov_total = 0
+    false_accept_invalid = 0
 
     for row in labels:
         meta = meta_by_id[row["frame_id"]]
@@ -88,10 +101,20 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
                 err = float(obs.y_hat_m) - float(row["x_cam_true_m"])
                 subset_errs[subset].append(err)
                 subset_sigs[subset].append(float(obs.sigma_cv_m))
+                if float(row["x_cam_true_m"]) <= -0.45:
+                    subset_errs["left_negative_rev"].append(err)
+                    subset_sigs["left_negative_rev"].append(float(obs.sigma_cv_m))
         else:
-            occ_total += 1
-            if not obs.valid:
-                occ_rejected += 1
+            if obs.valid:
+                false_accept_invalid += 1
+            if subset == "out_of_view":
+                oov_total += 1
+                if not obs.valid:
+                    oov_rejected += 1
+            else:
+                occ_total += 1
+                if not obs.valid:
+                    occ_rejected += 1
 
     # End-to-end closed-loop smoke test plugging real OverheadCVFrontend into Dev 1/2 stubs
     smoke_dir = data_dir / "smoke_frames"
@@ -99,11 +122,11 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
     smoke_cv = OverheadCVFrontend(base_dir=smoke_dir)
     wm = MockAnalyticWorldModel()
     pol = MockConflictDecisionPolicy(overlap_thresh=0.90)
-    impulses = [round(1.0 + 0.05 * i, 4) for i in range(65)]
+    impulses = [round(float(j), 6) for j in np.linspace(0.6, 5.5, 121)]
     probe_menu = [
-        ProbeAction("rev_n0275", -1.1614, -0.275, None, 1.0, "reverse uphill probe"),
+        ProbeAction("rev_n0500", -1.5660459763365826, -0.50, None, 1.0, "long reverse free slide"),
         ProbeAction("cal_0000", 0.0, 0.0, None, 1.0, "static camera calibration"),
-        ProbeAction("fwd_0550", 1.6424, 0.55, None, 1.0, "long forward free slide"),
+        ProbeAction("fwd_0750", 1.9178, 0.75, None, 1.0, "long forward free slide"),
     ]
     task_reg = TaskSpec("T_reg", DEFAULT_CONSTANTS["TASK_M_KG"], DEFAULT_CONSTANTS["TASK_MU"], 0.46, 0.085, 1.40, 0.90)
     task_p7 = TaskSpec("P7_transfer", DEFAULT_CONSTANTS["TASK_M_KG"], DEFAULT_CONSTANTS["TASK_MU"], 0.60, 0.06, 1.40, None)
@@ -113,13 +136,14 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
         ("ep_cv_p0", 0.112, 0.55, task_reg, wm),
         ("ep_cv_p7", 0.220, 0.55, task_p7, MockAnalyticWorldModel(sigma_m=0.12)),
         ("ep_cv_ood", -0.260, 0.55, task_reg, wm),
+        ("ep_cv_rev500", -0.680, None, task_reg, wm),
     ):
         fname = f"{ep_id}.png"
         img = render_overhead_frame(x_cam_m=x_true, wall_m=wall_m, blur_sigma=0.8, img_noise_std=5.0, seed=77)
         save_bgr_image(smoke_dir / fname, img)
         obs = smoke_cv.localize(FrameMeta(ep_id, "regular", 1.0, image_path=fname))
         assert obs.valid and obs.y_hat_m is not None
-        hist = [HistoryStep(0, "regular", 3.3, 0.55, obs.y_hat_m, obs.sigma_cv_m)]
+        hist = [HistoryStep(0, "regular", 3.3, wall_m, obs.y_hat_m, obs.sigma_cv_m)]
         dec = pol.decide(ep_id, hist, task, probe_menu, impulses, 0, 2, wm_eval)
         validate_decision(dec)
         smoke_results.append(
@@ -136,12 +160,17 @@ def evaluate_cv_pipeline(data_dir: Path = OUT_DIR) -> Dict[str, Any]:
 
     report = {
         "schema_version": "latent-interface-v1.0",
+        "calibration_fov_m": [cv.cal.x_min_m, cv.cal.x_max_m],
+        "px_per_m": round(cv.cal.px_per_m, 4),
+        "sigma_cv_semantics": "pure_visual_localization_std_excluding_upstream_sensor_noise",
         "subsets": {
             name: _summarize_errors(subset_errs[name], subset_sigs[name])
-            for name in ("clean", "noisy", "no_contact_twins")
+            for name in ("clean", "noisy", "no_contact_twins", "left_negative_rev")
         },
         "valid_detection_rate": round(valid_tp / max(valid_total, 1), 4),
         "occlusion_rejection_rate": round(occ_rejected / max(occ_total, 1), 4),
+        "out_of_view_rejection_rate": round(oov_rejected / max(oov_total, 1), 4),
+        "false_accept_invalid_count": false_accept_invalid,
         "wall_detection_accuracy_valid": round(wall_correct_valid / max(wall_total_valid, 1), 4),
         "wall_detection_accuracy_all": round(wall_correct_all / max(wall_total_all, 1), 4),
         "closed_loop_smoke": smoke_results,

@@ -94,10 +94,10 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
             }
         )
 
-    # 1. Clean subset (24 frames)
-    clean_xs = np.linspace(-0.32, 0.86, 24)
+    # 1. Clean subset (24 frames spanning wide FOV [-0.80 m, +1.12 m], incl. rev_n0500)
+    clean_xs = np.linspace(-0.80, 1.12, 24)
     for i, xm in enumerate(clean_xs):
-        wall = 0.55 if (i % 3 == 0 and xm < 0.46) else (0.90 if i % 3 == 1 else None)
+        wall = 0.55 if (i % 3 == 0 and xm < 0.46) else (0.90 if (i % 3 == 1 and xm < 0.80) else None)
         phase = "regular" if wall == 0.55 else ("execute" if wall == 0.90 else "probe")
         _add_sample(
             frame_id=f"clean_{i:03d}",
@@ -112,8 +112,8 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
             noise_seed=1000 + i,
         )
 
-    # 2. Noisy + blurred subset (24 frames, realistic camera PSF & sensor noise)
-    noisy_xs = rng.uniform(-0.30, 0.84, size=24)
+    # 2. Noisy + blurred subset (24 frames spanning wide FOV [-0.78 m, +1.10 m])
+    noisy_xs = rng.uniform(-0.78, 1.10, size=24)
     for i, xm in enumerate(noisy_xs):
         wall = 0.55 if (i % 2 == 0 and xm < 0.45) else None
         blur = float(rng.uniform(0.6, 1.4))
@@ -134,7 +134,7 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
     # 3. Occluded / missing puck stress subset (8 frames)
     for i in range(8):
         missing = i >= 6
-        xm = None if missing else float(rng.uniform(-0.15, 0.65))
+        xm = None if missing else float(rng.uniform(-0.55, 0.75))
         _add_sample(
             frame_id=f"occ_{i:03d}",
             subset="occluded",
@@ -148,9 +148,27 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
             noise_seed=3000 + i,
         )
 
-    # 4. No-contact counterfactual twin pairs (12 pairs = 24 frames)
+    # 4. Out-of-view & edge-cropped stress subset (8 frames, incl. tight 3 mm OOV; must return valid=False)
+    oov_xs = (-1.05, -0.95, -0.89, -0.853, 1.203, 1.25, 1.31, 1.42)
+    for i, xm in enumerate(oov_xs):
+        _add_sample(
+            frame_id=f"oov_{i:03d}",
+            subset="out_of_view",
+            phase="probe",
+            timestamp_s=2.50 + 0.05 * i,
+            x_cam_m=float(xm),
+            wall_m=None,
+            occluded=False,
+            blur_sigma=0.7,
+            img_noise_std=4.5,
+            noise_seed=3500 + i,
+        )
+        # Override expected_valid because puck is outside calibrated FOV [-0.85, +1.20] m
+        eval_labels[-1]["expected_valid"] = False
+
+    # 5. No-contact counterfactual twin pairs (12 pairs = 24 frames)
     # World A (e=0.52, mu=0.25) vs World B (e=0.82, mu=0.35) BEFORE contact/motion
-    twin_xs = np.linspace(-0.20, 0.42, 12)
+    twin_xs = np.linspace(-0.65, 0.65, 12)
     for i, xm in enumerate(twin_xs):
         pair_id = f"pair_{i:02d}"
         shared_noise_seed = 4000 + i
@@ -161,7 +179,7 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
                 phase="probe",
                 timestamp_s=0.10,
                 x_cam_m=float(xm),
-                wall_m=0.55 if i % 2 == 0 else None,
+                wall_m=0.55 if (i % 2 == 0 and xm < 0.45) else None,
                 occluded=False,
                 blur_sigma=0.7,
                 img_noise_std=4.0,
@@ -178,6 +196,7 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
             "clean": 24,
             "noisy": 24,
             "occluded": 8,
+            "out_of_view": 8,
             "no_contact_twins": 24,
         },
         "calibration": {
@@ -187,6 +206,7 @@ def export_baseline_dataset(out_dir: Path = OUT_DIR, seed: int = 20261231) -> Di
             "x_max_m": DEFAULT_CAL.x_max_m,
             "u_left_px": DEFAULT_CAL.u_left_px,
             "u_right_px": DEFAULT_CAL.u_right_px,
+            "px_per_m": round(DEFAULT_CAL.px_per_m, 4),
         },
     }
 

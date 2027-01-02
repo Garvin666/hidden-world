@@ -1,8 +1,21 @@
 """CVFrontend implementation conforming strictly to contracts/interface_v1.py.
 
-Extracts puck camera-frame position (y_hat_m), calibrated uncertainty (sigma_cv_m),
-bumper gate state (wall_detected), and validity/occlusion flags directly from
+Extracts puck camera-frame position (y_hat_m), calibrated visual uncertainty (sigma_cv_m),
+bumper gate state (wall_detected), and validity/occlusion/out-of-FOV flags directly from
 1280x720 overhead optical-bench images without any hidden ground-truth access.
+
+Noise & Calibration Semantics (for Dev 1 / Dev 2 integration):
+  - `base_sigma_m = 0.004 m` (4.0 mm) is PURE visual localization std (pixel-to-meter
+    quantization ~2.05 mm/px on the wide [-0.85, +1.20] m FOV, scaled dynamically by
+    Laplacian blur and circularity penalty; conservatively upper-bounds both synthetic
+    <0.1 mm and Blender OPTIX 0.745 mm MAE).
+  - `sigma_cv_m` does NOT include upstream physical/camera sensor noise (Dev 2 nominal
+    training range 0.015-0.075 m, V1 nominal 0.045 m).
+  - Downstream integrators combining independent upstream sensor noise `sigma_sensor`
+    should form total observation std via `math.hypot(sigma_sensor, obs.sigma_cv_m)`
+    and set `cv_includes_sensor_noise=True` when passing total std into Dev 1 Q6.
+  - Out-of-view or edge-cropped detections strictly return `valid=False, y_hat_m=None`
+    with an explicit reason; coordinates are NEVER clipped to the FOV boundary.
 """
 
 from __future__ import annotations
@@ -94,11 +107,17 @@ class OverheadCVFrontend:
 
         # Reject missing or severely occluded puck (< 35% of nominal disk area)
         if best_idx < 0 or best_area < 0.35 * expected_area:
-            return None, max(self.base_sigma_m * 4.0, 0.025), 0.0, "puck_occluded_or_not_found"
+            return None, max(self.base_sigma_m * 4.0, 0.025), 0.0, "puck_occluded_or_out_of_view"
 
-        # Check aspect ratio & fill ratio to catch partial arm occlusion
+        # Reject puck touching or cropped by left/right track ROI aperture (NEVER clip to edge)
+        x_left = int(stats[best_idx, cv2.CC_STAT_LEFT])
         bw = int(stats[best_idx, cv2.CC_STAT_WIDTH])
         bh = int(stats[best_idx, cv2.CC_STAT_HEIGHT])
+        x_right = x_left + bw
+        if x_left <= 2 or x_right >= track_roi_bgr.shape[1] - 2:
+            return None, max(self.base_sigma_m * 4.0, 0.025), 0.0, "out_of_view_edge_cropped"
+
+        # Check aspect ratio & fill ratio to catch partial arm occlusion
         aspect = max(bw, bh) / max(min(bw, bh), 1)
         area_ratio = best_area / max(expected_area, 1.0)
         if aspect > 1.55 or area_ratio < 0.45 or area_ratio > 1.65:
@@ -167,15 +186,27 @@ class OverheadCVFrontend:
             )
         else:
             y_hat_m = self.cal.px_to_m(u_hat_px)
-            obs = CVObservation(
-                frame_id=frame.frame_id,
-                y_hat_m=round(float(y_hat_m), 6),
-                sigma_cv_m=round(float(sigma_cv_m), 6),
-                valid=True,
-                wall_detected=wall_detected,
-                confidence=round(float(confidence), 4),
-                reason="ok",
-            )
+            # Enforce calibrated FOV bounds strictly (zero slack); NEVER clip out-of-FOV coordinates
+            if y_hat_m < self.cal.x_min_m or y_hat_m > self.cal.x_max_m:
+                obs = CVObservation(
+                    frame_id=frame.frame_id,
+                    y_hat_m=None,
+                    sigma_cv_m=max(self.base_sigma_m * 4.0, 0.025),
+                    valid=False,
+                    wall_detected=wall_detected,
+                    confidence=0.0,
+                    reason="out_of_calibrated_fov",
+                )
+            else:
+                obs = CVObservation(
+                    frame_id=frame.frame_id,
+                    y_hat_m=round(float(y_hat_m), 6),
+                    sigma_cv_m=round(float(sigma_cv_m), 6),
+                    valid=True,
+                    wall_detected=wall_detected,
+                    confidence=round(float(confidence), 4),
+                    reason="ok",
+                )
 
         validate_cv_observation(obs)
         return obs

@@ -1,64 +1,90 @@
 {
   "schema_version": "latent-interface-v1.0",
-  "seed": 20270101,
-  "n_per_group": 32,
-  "total_worlds": 160,
-  "note": "Paired benchmark using MockConflictDecisionPolicy; swap in Dev 1 R4/Stage-2 policy directly via DecisionPolicy protocol.",
-  "decision_agreement_rate": 0.9938,
-  "per_group_cv_mae_mm": {
-    "P0_normal": 0.051,
-    "P1_friction": 0.052,
-    "P2_cam_shift": 0.056,
-    "P4_cancel_tilt": 0.049,
-    "P7_tilt_transfer": 0.041
+  "mode": "real_3way_integration",
+  "components_used": {
+    "cv_frontend": "REAL cv_pipeline.OverheadCVFrontend (wide FOV [-0.85, +1.20] m, NO clipping)",
+    "environment_and_world_model": "REAL dev2_environment.HiddenWorldEnv(engine='r3') + t4-slide-1-neural-public-v1 (85 frames, 121-point axis)",
+    "decision_ledger": "REAL dev1_core_algo bridge/harness.py Q6Session",
+    "mock_components": []
+  },
+  "calibration_fov_m": [
+    -0.85,
+    1.2
+  ],
+  "sigma_cv_semantics": "pure_visual_std_combined_in_quadrature_with_upstream_sensor_noise",
+  "total_worlds": 32,
+  "n_per_kind": 16,
+  "seed_start": 100,
+  "cv_frames_compared": 85,
+  "sensor_history_steps": 85,
+  "cv_history_steps": 85,
+  "history_len_mismatch_episodes": 0,
+  "cv_invalid_frames": 0,
+  "cv_vs_sensor_mae_mm": 0.0089,
+  "cv_vs_sensor_max_err_mm": 0.0192,
+  "decision_agreement_rate": 1.0,
+  "hit_agreement_rate": 1.0,
+  "per_kind": {
+    "wall": {
+      "n": 16,
+      "sensor_hit_rate": 0.8125,
+      "cv_hit_rate": 0.8125,
+      "cv_vs_sensor_mae_mm": 0.0086
+    },
+    "free": {
+      "n": 16,
+      "sensor_hit_rate": 0.8125,
+      "cv_hit_rate": 0.8125,
+      "cv_vs_sensor_mae_mm": 0.0092
+    }
   },
   "oracle_coord_upper_bound": {
     "schema_version": "latent-interface-v1.0",
-    "n_episodes": 160,
-    "hit_rate": 0.25625,
-    "hc_err_rate": 0.6,
-    "abstain_rate": 0.14375,
-    "t_bar": 0.2,
-    "t_p90": 1,
-    "zero_probe_rate": 0.8,
+    "n_episodes": 32,
+    "hit_rate": 0.8125,
+    "hc_err_rate": 0.1875,
+    "abstain_rate": 0.0,
+    "t_bar": 0.65625,
+    "t_p90": 2,
+    "zero_probe_rate": 0.5625,
     "dp_lower_bound": null,
     "excess_probes": null,
     "competitive_ratio_rho": null,
     "fixed_ref_probes": 1.0,
-    "probe_saving_rate": 0.8,
+    "probe_saving_rate": 0.34375,
     "lambda_err": 1.0,
     "probe_cost": 0.05,
-    "u_net_mean": -0.35375,
+    "u_net_mean": 0.592187,
     "wasted_probe_when_overlap_rate": 0.0,
-    "wasted_probe_when_alarm_locked_rate": 0.0,
-    "overlap_episodes": 105,
-    "alarm_locked_episodes": 23
+    "wasted_probe_when_alarm_locked_rate": null,
+    "overlap_episodes": 18,
+    "alarm_locked_episodes": 0
   },
   "cv_closed_loop": {
     "schema_version": "latent-interface-v1.0",
-    "n_episodes": 160,
-    "hit_rate": 0.2625,
-    "hc_err_rate": 0.6,
-    "abstain_rate": 0.1375,
-    "t_bar": 0.2,
-    "t_p90": 1,
-    "zero_probe_rate": 0.8,
+    "n_episodes": 32,
+    "hit_rate": 0.8125,
+    "hc_err_rate": 0.1875,
+    "abstain_rate": 0.0,
+    "t_bar": 0.65625,
+    "t_p90": 2,
+    "zero_probe_rate": 0.5625,
     "dp_lower_bound": null,
     "excess_probes": null,
     "competitive_ratio_rho": null,
     "fixed_ref_probes": 1.0,
-    "probe_saving_rate": 0.8,
+    "probe_saving_rate": 0.34375,
     "lambda_err": 1.0,
     "probe_cost": 0.05,
-    "u_net_mean": -0.3475,
+    "u_net_mean": 0.592187,
     "wasted_probe_when_overlap_rate": 0.0,
-    "wasted_probe_when_alarm_locked_rate": 0.0,
-    "overlap_episodes": 106,
-    "alarm_locked_episodes": 22
+    "wasted_probe_when_alarm_locked_rate": null,
+    "overlap_episodes": 18,
+    "alarm_locked_episodes": 0
   },
   "delta_cv_minus_oracle": {
-    "hit_rate_pp": 0.625,
+    "hit_rate_pp": 0.0,
     "hc_err_rate_pp": 0.0,
-    "u_net_diff": 0.00625
+    "u_net_diff": 0.0
   }
 }

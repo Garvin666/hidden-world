@@ -2,20 +2,22 @@
   "summary": {
     "schema_version": "latent-interface-v1.0",
     "seed": 20261231,
-    "total_frames": 80,
+    "total_frames": 88,
     "counts": {
       "clean": 24,
       "noisy": 24,
       "occluded": 8,
+      "out_of_view": 8,
       "no_contact_twins": 24
     },
     "calibration": {
       "width_px": 1280,
       "height_px": 720,
-      "x_min_m": -0.45,
-      "x_max_m": 1.05,
+      "x_min_m": -0.85,
+      "x_max_m": 1.2,
       "u_left_px": 140.0,
-      "u_right_px": 1140.0
+      "u_right_px": 1140.0,
+      "px_per_m": 487.8049
     }
   },
   "frames": [
@@ -219,7 +221,7 @@
     },
     {
       "frame_id": "clean_022",
-      "phase": "execute",
+      "phase": "probe",
       "timestamp_s": 1.5,
       "camera_id": "overhead_0",
       "image_path": "images/clean_022.png",
@@ -520,6 +522,78 @@
       "timestamp_s": 2.35,
       "camera_id": "overhead_0",
       "image_path": "images/occ_007.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_000",
+      "phase": "probe",
+      "timestamp_s": 2.5,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_000.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_001",
+      "phase": "probe",
+      "timestamp_s": 2.55,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_001.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_002",
+      "phase": "probe",
+      "timestamp_s": 2.6,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_002.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_003",
+      "phase": "probe",
+      "timestamp_s": 2.65,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_003.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_004",
+      "phase": "probe",
+      "timestamp_s": 2.7,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_004.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_005",
+      "phase": "probe",
+      "timestamp_s": 2.75,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_005.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_006",
+      "phase": "probe",
+      "timestamp_s": 2.8,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_006.png",
+      "width_px": 1280,
+      "height_px": 720
+    },
+    {
+      "frame_id": "oov_007",
+      "phase": "probe",
+      "timestamp_s": 2.85,
+      "camera_id": "overhead_0",
+      "image_path": "images/oov_007.png",
       "width_px": 1280,
       "height_px": 720
     },

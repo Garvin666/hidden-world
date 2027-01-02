@@ -1,12 +1,19 @@
 {
   "status": "PASS",
-  "checks_passed": 11,
-  "checks_total": 11,
+  "checks_passed": 18,
+  "checks_total": 18,
   "checks": {
     "zero_external_urls": true,
     "zero_private_paths": true,
+    "unified_121_axis_present": true,
     "no_overflow_1360": true,
-    "all_three_decision_states_rendered": true,
+    "u41_execute_blind_ok": true,
+    "v59_probe_rev_ok": true,
+    "k26_locked_disables_probe_and_execute": true,
+    "m38_nobudget_not_mislabeled_as_lock": true,
+    "guard_rejects_locked_execute_and_probe": true,
+    "external_decision_strips_reveal_data": true,
+    "blind_zero_embedded_truth_and_external_reveal_reset": true,
     "ws3_canvas_non_blank": true,
     "act_canvas_non_blank": true,
     "no_overflow_720p": true,
@@ -15,6 +22,13 @@
     "zero_network_requests": true,
     "zero_console_errors": true
   },
+  "screenshots": [
+    "ui_check_v3/v3_u41.png",
+    "ui_check_v3/v3_v59.png",
+    "ui_check_v3/v3_k26.png",
+    "ui_check_v3/v3_m38.png",
+    "ui_check_v3/v3_rollout85_revealed.png"
+  ],
   "console_errors": [],
   "page_errors": []
 }

@@ -20,12 +20,18 @@ import numpy as np
 
 @dataclass(frozen=True)
 class TrackCalibration:
-    """Fixed overhead camera pixel-to-meter calibration (1280x720)."""
+    """Fixed overhead camera pixel-to-meter calibration (1280x720).
+
+    Wide FOV default [-0.85 m, +1.20 m] covers the team's long reverse probe
+    `rev_n0500` (nominal -0.50 m, up to ~-0.75 m under P2/P5 perturbations)
+    without left-edge drop-outs. Pixel scale: 1000 px / 2.05 m = 487.80 px/m
+    (~2.05 mm/px).
+    """
 
     width_px: int = 1280
     height_px: int = 720
-    x_min_m: float = -0.45
-    x_max_m: float = 1.05
+    x_min_m: float = -0.85
+    x_max_m: float = 1.20
     u_left_px: float = 140.0
     u_right_px: float = 1140.0
     rail_y_center_px: int = 360
@@ -44,6 +50,8 @@ class TrackCalibration:
 
 
 DEFAULT_CAL = TrackCalibration()
+WIDE_CAL = DEFAULT_CAL
+LEGACY_CAL = TrackCalibration(x_min_m=-0.45, x_max_m=1.05)
 
 
 def save_bgr_image(path: Path, img_bgr: np.ndarray) -> None:
@@ -107,8 +115,10 @@ def render_overhead_frame(
     cv2.rectangle(img, (105, ry - rh - 10), (1175, ry - rh), (138, 126, 112), -1)
     cv2.rectangle(img, (105, ry + rh), (1175, ry + rh + 10), (138, 126, 112), -1)
 
-    # Centimeter / decimeter ruler ticks along the lower bezel
-    for dm in range(-4, 11):
+    # Centimeter / decimeter ruler ticks along the lower bezel (adapts to calibration FOV)
+    dm_lo = int(np.ceil(cal.x_min_m * 10.0))
+    dm_hi = int(np.floor(cal.x_max_m * 10.0))
+    for dm in range(dm_lo, dm_hi + 1):
         xm = dm * 0.1
         u = int(round(cal.m_to_px(xm)))
         if 110 <= u <= 1170:
@@ -116,7 +126,7 @@ def render_overhead_frame(
             col = (194, 181, 157) if dm != 0 else (255, 220, 120)
             cv2.line(img, (u, ry + rh + 12), (u, ry + rh + 12 + tick_h), col, 2)
 
-    # Calibration fiducial squares at x = -0.45 m and x = +1.05 m (cyan)
+    # Calibration fiducial squares at x_min_m and x_max_m (cyan)
     for xm in (cal.x_min_m, cal.x_max_m):
         u = int(round(cal.m_to_px(xm)))
         cv2.rectangle(img, (u - 6, ry - rh - 28), (u + 6, ry - rh - 16), (255, 220, 120), -1)
@@ -129,29 +139,29 @@ def render_overhead_frame(
             cv2.rectangle(img, (uw, ry - rh + 4), (uw + 18, ry + rh - 4), (66, 140, 255), -1)
             cv2.rectangle(img, (uw + 18, ry - rh - 14), (uw + 28, ry + rh + 14), (92, 112, 128), -1)
 
-    # Workpiece puck (subpixel anti-aliased rendering using 8x supersampling patch)
+    # Workpiece puck (subpixel anti-aliased rendering clipped naturally to track aperture [105, 1175])
     if x_cam_m is not None:
         u_exact = cal.m_to_px(x_cam_m)
-        if 105.0 <= u_exact <= 1175.0:
-            r = cal.puck_radius_px
+        r = cal.puck_radius_px
+        if (u_exact + r) > 105.0 and (u_exact - r) < 1175.0:
             pad = int(np.ceil(r)) + 4
-            u0 = max(0, int(np.floor(u_exact)) - pad)
-            u1 = min(w, int(np.ceil(u_exact)) + pad + 1)
+            u0 = max(105, int(np.floor(u_exact)) - pad)
+            u1 = min(1175, int(np.ceil(u_exact)) + pad + 1)
             v0 = max(0, ry - pad)
             v1 = min(h, ry + pad + 1)
+            if u1 > u0 and v1 > v0:
+                yy, xx = np.mgrid[v0:v1, u0:u1].astype(np.float64)
+                dist = np.hypot(xx - u_exact, yy - float(ry))
 
-            yy, xx = np.mgrid[v0:v1, u0:u1].astype(np.float64)
-            dist = np.hypot(xx - u_exact, yy - float(ry))
+                # Smooth anti-aliased alpha for outer ring (radius r) & inner core
+                alpha_outer = np.clip(r + 0.5 - dist, 0.0, 1.0)[..., None]
+                # IonLime puck body BGR (142, 241, 182) with subtle radial shading
+                shade = np.clip(1.0 - 0.14 * (dist / max(r, 1.0)) ** 2, 0.80, 1.0)[..., None]
+                puck_col = np.array([142.0, 241.0, 182.0], dtype=np.float64) * shade
 
-            # Smooth anti-aliased alpha for outer ring (radius r) & inner core
-            alpha_outer = np.clip(r + 0.5 - dist, 0.0, 1.0)[..., None]
-            # IonLime puck body BGR (142, 241, 182) with subtle radial shading
-            shade = np.clip(1.0 - 0.14 * (dist / max(r, 1.0)) ** 2, 0.80, 1.0)[..., None]
-            puck_col = np.array([142.0, 241.0, 182.0], dtype=np.float64) * shade
-
-            roi = img[v0:v1, u0:u1].astype(np.float64)
-            blended = roi * (1.0 - alpha_outer) + puck_col * alpha_outer
-            img[v0:v1, u0:u1] = np.clip(np.round(blended), 0, 255).astype(np.uint8)
+                roi = img[v0:v1, u0:u1].astype(np.float64)
+                blended = roi * (1.0 - alpha_outer) + puck_col * alpha_outer
+                img[v0:v1, u0:u1] = np.clip(np.round(blended), 0, 255).astype(np.uint8)
 
     # Optional robotic arm occlusion across the puck (tests valid=False detection)
     if occluded:

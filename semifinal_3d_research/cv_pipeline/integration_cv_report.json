@@ -1,0 +1,175 @@
+{
+  "schema_version": "latent-interface-v1.0",
+  "component": "real OverheadCVFrontend (wide FOV [-0.85, +1.20] m)",
+  "ledger_component": "local MinimalEventLedger (unit idempotency check; real Dev1 Q6 SessionLedger is verified in bench_cv_vs_oracle.py --real-e2e)",
+  "calibration_fov_m": [
+    -0.85,
+    1.2
+  ],
+  "sigma_cv_semantics": "pure_visual_localization_std_excluding_upstream_sensor_noise",
+  "status": "PASS",
+  "occluded_false_accepts": 0,
+  "valid_cases_mae_mm": 0.042,
+  "checks": {
+    "f84_valid_and_accurate": true,
+    "f85_occluded_null_no_zero_fill": true,
+    "f86_negative_passthrough_no_self_lock": true,
+    "duplicate_frame_idempotent": true,
+    "occluded_probe_charges_budget_once": true,
+    "wide_fov_rev_and_oov_pass": true
+  },
+  "cv_cases": [
+    {
+      "event_id": "a61",
+      "frame_meta": {
+        "frame_id": "f84",
+        "phase": "regular",
+        "timestamp_s": 1.0,
+        "camera_id": "overhead_0",
+        "image_path": "f84.png",
+        "width_px": 1280,
+        "height_px": 720
+      },
+      "expected_valid": true,
+      "expected_y_hat_m": 0.112,
+      "cv_observation": {
+        "frame_id": "f84",
+        "y_hat_m": 0.111984,
+        "sigma_cv_m": 0.004449,
+        "valid": true,
+        "wall_detected": true,
+        "confidence": 0.9693,
+        "reason": "ok"
+      },
+      "abs_err_mm": 0.016,
+      "history_len_after_first": 1,
+      "history_len_after_duplicate": 1,
+      "budget_after_first": 0,
+      "budget_after_duplicate": 0,
+      "statuses": [
+        "appended",
+        "duplicate_ignored",
+        "duplicate_ignored"
+      ]
+    },
+    {
+      "event_id": "b29",
+      "frame_meta": {
+        "frame_id": "f85",
+        "phase": "regular",
+        "timestamp_s": 1.0,
+        "camera_id": "overhead_0",
+        "image_path": "f85.png",
+        "width_px": 1280,
+        "height_px": 720
+      },
+      "expected_valid": false,
+      "expected_y_hat_m": null,
+      "cv_observation": {
+        "frame_id": "f85",
+        "y_hat_m": null,
+        "sigma_cv_m": 0.025,
+        "valid": false,
+        "wall_detected": false,
+        "confidence": 0.0,
+        "reason": "puck_occluded_or_out_of_view"
+      },
+      "abs_err_mm": null,
+      "history_len_after_first": 0,
+      "history_len_after_duplicate": 0,
+      "budget_after_first": 0,
+      "budget_after_duplicate": 0,
+      "statuses": [
+        "invalid_no_history:puck_occluded_or_out_of_view",
+        "duplicate_ignored",
+        "duplicate_ignored"
+      ]
+    },
+    {
+      "event_id": "c37",
+      "frame_meta": {
+        "frame_id": "f86",
+        "phase": "regular",
+        "timestamp_s": 1.0,
+        "camera_id": "overhead_0",
+        "image_path": "f86.png",
+        "width_px": 1280,
+        "height_px": 720
+      },
+      "expected_valid": true,
+      "expected_y_hat_m": -0.26,
+      "cv_observation": {
+        "frame_id": "f86",
+        "y_hat_m": -0.260068,
+        "sigma_cv_m": 0.004688,
+        "valid": true,
+        "wall_detected": true,
+        "confidence": 0.9644,
+        "reason": "ok"
+      },
+      "abs_err_mm": 0.068,
+      "history_len_after_first": 1,
+      "history_len_after_duplicate": 1,
+      "budget_after_first": 0,
+      "budget_after_duplicate": 0,
+      "statuses": [
+        "appended",
+        "duplicate_ignored",
+        "duplicate_ignored"
+      ]
+    }
+  ],
+  "occluded_probe_budget_check": {
+    "budget_after_first": 1,
+    "budget_after_duplicate": 1,
+    "history_len_after_first": 0,
+    "history_len_after_duplicate": 0,
+    "cv_observation": {
+      "frame_id": "f_occ_probe",
+      "y_hat_m": null,
+      "sigma_cv_m": 0.025,
+      "valid": false,
+      "wall_detected": false,
+      "confidence": 0.0,
+      "reason": "puck_occluded_or_out_of_view"
+    }
+  },
+  "wide_fov_checks": [
+    {
+      "frame_id": "rev_n0500_nominal",
+      "x_true_m": -0.5,
+      "expected_valid": true,
+      "actual_valid": true,
+      "y_hat_m": -0.499986,
+      "reason": "ok",
+      "abs_err_mm": 0.014
+    },
+    {
+      "frame_id": "rev_n0500_shifted_p2",
+      "x_true_m": -0.68,
+      "expected_valid": true,
+      "actual_valid": true,
+      "y_hat_m": -0.680018,
+      "reason": "ok",
+      "abs_err_mm": 0.018
+    },
+    {
+      "frame_id": "rev_out_of_view_left",
+      "x_true_m": -0.95,
+      "expected_valid": false,
+      "actual_valid": false,
+      "y_hat_m": null,
+      "reason": "puck_occluded_or_out_of_view",
+      "abs_err_mm": null
+    },
+    {
+      "frame_id": "fwd_out_of_view_right",
+      "x_true_m": 1.32,
+      "expected_valid": false,
+      "actual_valid": false,
+      "y_hat_m": null,
+      "reason": "puck_occluded_or_out_of_view",
+      "abs_err_mm": null
+    }
+  ]
+}

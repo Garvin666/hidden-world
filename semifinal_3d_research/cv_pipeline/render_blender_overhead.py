@@ -1,9 +1,10 @@
 """Blender 5.x GPU ray-traced overhead camera frame generator for Dev 3 CV verification.
 
 Renders 1280x720 Cycles GPU (OPTIX/CUDA -> CPU fallback) overhead frames using an
-orthographic camera calibrated EXACTLY to `cv_pipeline.overhead_renderer.DEFAULT_CAL`:
+orthographic camera calibrated EXACTLY to `cv_pipeline.overhead_renderer.LEGACY_CAL`:
   - x_center = 0.30 m, ortho_scale = 1.92 m -> [-0.45 m, +1.05 m] maps to [140 px, 1140 px].
   - NEVER receives hidden world physics (mu, e, tilt_deg) -> guaranteed zero leakage.
+  - Note: eval_blender_frames.py explicitly selects LEGACY_CAL when decoding these archival frames.
 
 Run via:
   blender --background --factory-startup --offline-mode --python render_blender_overhead.py
@@ -110,7 +111,7 @@ def main() -> None:
     light.data.energy = 18.0
     light.data.size = 1.6
 
-    # Orthographic overhead camera calibrated strictly to DEFAULT_CAL
+    # Orthographic overhead camera calibrated strictly to LEGACY_CAL ([-0.45, +1.05] m)
     bpy.ops.object.camera_add(location=(0.30, 0.0, 2.0), rotation=(0.0, 0.0, 0.0))
     cam = bpy.context.object
     cam.data.type = "ORTHO"

@@ -2,20 +2,22 @@
   "summary": {
     "schema_version": "latent-interface-v1.0",
     "seed": 20261231,
-    "total_frames": 80,
+    "total_frames": 88,
     "counts": {
       "clean": 24,
       "noisy": 24,
       "occluded": 8,
+      "out_of_view": 8,
       "no_contact_twins": 24
     },
     "calibration": {
       "width_px": 1280,
       "height_px": 720,
-      "x_min_m": -0.45,
-      "x_max_m": 1.05,
+      "x_min_m": -0.85,
+      "x_max_m": 1.2,
       "u_left_px": 140.0,
-      "u_right_px": 1140.0
+      "u_right_px": 1140.0,
+      "px_per_m": 487.8049
     }
   },
   "labels": [
@@ -23,7 +25,7 @@
       "frame_id": "clean_000",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.32,
+      "x_cam_true_m": -0.8,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -32,7 +34,7 @@
       "frame_id": "clean_001",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.268696,
+      "x_cam_true_m": -0.716522,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -41,7 +43,7 @@
       "frame_id": "clean_002",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.217391,
+      "x_cam_true_m": -0.633043,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -50,7 +52,7 @@
       "frame_id": "clean_003",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.166087,
+      "x_cam_true_m": -0.549565,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -59,7 +61,7 @@
       "frame_id": "clean_004",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.114783,
+      "x_cam_true_m": -0.466087,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -68,7 +70,7 @@
       "frame_id": "clean_005",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.063478,
+      "x_cam_true_m": -0.382609,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -77,7 +79,7 @@
       "frame_id": "clean_006",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": -0.012174,
+      "x_cam_true_m": -0.29913,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -86,7 +88,7 @@
       "frame_id": "clean_007",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.03913,
+      "x_cam_true_m": -0.215652,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -95,7 +97,7 @@
       "frame_id": "clean_008",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.090435,
+      "x_cam_true_m": -0.132174,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -104,7 +106,7 @@
       "frame_id": "clean_009",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.141739,
+      "x_cam_true_m": -0.048696,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -113,7 +115,7 @@
       "frame_id": "clean_010",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.193043,
+      "x_cam_true_m": 0.034783,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -122,7 +124,7 @@
       "frame_id": "clean_011",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.244348,
+      "x_cam_true_m": 0.118261,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -131,7 +133,7 @@
       "frame_id": "clean_012",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.295652,
+      "x_cam_true_m": 0.201739,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -140,7 +142,7 @@
       "frame_id": "clean_013",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.346957,
+      "x_cam_true_m": 0.285217,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -149,7 +151,7 @@
       "frame_id": "clean_014",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.398261,
+      "x_cam_true_m": 0.368696,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -158,7 +160,7 @@
       "frame_id": "clean_015",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.449565,
+      "x_cam_true_m": 0.452174,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -167,7 +169,7 @@
       "frame_id": "clean_016",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.50087,
+      "x_cam_true_m": 0.535652,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -176,7 +178,7 @@
       "frame_id": "clean_017",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.552174,
+      "x_cam_true_m": 0.61913,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -185,7 +187,7 @@
       "frame_id": "clean_018",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.603478,
+      "x_cam_true_m": 0.702609,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -194,7 +196,7 @@
       "frame_id": "clean_019",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.654783,
+      "x_cam_true_m": 0.786087,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -203,7 +205,7 @@
       "frame_id": "clean_020",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.706087,
+      "x_cam_true_m": 0.869565,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -212,7 +214,7 @@
       "frame_id": "clean_021",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.757391,
+      "x_cam_true_m": 0.953043,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -221,8 +223,8 @@
       "frame_id": "clean_022",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.808696,
-      "wall_present": true,
+      "x_cam_true_m": 1.036522,
+      "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
     },
@@ -230,7 +232,7 @@
       "frame_id": "clean_023",
       "subset": "clean",
       "expected_valid": true,
-      "x_cam_true_m": 0.86,
+      "x_cam_true_m": 1.12,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -239,7 +241,7 @@
       "frame_id": "noisy_000",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.3947,
+      "x_cam_true_m": 0.365645,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -248,7 +250,7 @@
       "frame_id": "noisy_001",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.053631,
+      "x_cam_true_m": -0.373708,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -257,7 +259,7 @@
       "frame_id": "noisy_002",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.442527,
+      "x_cam_true_m": 0.444519,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -266,7 +268,7 @@
       "frame_id": "noisy_003",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.05945,
+      "x_cam_true_m": -0.383303,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -275,7 +277,7 @@
       "frame_id": "noisy_004",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.337713,
+      "x_cam_true_m": 0.271667,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -284,7 +286,7 @@
       "frame_id": "noisy_005",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.248661,
+      "x_cam_true_m": 0.12481,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -293,7 +295,7 @@
       "frame_id": "noisy_006",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.021518,
+      "x_cam_true_m": -0.249778,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -302,7 +304,7 @@
       "frame_id": "noisy_007",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.160808,
+      "x_cam_true_m": -0.550455,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -311,7 +313,7 @@
       "frame_id": "noisy_008",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.649081,
+      "x_cam_true_m": 0.785151,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -320,7 +322,7 @@
       "frame_id": "noisy_009",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.190138,
+      "x_cam_true_m": 0.028298,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -329,7 +331,7 @@
       "frame_id": "noisy_010",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.047094,
+      "x_cam_true_m": -0.362927,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -338,7 +340,7 @@
       "frame_id": "noisy_011",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.347208,
+      "x_cam_true_m": 0.287325,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -347,7 +349,7 @@
       "frame_id": "noisy_012",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.021745,
+      "x_cam_true_m": -0.321123,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -356,7 +358,7 @@
       "frame_id": "noisy_013",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.065139,
+      "x_cam_true_m": -0.392685,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -365,7 +367,7 @@
       "frame_id": "noisy_014",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.348018,
+      "x_cam_true_m": 0.288662,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -374,7 +376,7 @@
       "frame_id": "noisy_015",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.730036,
+      "x_cam_true_m": 0.918656,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -383,7 +385,7 @@
       "frame_id": "noisy_016",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.019177,
+      "x_cam_true_m": -0.316888,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -392,7 +394,7 @@
       "frame_id": "noisy_017",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.212587,
+      "x_cam_true_m": 0.065319,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -401,7 +403,7 @@
       "frame_id": "noisy_018",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.420883,
+      "x_cam_true_m": 0.408825,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -410,7 +412,7 @@
       "frame_id": "noisy_019",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.59095,
+      "x_cam_true_m": 0.689286,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -419,7 +421,7 @@
       "frame_id": "noisy_020",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.172121,
+      "x_cam_true_m": -0.569112,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -428,7 +430,7 @@
       "frame_id": "noisy_021",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.813227,
+      "x_cam_true_m": 1.055847,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -437,7 +439,7 @@
       "frame_id": "noisy_022",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": -0.05725,
+      "x_cam_true_m": -0.379675,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -446,7 +448,7 @@
       "frame_id": "noisy_023",
       "subset": "noisy",
       "expected_valid": true,
-      "x_cam_true_m": 0.420988,
+      "x_cam_true_m": 0.408998,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -455,7 +457,7 @@
       "frame_id": "occ_000",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.271386,
+      "x_cam_true_m": 0.134753,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -464,7 +466,7 @@
       "frame_id": "occ_001",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.294293,
+      "x_cam_true_m": 0.171976,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -473,7 +475,7 @@
       "frame_id": "occ_002",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.464982,
+      "x_cam_true_m": 0.449345,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -482,7 +484,7 @@
       "frame_id": "occ_003",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.542536,
+      "x_cam_true_m": 0.575371,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -491,7 +493,7 @@
       "frame_id": "occ_004",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.538908,
+      "x_cam_true_m": 0.569475,
       "wall_present": true,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -500,7 +502,7 @@
       "frame_id": "occ_005",
       "subset": "occluded",
       "expected_valid": false,
-      "x_cam_true_m": 0.226971,
+      "x_cam_true_m": 0.062578,
       "wall_present": false,
       "twin_pair_id": null,
       "hidden_group_tag": null
@@ -524,10 +526,82 @@
       "hidden_group_tag": null
     },
     {
+      "frame_id": "oov_000",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": -1.05,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_001",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": -0.95,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_002",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": -0.89,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_003",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": -0.853,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_004",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": 1.203,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_005",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": 1.25,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_006",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": 1.31,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
+      "frame_id": "oov_007",
+      "subset": "out_of_view",
+      "expected_valid": false,
+      "x_cam_true_m": 1.42,
+      "wall_present": false,
+      "twin_pair_id": null,
+      "hidden_group_tag": null
+    },
+    {
       "frame_id": "twin_00_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.2,
+      "x_cam_true_m": -0.65,
       "wall_present": true,
       "twin_pair_id": "pair_00",
       "hidden_group_tag": "world_A_hidden"
@@ -536,7 +610,7 @@
       "frame_id": "twin_00_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.2,
+      "x_cam_true_m": -0.65,
       "wall_present": true,
       "twin_pair_id": "pair_00",
       "hidden_group_tag": "world_B_hidden"
@@ -545,7 +619,7 @@
       "frame_id": "twin_01_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.143636,
+      "x_cam_true_m": -0.531818,
       "wall_present": false,
       "twin_pair_id": "pair_01",
       "hidden_group_tag": "world_A_hidden"
@@ -554,7 +628,7 @@
       "frame_id": "twin_01_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.143636,
+      "x_cam_true_m": -0.531818,
       "wall_present": false,
       "twin_pair_id": "pair_01",
       "hidden_group_tag": "world_B_hidden"
@@ -563,7 +637,7 @@
       "frame_id": "twin_02_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.087273,
+      "x_cam_true_m": -0.413636,
       "wall_present": true,
       "twin_pair_id": "pair_02",
       "hidden_group_tag": "world_A_hidden"
@@ -572,7 +646,7 @@
       "frame_id": "twin_02_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.087273,
+      "x_cam_true_m": -0.413636,
       "wall_present": true,
       "twin_pair_id": "pair_02",
       "hidden_group_tag": "world_B_hidden"
@@ -581,7 +655,7 @@
       "frame_id": "twin_03_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.030909,
+      "x_cam_true_m": -0.295455,
       "wall_present": false,
       "twin_pair_id": "pair_03",
       "hidden_group_tag": "world_A_hidden"
@@ -590,7 +664,7 @@
       "frame_id": "twin_03_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": -0.030909,
+      "x_cam_true_m": -0.295455,
       "wall_present": false,
       "twin_pair_id": "pair_03",
       "hidden_group_tag": "world_B_hidden"
@@ -599,7 +673,7 @@
       "frame_id": "twin_04_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.025455,
+      "x_cam_true_m": -0.177273,
       "wall_present": true,
       "twin_pair_id": "pair_04",
       "hidden_group_tag": "world_A_hidden"
@@ -608,7 +682,7 @@
       "frame_id": "twin_04_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.025455,
+      "x_cam_true_m": -0.177273,
       "wall_present": true,
       "twin_pair_id": "pair_04",
       "hidden_group_tag": "world_B_hidden"
@@ -617,7 +691,7 @@
       "frame_id": "twin_05_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.081818,
+      "x_cam_true_m": -0.059091,
       "wall_present": false,
       "twin_pair_id": "pair_05",
       "hidden_group_tag": "world_A_hidden"
@@ -626,7 +700,7 @@
       "frame_id": "twin_05_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.081818,
+      "x_cam_true_m": -0.059091,
       "wall_present": false,
       "twin_pair_id": "pair_05",
       "hidden_group_tag": "world_B_hidden"
@@ -635,7 +709,7 @@
       "frame_id": "twin_06_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.138182,
+      "x_cam_true_m": 0.059091,
       "wall_present": true,
       "twin_pair_id": "pair_06",
       "hidden_group_tag": "world_A_hidden"
@@ -644,7 +718,7 @@
       "frame_id": "twin_06_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.138182,
+      "x_cam_true_m": 0.059091,
       "wall_present": true,
       "twin_pair_id": "pair_06",
       "hidden_group_tag": "world_B_hidden"
@@ -653,7 +727,7 @@
       "frame_id": "twin_07_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.194545,
+      "x_cam_true_m": 0.177273,
       "wall_present": false,
       "twin_pair_id": "pair_07",
       "hidden_group_tag": "world_A_hidden"
@@ -662,7 +736,7 @@
       "frame_id": "twin_07_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.194545,
+      "x_cam_true_m": 0.177273,
       "wall_present": false,
       "twin_pair_id": "pair_07",
       "hidden_group_tag": "world_B_hidden"
@@ -671,7 +745,7 @@
       "frame_id": "twin_08_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.250909,
+      "x_cam_true_m": 0.295455,
       "wall_present": true,
       "twin_pair_id": "pair_08",
       "hidden_group_tag": "world_A_hidden"
@@ -680,7 +754,7 @@
       "frame_id": "twin_08_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.250909,
+      "x_cam_true_m": 0.295455,
       "wall_present": true,
       "twin_pair_id": "pair_08",
       "hidden_group_tag": "world_B_hidden"
@@ -689,7 +763,7 @@
       "frame_id": "twin_09_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.307273,
+      "x_cam_true_m": 0.413636,
       "wall_present": false,
       "twin_pair_id": "pair_09",
       "hidden_group_tag": "world_A_hidden"
@@ -698,7 +772,7 @@
       "frame_id": "twin_09_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.307273,
+      "x_cam_true_m": 0.413636,
       "wall_present": false,
       "twin_pair_id": "pair_09",
       "hidden_group_tag": "world_B_hidden"
@@ -707,8 +781,8 @@
       "frame_id": "twin_10_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.363636,
-      "wall_present": true,
+      "x_cam_true_m": 0.531818,
+      "wall_present": false,
       "twin_pair_id": "pair_10",
       "hidden_group_tag": "world_A_hidden"
     },
@@ -716,8 +790,8 @@
       "frame_id": "twin_10_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.363636,
-      "wall_present": true,
+      "x_cam_true_m": 0.531818,
+      "wall_present": false,
       "twin_pair_id": "pair_10",
       "hidden_group_tag": "world_B_hidden"
     },
@@ -725,7 +799,7 @@
       "frame_id": "twin_11_a",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.42,
+      "x_cam_true_m": 0.65,
       "wall_present": false,
       "twin_pair_id": "pair_11",
       "hidden_group_tag": "world_A_hidden"
@@ -734,7 +808,7 @@
       "frame_id": "twin_11_b",
       "subset": "no_contact_twins",
       "expected_valid": true,
-      "x_cam_true_m": 0.42,
+      "x_cam_true_m": 0.65,
       "wall_present": false,
       "twin_pair_id": "pair_11",
       "hidden_group_tag": "world_B_hidden"
